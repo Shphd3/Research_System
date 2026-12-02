@@ -9,6 +9,7 @@
 | [本轮探索日志](main/explore/1128_feature_grouping/log.md) | V5 逐项修订、单样本宽度推导、合学判据、最小对照、何时值得改架构。研究者决定为 Unknown。 |
 | [理论原件](sources/theory/README.md) · [会议原件](sources/meetings) | 早期分组与可分性、V5、两份 V6.2、验证报告、11 月 23–28 日的一手记录。 |
 | [历史副本与校验](history/README.md) | 旧项目完整 main、分支资料及历史执行记录，保留原有层次、原解释和归属。 |
+| [星宇的阶段报告索引](https://github.com/memxlife/small_model/tree/main/users/XingyuDeng) · [12 月 2 日 · 中层注意力分工与样本效率](https://github.com/memxlife/small_model/blob/3de7dc8b176a10087cf76f511f389a5999dddeab/users/XingyuDeng/report/2026-12-02_长程推理中的中层注意力分工.md) | 冻结 0.6B 的远端前提传递、按检索规则共享参数的样本效率，以及自动选路的验证条件。 |
 | [本项目代码](../../Projects/small-model-moe/README.md) · [组内协作仓](../../Projects/small_model/users) | 本地科研与上游合作者更新的两个入口。 |
 
 系统 Git 保存本轮研究文字、原始 Markdown 推导、项目代码与历史校验摘要。会议原件、PDF 和整份历史快照可在共享工作区查看。

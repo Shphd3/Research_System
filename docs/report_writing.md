@@ -282,3 +282,7 @@ For AI work, report the completed change, evidence and next material step.
 Full commands, routine checks and execution history stay in the owning record.
 Requested coverage and explicit factual-first review remain intact. The
 writing helper edits expression; Focus/Anchor/Protocol keep their authority.
+
+## Small-model stage reports
+
+Use a formal research title and keep the report date in the filename and index. Organize the argument around the research question, the comparisons that changed the answer, and the next decision. Give the decisive values, baselines and units in the body so a collaborator can assess each claim from the report alone. Reserve the appendix for supporting data that affect interpretation. Close with what the existing model can test and what result would justify changing the architecture or expanding training. [Example on mid-layer attention and sample efficiency](https://github.com/memxlife/small_model/blob/3de7dc8b176a10087cf76f511f389a5999dddeab/users/XingyuDeng/report/2026-12-02_长程推理中的中层注意力分工.md)
