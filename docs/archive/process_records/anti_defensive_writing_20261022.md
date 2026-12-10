@@ -1,11 +1,7 @@
 # Direct research writing: installed integration
 
 The researcher requested this helper after numbered organization was completed.
-The [canonical skill](../../.agents/skills/anti-defensive-writing/SKILL.md)
-uses the [pinned upstream source](../../.agents/skills/anti-defensive-writing/references/upstream.md)
-and [MIT license](../../.agents/skills/anti-defensive-writing/LICENSE).
-The [source record](../../.agents/skills/anti-defensive-writing/UPSTREAM.md) names
-commit f516147d017a3fe43ae99192cb89d8261b0c8679 and exact blob identity.
+The installation used upstream commit `f516147d017a3fe43ae99192cb89d8261b0c8679`. The current joint writing standard includes its prose-editing rules. The original source, license and blob identity are preserved there. [Current skill](../../../.agents/skills/research-writing/SKILL.md) · [Pinned source](../../../.agents/skills/research-writing/references/prose-editing/upstream.md) · [MIT license](../../../.agents/skills/research-writing/references/prose-editing/LICENSE) · [Provenance](../../../.agents/skills/research-writing/references/prose-editing/UPSTREAM.md)
 
 ## What changed
 

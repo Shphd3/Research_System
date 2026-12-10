@@ -1,7 +1,6 @@
 # Visual Evidence Contract
 
-Apply when a static figure helps inspect a claim. Text or a table may be better.
-Research delivery remains self-contained Markdown; no webpage or service is needed.
+Use this when a static figure helps the reader inspect a claim. Include the decisive values in the surrounding text or a compact table. For figures used in a report, follow the shared SVG standard. [Report figure guidance](../../../../docs/report_writing.md#publication-ready-svg-figures)
 
 Before plotting state the question, exact data/checkpoint, metric/unit,
 aggregation/independence unit, axes/legend/conditions, scaling, expected pattern,

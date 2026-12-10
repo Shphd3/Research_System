@@ -4,7 +4,7 @@
 
 The sections below are an example reading order. Cover their content, but
 reorder or combine them when that makes the purpose-to-evidence reasoning clearer.
-Keep the body concise; put full derivations and audit history in owning detail.
+Use short sentences with one main point each. Keep the conditions that affect the reading of the result. Put full derivations and audit history in the owning Detailed record.
 Begin with the concrete question and bounded observation so a reader can explain
 what happened before following methods. These are coverage prompts, not fields
 to fill mechanically. Define essential terms beside their first use, preferably

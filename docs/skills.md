@@ -13,7 +13,7 @@
 | 查任务、执行已授权的远端运行 | [remote-experiment-workflow](../.agents/skills/remote-experiment-workflow/SKILL.md)。需要 SCO 多节点、设备或存储命令时查 [sco-control-training](../Projects/sco-control/skills/sco-control-training/SKILL.md)。 |
 | 写组会稿、研究线叙事或交接材料 | [research-communication](../.agents/skills/research-communication/SKILL.md) |
 | 判断某个问题是否已适合导师讨论 | [research-sync-gate](../.agents/skills/research-sync-gate/SKILL.md) |
-| 编辑现有研究文字 | [anti-defensive-writing](../.agents/skills/anti-defensive-writing/SKILL.md) |
+| 审阅、起草或修改科研报告与讲解 | [research-writing](../.agents/skills/research-writing/SKILL.md) 统一写作和局部改稿规则。优先用短句，按需配图。 |
 | 综合已经定案的问题，写最终报告 | [research-final-report](../.agents/skills/research-final-report/SKILL.md) |
 | 整理项目、归档或推送系统记录 | [research-mainline](../.agents/skills/research-mainline/SKILL.md) |
 | 维护研究图 | [research-graph-sop](../.agents/skills/research-graph-sop/SKILL.md) |

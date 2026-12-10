@@ -6,7 +6,7 @@
 
 评估简化假设能否合理近似**当前要预测的量**。用听众能直接想象的动作写，例如“同一特征在多个领域亮起，本域亮得稍强”。报告比率时说清怎样分组和数什么。报告波动时说清哪个读数在变化、与什么相比。统计覆盖、样本清理及执行经过放在备查资料。若限制会改变判断，用半句交代。需要图时优先选 1–2 张，标题给出认识，标明对象、单位和参照。
 
-科研汇报图按论文图制作。横纵轴的量名、刻度文字、单位、图例和面板名默认用英文，同一模型的颜色与标记贯穿各图。英文图注写清样本单位、误差线含义和对照，给出嵌入字体的矢量 PDF 和高清 PNG。中文口播解释读图结论。
+图能帮助听众更快看清对照或机制时，就按论文规格制作 SVG。轴名、刻度、单位、图例和面板名默认用英文。保持同一模型的颜色与标记一致。图注写清样本单位、误差线含义和对照。按交付需要导出矢量 PDF 和高清 PNG。中文口播讲清图里的结论。 [配图规范](../../../../docs/report_writing.md#publication-ready-svg-figures)
 
 Use the existing question and evidence for a requested brief or speaking
 preparation. The explore log or formal question record holds the researcher’s

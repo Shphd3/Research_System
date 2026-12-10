@@ -69,6 +69,8 @@ do not tune indefinitely or widen tolerances after observing an effect.
 
 ## Complete factual explanation
 
+Use short sentences for the purpose, operation and reading of each result. Keep the conditions and evidence status close to the claim they qualify. [Shared sentence guidance](../.agents/skills/research-writing/SKILL.md#clear-sentences)
+
 For a complete behavior/representation/intervention matrix, open with these
 three analysis paths once for the whole report. Other scopes use their own
 question's dependencies rather than forcing these categories:

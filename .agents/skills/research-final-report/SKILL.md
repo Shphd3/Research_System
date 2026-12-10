@@ -26,7 +26,7 @@ report must carry its own explanation.
 
 ## Explanation And Structure
 
-Use the shared [Markdown writing rules](../../../docs/report_writing.md).
+Use the shared writing standard. Choose figures when a reader needs to see a key mechanism or comparison. [Research writing](../research-writing/SKILL.md) · [Report figure guidance](../../../docs/report_writing.md#publication-ready-svg-figures)
 Cover motivation, exact question, assumptions, model or argument, method,
 decisive evidence, analysis, limits, bounded answer and next question (or none).
 Include reproducibility information when applicable. For a requested full report,

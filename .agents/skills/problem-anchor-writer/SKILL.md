@@ -29,6 +29,8 @@ supplies stage logic, not another artifact schema or required call sequence.
 
 ## Write And Verify
 
+Use short, direct sentences for the design and its rationale. Keep each scientific condition next to the claim it limits. [Shared sentence guidance](../research-writing/SKILL.md#clear-sentences)
+
 Keep the existing eight sections, one scoped decision, core model, falsifier and
 next decision. Section 4 states variables/state, exact objective or observable,
 constraints, allowed information, assumptions and derived/empirical relations.

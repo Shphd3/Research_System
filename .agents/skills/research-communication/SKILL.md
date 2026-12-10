@@ -12,7 +12,7 @@ Choose the requested mode; do not run a serial skill chain:
 - Research-line synthesis: [story](references/story.md).
 - Curated copy or external sync: [handoff](references/handoff.md).
 
-Use canonical evidence and the shared [Markdown writing rules](../../../docs/report_writing.md).
+Use canonical evidence. Apply the shared writing standard to the brief, story or handoff. Choose figures that help the reader see the comparison or mechanism. [Research writing](../research-writing/SKILL.md) · [Report figure guidance](../../../docs/report_writing.md#publication-ready-svg-figures)
 Separate derivation, measurement, interpretation and decision. Inspect existing
 work before calling it missing. Preserve negative results and source disagreements.
 

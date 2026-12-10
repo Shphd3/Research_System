@@ -22,6 +22,10 @@
 | 代码与运行 | 可执行脚本、配置、依赖说明和复现命令保存在 `Projects/<项目>/` 的代码仓，通常为 `code/`。可在外部工作区执行，日志记录实际目录、版本、运行 ID 和产物。大文件、原始日志和检查点放执行侧，通常为 `/data/250010109/MoE_Router/`。 |
 | 组会与续接 | 组会稿放 `daily_research_reports/MMDD/`，回链项目证据。一个对话围绕一个问题；续接记忆按需追加在 `.research/memory/conversations/MMDD-名称/memory.md`。 |
 
+## 科研写作
+
+报告和实质性研究讲解共用 `research-writing`。优先用短句，一句讲一个要点。图能帮助读者看清概念、机制或对照时，随报告提供论文规格的 SVG。 [写作技能](.agents/skills/research-writing/SKILL.md) · [中文写作指南](docs/report_writing_cn.md)
+
 ## 按变更验证
 
 新训练或复用训练代码时，读[复用索引](docs/training_reuse_index.md)和对应源码，说明复用、改造或弃用的理由；训练遵循[可观测性约定](docs/training_observability_contract.md)。使用数据集、检查点或表征时，按实际输入运行 `python tools/check_assets.py --strict --asset <ID>`，在日志引用输入和可复用产物的资产 ID。远端运行遵循[执行约定](docs/execution_envelope.md)和已有授权。改导航时运行 `python tools/check_current_entrypoints.py`；其他修改运行能检验本次行为的本地测试。

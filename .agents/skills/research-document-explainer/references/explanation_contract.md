@@ -48,11 +48,7 @@ what it is
 -> what it changes for the current research decision
 ```
 
-Use one main relation per sentence. Put purpose before implementation. Prefer a
-concrete example to a decorative analogy; use an analogy only when it preserves
-the causal structure and state where it stops matching. Match length to the
-reader's requested depth, but never trade away an assumption, evidence status,
-or claim boundary for simplicity.
+Use short sentences with one main relation each. Put purpose before implementation. Start with a concrete example. When an analogy helps, say where the mapping holds. Match depth to the reader's request. Keep the assumptions, evidence status and scope needed to understand the claim. [Shared sentence guidance](../../research-writing/SKILL.md#clear-sentences)
 
 ## Progressive Output
 
@@ -118,9 +114,7 @@ Use an analogy only when it preserves the relevant structure. State where the
 analogy stops matching. Prefer a direct concrete example when an analogy would
 add another conceptual layer.
 
-Use a small diagram only when three or more objects or dependent gates are hard
-to hold in prose. Every node must carry semantic content; do not draw a diagram
-merely to decorate the explanation.
+Use a diagram when seeing a distinction or dependency helps the reader follow the example. Label the objects and operations using the same terms as the explanation. [Concept diagrams](../../../../docs/report_writing.md#concept-diagrams)
 
 ## Status Language
 

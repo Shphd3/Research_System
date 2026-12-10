@@ -33,9 +33,4 @@ SOFTWARE.
 
 ## anti-defensive-writing
 
-Writing helper imported from [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing),
-pinned to `f516147d017a3fe43ae99192cb89d8261b0c8679`. MIT License,
-Copyright (c) 2026 Kiterlin. The complete [license](.agents/skills/anti-defensive-writing/LICENSE),
-[unmodified source](.agents/skills/anti-defensive-writing/references/upstream.md)
-and [local adaptation](.agents/skills/anti-defensive-writing/UPSTREAM.md) are retained.
-Existing research ownership, evidence and review boundaries remain controlling.
+Research Writing includes editing examples from Kiterlin's `anti-defensive-writing`. The upstream document is pinned to `f516147d017a3fe43ae99192cb89d8261b0c8679`. MIT License, Copyright (c) 2026 Kiterlin. [Upstream repository](https://github.com/Kiterlin/anti-defensive-writing) · [License](.agents/skills/research-writing/references/prose-editing/LICENSE) · [Unmodified source](.agents/skills/research-writing/references/prose-editing/upstream.md) · [Provenance](.agents/skills/research-writing/references/prose-editing/UPSTREAM.md)

@@ -2,15 +2,11 @@
 
 [中文](report_writing_cn.md)
 
-Help the reader understand the question, reasoning, evidence and boundary on the
-first reading. Use these rules when writing a report or explaining research;
-they do not create another review stage or change scientific authority.
+Help the reader understand the question, reasoning, evidence and scope on first reading. Apply the shared writing standard to reports and research explanations. Use the requested interview, review, draft or rewrite mode. [Research writing](../.agents/skills/research-writing/SKILL.md)
 
 ## Language
 
-- Prefer short sentences with an explicit subject and a concrete verb. Separate
-  an observation, its interpretation and its consequence when one sentence hides
-  their relationship. Use active voice when the actor is known.
+- Prefer short sentences with a concrete subject and action. Give each sentence one main point. Split a long sentence when it combines conditions, results and interpretation. Keep essential conditions close to the claim. [Shared sentence guidance](../.agents/skills/research-writing/SKILL.md#clear-sentences)
 - Use one consistent term for each object. Define necessary technical terms and
   symbols where they first matter. Do not vary synonyms for stylistic effect.
 - Put the main answer early. Each paragraph develops one point; a link supplies
@@ -180,9 +176,7 @@ understandable without opening an image, clicking a link or expanding hidden con
   sample or aggregation basis, decisive value and uncertainty or its absence.
   Use a compact table when it makes comparison easier, and state the takeaway in
   prose. Avoid wide tables when a short list is clearer.
-- **Figures:** state what is plotted, the compared conditions, visible result and
-  limitation in the text. Keep the source/data link. A schematic illustrates a
-  relation; it is not measured evidence. Do not invent a plot to satisfy a format.
+- **Figures:** explain the conditions, visible result and limits in the text. Choose a figure when seeing the relationship or comparison helps the reader. [Report figure guidance](#publication-ready-svg-figures)
 - **Evidence and navigation:** put a descriptive source link near each decisive
   claim. Include enough setup and explanation to assess the claim without opening
   it; complete logs, settings and lineage stay with their owner. At a reading entry,
@@ -193,6 +187,20 @@ These are content requirements, not additional mandatory headings. Reuse one
 explanation for claims with the same conditions and limits; do not repeat the
 whole result at every level. A portable Markdown bundle is a derived reading copy;
 edit the owning sources. External distribution retains its requested scope.
+
+## Publication-ready SVG figures
+
+Use a figure when it helps the reader see a relationship, follow a mechanism or compare results. Use a sentence or table when it gives the answer clearly. For a report figure, create a publication-ready SVG or reuse a verified one that meets this standard.
+
+- **Make the figure readable at print size.** Use consistent typography, spacing and contrast. Pair colors with labels, markers or line styles. Label axes and units. Show the compared conditions, normalization, denominators and uncertainty where they affect the comparison.
+- **Explain how to read it.** Give the comparison and its evidence type. Identify mathematical illustrations, synthetic simulations and measurements. Link a schematic to its assumptions and equations. Link a result plot to its data and plotting code.
+- **Deliver and inspect the SVG.** Save it with the report as a standalone SVG with a `viewBox` and vector geometry. Embed it near the relevant text with a relative path and descriptive alt text. Check glyphs, clipping, contrast and values at the intended size.
+
+### Concept diagrams
+
+Start with one worked example. Draw the objects and operations in reading order. Label what changes, what stays fixed and what is learned or measured. For example, show one token ID and embedding leading to two hidden states when the prefix changes. Use the same terms in the text and figure.
+
+In a live explanation, show an inline preview when available. An interactive view can help when the reader needs to vary an input. Keep the figure intended for the report as a standalone SVG.
 
 ## Check the text itself
 
@@ -272,11 +280,7 @@ recorded uncertainty are preserved when moving exposition between them.
 
 ## Direct writing and readable AI work
 
-Use [anti-defensive-writing](../.agents/skills/anti-defensive-writing/SKILL.md)
-when drafting or revising result explanations, meeting briefs and technical
-reports. State the result or question first, then the decisive basis and the
-uncertainty that affects its interpretation. Consolidate repeated disclaimers;
-retain the conditions, adverse results and evidence distinctions the claim needs.
+Use the shared writing skill for result explanations, briefs and technical reports. Use its Rewrite mode for focused prose edits. Keep adverse results and the uncertainty that affects the claim. [Research writing](../.agents/skills/research-writing/SKILL.md#choose-the-requested-writing-mode)
 
 For AI work, report the completed change, evidence and next material step.
 Full commands, routine checks and execution history stay in the owning record.

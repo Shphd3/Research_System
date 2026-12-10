@@ -46,11 +46,11 @@ The body must explain operations and why the comparison matters; a terminology
 appendix alone does not satisfy it. Recheck experiment-specific interfaces and
 scales instead of borrowing a familiar definition from another experiment.
 
-Lead with the question and answer, then the indispensable objects, their
+Use short, direct sentences. Lead with the question and answer, then the indispensable objects, their
 relation, supporting evidence and boundary. Define the object before its symbol
 and Chinese meaning before an English alias. An inline local definition is
 sufficient; use a `本次术语` block only when several local terms need grouping.
-Use an example, figure or analogy only when it clarifies the actual relation.
+Start with a concrete example when it helps. Add a diagram if it makes a sequence or distinction easier to follow. [Shared sentence guidance](../research-writing/SKILL.md#clear-sentences) · [Concept diagrams](../../../docs/report_writing.md#concept-diagrams)
 
 Default broad explanations to one screen; expand when requested without
 repeating the same conclusion. For formulas state quantity, symbols/units,

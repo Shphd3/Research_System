@@ -37,7 +37,7 @@ discussion that generated that prompt is not present in this execution log.
 | [Explainer](../../.agents/skills/research-document-explainer/SKILL.md), [explanation reference](../../.agents/skills/research-document-explainer/references/explanation_contract.md), [research thinking](../../.agents/skills/research-document-explainer/references/research_thinking.md) | Explanation could repeat limits or miss the reader's actual confusion | Correct the specific inference with an example or counterexample; prefer a useful prediction over mandatory quizzes. Reuse evidence or derivations before proposing new experiments. |
 | [Experiment writer](../../.agents/skills/experiment-card-writer/SKILL.md), [protocol audit](../../.agents/skills/experiment-card-writer/references/blockwise_protocol_audit.md) | Comparisons could lack a decision consequence | Bind outcomes to model/rival judgments; separate independent units from resampling, empirical from population means, and non-significance from equivalence. |
 | [Scholar](../../.agents/skills/scholar-mode/SKILL.md), [sync gate](../../.agents/skills/research-sync-gate/SKILL.md), [meeting reference](../../.agents/skills/research-communication/references/meeting.md) | Open mechanisms could lead to premature waiting or metric lists | Seek useful explanatory connections, permit discussion of bounded results, and organize a meeting around the knowledge update and a reasoned next test. |
-| [Writing skill](../../.agents/skills/anti-defensive-writing/SKILL.md), [writing contract](../report_writing.md) and [Chinese companion](../report_writing_cn.md) | Review timing was duplicated inconsistently | Reference one shared review-mode rule; retain necessary evidence distinctions. Pinned upstream bytes remain unchanged. |
+| [Current writing skill](../../../.agents/skills/research-writing/SKILL.md), [writing contract](../../report_writing.md) and [Chinese companion](../../report_writing_cn.md) | Review timing was duplicated inconsistently | Reference one shared review-mode rule; retain necessary evidence distinctions. Pinned upstream bytes remain unchanged. |
 | [AGENTS](../../AGENTS.md), [skill catalog](../skills.md), [kernel](../methodology/research_exploration_kernel.md) | The intended constructive behavior lacked a clear entry route | Add short links and outcome guidance, retaining one primary owner. |
 | [CLAUDE](../../CLAUDE.md) | It required every matching skill, conflicting with AGENTS/catalog | Use the same primary-owner and necessary-subtask routing. `.claude/skills` continues to point to the canonical tree. |
 | [Scenarios](../methodology/research_exploration_regression_cases.md), [structural test](../../tools/tests/test_methodology_contracts.py) | Constructive explanation cases were underrepresented | Add R22–R29; update the scenario-index assertion. Structural validation does not grade reasoning. |
@@ -58,8 +58,7 @@ claim about model generalization.
 
 Canonical skills are in `.agents/skills`. All eight affected skills resolve to
 the same files through `.claude/skills`. Seven existing home routes point to
-the canonical entries. `anti-defensive-writing` is available at repository
-scope; its home route is absent on this host and was not installed in this task.
+the canonical entries. At the time of this audit, `anti-defensive-writing` was available at repository scope. Its home route was absent on this host.
 No description or invocation policy was changed. Existing routes will read
 updated source bytes when invoked; this does not establish fresh-runtime
 discovery or universal compliance. No fresh external task/model evaluation was
