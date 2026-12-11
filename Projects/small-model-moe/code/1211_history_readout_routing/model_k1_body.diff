@@ -1,0 +1,101 @@
+--- b4afee2:users/HengjieCao/code/loop/loop_k1_master.py::forward_body
++++ model.py::HistoryReadoutLoopLM.forward_body
+@@ -5,6 +5,8 @@
+         cos, sin = self.cos[:, :, :T], self.sin[:, :, :T]
+         is_c = (attn_mask is None)
+         aux = x.new_zeros(())
++        observe = self.observer
++        before = x
+ 
+         xn0 = self.n1[0](x)
+         q0 = self._proj_q(xn0, cos, sin, self.attn0.wq, loop_t=0, role="l0")
+@@ -13,16 +15,25 @@
+         y0 = sdpa_softcap_fast(q0, k0, v0, softcap=self.l0_softcap, attn_mask=attn_mask)
+         y0_flat = y0.transpose(1, 2).reshape(B, T, self.d) * torch.sigmoid(self.og_l0(xn0)).to(y0.dtype)
+         x = x + self.attn0.o(y0_flat)
++        after_attn = x
+         f0, fa0 = self._ffn_step(x, 0)
+         x = x + f0
+         aux = aux + fa0
++        if observe is not None:
++            observe("state", 0, before_attn=before, after_attn=after_attn, after_ffn=x)
++            observe("kv", 0, query=q0, keys=[k0], values=[v0], bias=None,
++                    slot_mass=None, mask=attn_mask, source_v0=None, query_v0=None,
++                    focal_scale=self.qk_log_scale_loops[0].clamp(-2, self.l0_scale_max).exp(),
++                    semantic_gate=None, v0=v0, bank_keys=[], bank_values=[], slot_ids=[-1])
+ 
+         k_sem_bank, v_sem_bank = [], []
+         v_raw_bank = [v0]
+         k_cur, v_fused = k0, v0
+         slot_idx = -1
++        source_v0 = None
+ 
+         for t in range(1, L):
++            before = x
+             xn = self.n1[t](x)
+             st_i = self.qo_stage_map[min(t - 1, len(self.qo_stage_map) - 1)]
+             wq_t = self.attn_body.wq if st_i == 0 else self.extra_wq[st_i - 1]
+@@ -39,17 +50,39 @@
+                 v_raw_bank.append(v_new)
+                 n_av = len(v_raw_bank)
+                 w = self.slot_gates[slot_idx](xn).view(B, T, self.h, n_av).permute(0, 2, 1, 3).softmax(-1).to(v0.dtype)
++                if observe is not None:
++                    source_v0 = w[..., 0]
+                 v_fused = sum(w[..., j:j + 1] * v_raw_bank[j] for j in range(n_av))
+                 k_sem_bank.append(k_new)
+                 v_sem_bank.append(v_fused)
+ 
+             y_raw = self.yn_raw(F.scaled_dot_product_attention(q, k_cur, v0, is_causal=is_c, attn_mask=attn_mask))
++            slot_mass, sb = None, None
++            slot_ids = [slot_idx]
++            ks_use, vs_use = [k_cur], [v_fused]
+             if t >= self.joint_start_loop and len(k_sem_bank) > 1:
+                 j_idx = t - max(1, self.joint_start_loop)
+                 M = len(k_sem_bank)
+                 sb = self.joint_bias_projs[j_idx](xn).view(B, T, self.h, -1)[..., :M].permute(0, 2, 1, 3)
+                 ks_use = [k_sem_bank[s] + self.slot_k_emb[s].view(1, self.h, 1, self.dh).to(k_cur.dtype) for s in range(M)] if self.use_slot_kemb else k_sem_bank
+-                y_src_raw, _ = sdpa_joint_slots(q, ks_use, v_sem_bank, sb, attn_mask=attn_mask)
++                vs_use = v_sem_bank
++                slot_ids = list(range(M))
++                if self.blocked_slot is not None and self.blocked_slot[0] == t:
++                    removed = self.blocked_slot[1]
++                    if removed not in slot_ids:
++                        raise ValueError((t, removed))
++                    slot_ids.remove(removed)
++                    ks_use = [ks_use[s] for s in slot_ids]
++                    vs_use = [vs_use[s] for s in slot_ids]
++                    sb = sb[..., slot_ids]
++
++                if self.checkpoint_joint and self.training and torch.is_grad_enabled():
++                    y_src_raw, slot_mass = checkpoint(
++                        sdpa_joint_slots, q, ks_use, vs_use, sb, attn_mask,
++                        use_reentrant=False,
++                    )
++                else:
++                    y_src_raw, slot_mass = sdpa_joint_slots(q, ks_use, vs_use, sb, attn_mask)
+                 y_src = self.yn_src(y_src_raw)
+             else:
+                 y_src = self.yn_src(F.scaled_dot_product_attention(q, k_cur, v_fused, is_causal=is_c, attn_mask=attn_mask))
+@@ -57,11 +90,20 @@
+             gq = torch.sigmoid(self.q_gates[t - 1](xn)).view(B, T, self.h, 1).permute(0, 2, 1, 3).to(v0.dtype)
+             y_raw_flat = (gq * y_raw).transpose(1, 2).reshape(B, T, self.d)
+             y_src_flat = ((1.0 - gq) * y_src).transpose(1, 2).reshape(B, T, self.d)
+-            y_src_flat = y_src_flat * torch.sigmoid((self.og_read if st_i > 0 else self.og_body)(xn)).to(v0.dtype)
++            semantic_gate = torch.sigmoid((self.og_read if st_i > 0 else self.og_body)(xn)).to(v0.dtype)
++            y_src_flat = y_src_flat * semantic_gate
+ 
+             x = x + oraw_t(y_raw_flat) + wo_t(y_src_flat)
+-            ft, fat = self._ffn_step(x, t)
++            after_attn = x
++            ft, fat = self._ffn_step(x, t, c=y_src if 6 <= t < 10 else None)
+             x = x + ft
+             aux = aux + fat
++            if observe is not None:
++                observe("state", t, before_attn=before, after_attn=after_attn, after_ffn=x)
++                observe("kv", t, query=q, keys=ks_use, values=vs_use, bias=sb,
++                        slot_mass=slot_mass, mask=attn_mask, source_v0=source_v0,
++                        query_v0=gq.squeeze(-1), v0=v0, semantic_gate=semantic_gate,
++                        focal_scale=self.qk_log_scale_loops[t].clamp(-2, self.body_scale_max).exp(),
++                        bank_keys=tuple(k_sem_bank), bank_values=tuple(v_sem_bank), slot_ids=slot_ids)
+ 
+         return x, aux / L, {"v0": v0, "last_k": k_cur, "last_v": v_fused, "cos": cos, "sin": sin}
