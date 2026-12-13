@@ -93,7 +93,7 @@ root-to-project and project-only reading. Graph and external publication remain
 separately scoped; no question closes or gains approval through migration.
 
 For a project with an ownership registry, run
-`python tools/check_anchor_organization.py --project-root Projects/from-attention-to-search`
+`python tools/check_anchor_organization.py --project-root research/from-attention-to-search`
 from the System root in addition to link checks. Require unique Anchor IDs,
 registered ownership for current formal records, correct numbered placement and
 valid parent/child paths. The check excludes historical archive snapshots from

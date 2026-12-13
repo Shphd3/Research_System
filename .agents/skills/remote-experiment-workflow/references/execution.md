@@ -1,7 +1,7 @@
 # Implementation And Execution
 
 Repository paths are Research_System-root-relative. Input: requested stage,
-owning Anchor/Protocol, workspace and existing scoped authorization.
+owning Anchor and dated question log, applicable Protocol, workspace and existing scoped authorization.
 
 ## Resolve Scope
 

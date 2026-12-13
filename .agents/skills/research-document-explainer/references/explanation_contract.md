@@ -98,9 +98,7 @@ what it supports
 what it cannot establish
 ```
 
-For every non-obvious term, give its plain Chinese meaning before reusing the
-English name, abbreviation, or symbol. Do not create a glossary dump; define
-terms at the first point where the reasoning needs them.
+Define unfamiliar terms at the point where the reader needs them.
 
 For a formula:
 
@@ -118,21 +116,7 @@ Use a diagram when seeing a distinction or dependency helps the reader follow th
 
 ## Status Language
 
-Use the Chinese labels at the smallest useful section level. The internal code
-is shown here for implementation consistency and should not replace the Chinese
-label in Chinese output:
-
-| 中文标签 | Internal code | Meaning |
-|---|---|---|
-| 来源原文 | `SOURCE` | The named document explicitly says this. |
-| 已核验证据 | `VERIFIED_EVIDENCE` | A canonical result or source was opened and supports it. |
-| 解释 | `EXPLANATION` | Same claim translated into a clearer dependency order. |
-| AI 推断 | `AI_INFERENCE` | A conclusion derived from named premises but not stated by the source. |
-| AI 建议 | `AI_PROPOSAL` | A new experiment, proof route, counterexample, or research direction. |
-| 未知 | `UNKNOWN` | The material does not establish it or the required source is missing. |
-
-An AI-written or unconfirmed source remains unconfirmed after explanation.
-Readable wording must not upgrade its epistemic status.
+Distinguish what the source says, what was verified, what the agent infers and what remains open. Use an exact registered status when the distinction matters to a decision. An unconfirmed source retains that status when explained.
 
 ## Compact Example
 

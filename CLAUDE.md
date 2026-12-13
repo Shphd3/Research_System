@@ -1,3 +1,3 @@
 @AGENTS.md
 
-Claude 使用同一份项目规则。`.claude/skills` 链接到系统维护的 `.agents/skills`。需要专门工作流时，按[技能索引](docs/skills.md)选择。
+The [skill index](docs/skills.md) lists the project workflows. `.claude/skills` points to the same sources as `.agents/skills`.

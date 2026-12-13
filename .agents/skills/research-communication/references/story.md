@@ -1,35 +1,13 @@
-# Story Mode
+# Stage reports and collaborator updates
 
-Use only for a requested line-level argument or stage synthesis. Read the named
-line README/current Story and needed Anchors/results; verify decisive numbers in
-Detailed. A Story explains, never replaces scientific owners or resolves their
-disagreement by prose.
+Start from the named research line and its previous judgment. Explain how a new comparison changes the answer and what decision follows. Check decisive numbers in the original table or Detailed record. Where sources disagree, give the conditions that distinguish their results.
 
-Keep existing placement: `Projects/<project>/main/stories/<line_id>/README.md`
-orders `<NN>_<topic>.md` and `_cn.md` companions with one current primary synthesis.
-No generic parallel `story.md` or routine per-Anchor final report. Canonical English
-and Chinese preserve meaning unless the researcher chooses otherwise.
+## Collaborator updates
 
-Match prospective, retrospective or stable-stage structure to the evidence.
-Use the shared [research-progress writing chain](../../../../docs/report_writing.md):
-Purpose → Model → Hypothesis → Conclusion → Analysis. Define the actual system
-before expectations; give the bounded answer before detailed comparisons,
-derivations, observations and knowledge-update rationale. Supply a short reading
-route for a long report; the reading order does not authorize new science or
-replace a specialized artifact's owning contract.
-Introduce the question, study setup and concrete objects before notation;
-then connect priors, mathematical relation, implemented mechanism, tested comparison,
-actual results, rivals, boundary and the justified next decision. The Conclusion
-states what is now understood and what remains unresolved; keep detailed result analysis
-in its owner instead of ending with a second metric inventory. Do not narrate
-all attempts or impose inactive future sections.
+For Xingyu's small-model work, save each stage report in `users/XingyuDeng/report/YYYY-MM-DD_<topic>.md`. Use the report date and a descriptive topic. Revise the same date and topic in place. A new date or topic gets its own file. Keep the earlier report as a record of what was known then. The collaborator README lists reports newest first and explains the supporting folders.
 
-Explain the existing derivation's shortest bridge; label exact/approximate/assumed
-relations and separate missing explanation from missing evidence. Show which
-parent claim a child answer updates and why the next question follows. Separate
-necessary dependencies from chosen routes. An open parent does not negate a
-valid child result; counterexamples locate scope, not a preferred story.
+Write a cumulative account that a colleague can read on its own. Start with the original question and the expectation that motivated the work. Carry forward the comparisons that explain today's judgment. For a meeting follow-up, distinguish what the meeting proposed, what has since been tested, and the comparison that now determines the next step. Give the model, success measure and how each outcome changes the choice. Follow the [report guide](../../../../docs/report_writing.md#check-the-text-itself) when choosing which evidence goes in the body and at the end.
 
-Verify first-reader comprehension, source traceability, bilingual consistency and
-no new numbers, theorem status, approval or strengthened conclusions. Mention
-needed derived-view updates without performing unrequested Graph/sync/publication.
+## Research-line synthesis
+
+Use the established `research/<project>/main/stories/<line>/` index and topic filenames. Explain how a child result changes the parent question and why the next question follows. Distinguish exact derivations, approximations and hypotheses. A long synthesis should give readers a short way through its argument. The question records own research decisions.

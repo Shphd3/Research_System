@@ -42,8 +42,7 @@ Offer a suggestion only when the user asks or when one missing comparison is
 the direct reason the document cannot answer its own question. Give at most
 three genuinely different candidates and recommend one.
 
-In Chinese output, label every candidate `AI 建议` (internal state
-`AI_PROPOSAL`) and use this shape:
+Identify the candidate as a proposal and explain how the comparison would resolve the uncertainty.
 
 ```text
 uncertainty or named rival

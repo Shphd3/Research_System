@@ -21,7 +21,6 @@ stores that record:
   Keep a date when the conversation name itself contains one (for example
   `0909-router-regularization`, `0907-sae-routing-validation`). Non-ASCII
   characters are allowed as they appear; transliteration is not required.
-  Mixed Chinese and English in a name or in the memory content is fine.
 - If the resulting path already belongs to a different conversation, add a
   short stable disambiguating suffix rather than overwrite it. Keep the
   directory name stable for later checkpoints made within the same source
@@ -80,8 +79,8 @@ Environment: <named roots this record's paths resolve against, for example
 
 ## <UTC timestamp> -- <transition or stage title>
 
-- Summary: <the comprehensive state at this point, built on the previous
-  entries>
+- Summary: <what changed since the previous entry and why it affects the
+  next step. For the first entry, give the starting question>
 - Current work: <what is being done now, its own status, blockers, and material
   failures>
 - Next action: <one concrete action, plus any stop or redirect condition
@@ -108,8 +107,9 @@ Environment: <named roots this record's paths resolve against, for example
 - Every entry carries a `Summary`; the newest entry additionally carries
   `Current work`, `Next action`, and `References`. Optional `On top of:` and
   `Supersedes:` bullets may name the prior entry a summary extends or a
-  decision a transition overturns. Never append the old file wholesale as a
-  new entry; each entry re-summarizes, does not replay.
+  decision a transition overturns. Carry forward an unresolved point when
+  the next action depends on it. Link the project index for repository layout
+  and the exploration log for research history.
 - A checkpoint that covers a change to a canonical artifact (`PROJECTS.md`, a
   the exploration log, an Anchor, `protocol.md`, `summary.md`, `detailed.md`,
   or a catalog Skill) must name that artifact under `References` and, when the

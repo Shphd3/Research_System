@@ -40,6 +40,21 @@ class AnchorOrganizationTests(unittest.TestCase):
         self.write("main/anchor_ownership.json", json.dumps(self.registry))
         return inspect(self.project)
 
+    def test_code_alias_uses_only_its_declared_research_sibling(self):
+        self.write("main/anchor_ownership.json", json.dumps(self.registry))
+        owner = self.project / "research/demo"
+        owner.mkdir(parents=True)
+        (self.project / "main").rename(owner / "main")
+        alias = self.project / "Projects/demo"
+        alias.mkdir(parents=True)
+        (alias / "main").symlink_to("../../research/demo/main")
+        self.assertEqual(inspect(alias), inspect(owner))
+        self.assertEqual(inspect(owner)[0], [])
+        other = self.project / "Projects/other"
+        other.mkdir()
+        (other / "main").symlink_to("../../research/demo/main")
+        self.assertTrue(any("OUTSIDE_PROJECT" in x for x in inspect(other)[0]))
+
     def test_registered_parent_child_and_experiments_have_unique_owners(self):
         child = "main/problem_anchors/15_representation/15_18_relation/subanchors/15_18_01_control_anchor.md"
         self.write(child, "# Local control\nUnknown")

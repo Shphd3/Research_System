@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>科研 skill 分工与合作者报告 · Research System</title>
+  <style>
+    :root {
+      --ink: #172e2b; --muted: #4c625d; --green: #145c4b; --deep: #163d35;
+      --paper: #f6f5ee; --surface: #fffef9; --line: #ced6ce; --accent: #d8e9a0;
+      --sans: "Source Sans 3", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.7 var(--sans); }
+    a { color: var(--green); text-underline-offset: .23em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #a55117; outline-offset: 4px; }
+    .skip { position: absolute; left: 1rem; top: -6rem; background: white; padding: .5rem 1rem; z-index: 2; }
+    .skip:focus { top: .5rem; }
+    .wrap { width: min(70rem, calc(100% - 5rem)); margin-inline: auto; }
+    .mast { border-bottom: 1px solid var(--line); }
+    .mast .wrap, nav { display: flex; align-items: center; }
+    .mast .wrap { min-height: 3.8rem; justify-content: space-between; gap: 1rem; }
+    .brand { font-family: var(--mono); font-weight: 650; font-size: .88rem; letter-spacing: .025em; color: var(--ink); text-decoration: none; }
+    nav { gap: 1.5rem; }
+    nav a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+    nav a:hover, .brand:hover { text-decoration: underline; }
+    .hero { background: var(--deep); color: #fffef4; }
+    .hero .wrap { display: grid; grid-template-columns: 1.55fr 1fr; gap: 4.2rem; align-items: center; padding-block: 3.6rem; }
+    h1, h2, h3, p, dl, dd, blockquote { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 650; letter-spacing: -.035em; }
+    h1 { font-size: clamp(2.5rem, 5.2vw, 4.6rem); line-height: 1.22; }
+    h2 { font-size: clamp(1.65rem, 3.3vw, 2.45rem); line-height: 1.32; }
+    h3 { font-size: 1.15rem; line-height: 1.45; }
+    .hero .lede { margin-top: .9rem; max-width: 39rem; color: #dfebe3; }
+    .hero aside { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+    .hero aside strong { font-size: 1.05rem; }
+    .hero code { display: block; font: 600 clamp(.95rem, 1.8vw, 1.22rem)/1.8 var(--mono); color: var(--accent); overflow-wrap: anywhere; }
+    .hero aside a { color: white; font-size: .9rem; }
+    main { padding-bottom: 2.8rem; }
+    .section { margin-top: 3rem; scroll-margin-top: 1rem; }
+    .head { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.1rem; }
+    .section-intro { color: var(--muted); margin-top: .42rem; max-width: 52rem; }
+    .searchbar { display: flex; flex: 0 0 16.5rem; flex-direction: column; gap: .22rem; }
+    .searchbar label { font-size: .82rem; color: var(--muted); }
+    input[type="search"] { width: 100%; border: 1px solid #8aa298; background: var(--surface); color: var(--ink); border-radius: .35rem; font: inherit; padding: .35rem .65rem; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+    .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 1.05rem; }
+    .module { min-width: 0; padding: 1.2rem 1.38rem .8rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: .35rem; }
+    .module h3 { margin-bottom: .55rem; }
+    .role { border-top: 1px solid #dee3db; padding: .53rem 0 .58rem; }
+    .role dt { line-height: 1.4; }
+    .role a, .platform a { font: 600 .88rem/1.5 var(--mono); overflow-wrap: anywhere; }
+    .role dd { margin-top: .12rem; font-size: .94rem; line-height: 1.63; }
+    .platform, #empty { margin-top: .85rem; padding: .8rem 1rem; font-size: .92rem; }
+    .platform { border-left: 3px solid #8aa478; background: #e9eee2; }
+    .platform strong { margin-right: .4rem; }
+    .platform a { margin-left: .2rem; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.45rem; }
+    .peer { border-top: 1px solid #84998e; padding-top: .85rem; }
+    .peer p, .draft p, .template p { margin-top: .42rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; font-size: .9rem; }
+    .story { display: grid; grid-template-columns: 1.13fr 1fr; gap: 1rem; align-items: start; margin-top: 1.4rem; }
+    .draft { background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; padding: 1.2rem 1.35rem; }
+    .draft blockquote { border-left: 3px solid var(--green); margin: .7rem 0 .8rem; padding-left: .9rem; }
+    .draft blockquote p { font-size: 1rem; }
+    .notes { padding: .65rem .8rem; }
+    .notes h3 { margin-bottom: .48rem; }
+    .notes ul, .template ol { margin: .4rem 0 0; padding-left: 1.45rem; }
+    .notes li, .template li { margin-top: .38rem; }
+    .notes .links { margin-top: .75rem; }
+    .template { border-top: 1px solid #84998e; padding-top: 1.2rem; }
+    .template li::marker { color: var(--green); font-weight: 700; }
+    .template .links { margin-top: .9rem; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1.05rem 0; font-size: .85rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: baseline; }
+    @media (max-width: 780px) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .hero .wrap { gap: 1.8rem; padding-block: 2.3rem; }
+      .hero aside { padding-left: 1rem; }
+      .roles { gap: .7rem; }
+      .module { padding: 1rem; }
+      .story { grid-template-columns: 1fr; }
+      .notes { padding: .3rem .25rem; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 2rem); }
+      .mast .wrap { flex-wrap: wrap; padding-block: .65rem; gap: .2rem 1rem; }
+      nav { gap: .95rem; }
+      .hero .wrap, .roles, .pair { grid-template-columns: 1fr; }
+      .hero .wrap { gap: 1.25rem; padding-block: 2rem; }
+      .hero aside { padding-left: .85rem; }
+      .head { align-items: stretch; flex-direction: column; gap: .75rem; }
+      .searchbar { flex-basis: auto; }
+      .section { margin-top: 2.25rem; }
+      .pair { gap: 1rem; }
+      .notes ul { padding-left: 1.12rem; }
+    }
+    @media print {
+      body { background: white; color: black; font-size: 10pt; }
+      .wrap { width: 100%; }
+      .mast, .searchbar, .skip { display: none; }
+      .hero { background: white; color: black; }
+      .hero .wrap { padding-block: .5rem; gap: 1rem; }
+      .hero .lede, .hero code, .hero aside a { color: black; }
+      .section { margin-top: 1.2rem; }
+      .module, .peer, .draft, .template { break-inside: avoid; }
+      .module[hidden], .role[hidden], .platform[hidden] { display: block !important; }
+      #empty { display: none; }
+      a { color: black; }
+      h1 { font-size: 24pt; } h2 { font-size: 18pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#roles">跳到职责表</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="system_map.html">Research System</a>
+      <nav aria-label="页内导航">
+        <a href="#roles">职责表</a><a href="#report">合作者报告</a><a href="#automation">写更新</a>
+      </nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>科研 skill 分工</h1>
+        <p class="lede">从你的问题开始。先串联已有证据，解释机制，再确定什么比较能改变判断。点技能名可读现行原文。</p>
+      </div>
+      <aside aria-label="共同推理">
+        <strong>先看一个真实问题</strong>
+        <a href="../research/small-model-moe/main/problem_anchors/10_loop_mechanisms/H05_context_router/anchor_cn.md#跨实验复核">为什么换专家和换历史的效果不同？</a>
+        <a href="iteration_protocol.md">跑前说明和结果复核</a>
+      </aside>
+    </div>
+  </div>
+  <main class="wrap">
+    <section class="section" id="roles" aria-labelledby="roles-title">
+      <div class="head">
+        <div>
+          <h2 id="roles-title">按交付物找职责</h2>
+          <p class="section-intro">组会、阶段更新和科研总报告共用一个写作入口。单个命名实验的设计与实测结果在它的 Protocol、Summary 和 Detailed 里记录。</p>
+        </div>
+        <div class="searchbar" id="searchbar" hidden>
+          <label for="search">按任务或 skill 名称筛选</label>
+          <input id="search" type="search" placeholder="例如　组会、实验、路由" autocomplete="off">
+        </div>
+      </div>
+      <p id="matches" class="sr-only" role="status"></p>
+      <div class="roles">
+        <section class="module" aria-labelledby="questions">
+          <h3 id="questions">研究问题与推理</h3>
+          <dl>
+            <div class="role"><dt><a href="../.agents/skills/research-progress-core/SKILL.md">research-progress-core</a></dt><dd>推进在办问题。提出竞争解释和一个能区分它们的比较，例如检验路由能否改善长尾预测。执行时由 Agent 维护问题的 Anchor 和日期日志。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/scholar-mode/SKILL.md">scholar-mode</a></dt><dd>比较外部理论、方法或论文。指出关键假设、反例，以及什么证据会改变判断。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-reasoning-auditor/SKILL.md">research-reasoning-auditor</a></dt><dd>审查一条指定推论。例如从“特征共现”推出“适合合学”，找出其中缺的推导或测量。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-document-explainer/SKILL.md">research-document-explainer</a></dt><dd>读懂已有材料。用具体例子说明一段结果、一条公式或一个指标是怎样得到的。</dd></div>
+          </dl>
+        </section>
+        <section class="module" aria-labelledby="experiments">
+          <h3 id="experiments">正式设计与实验执行</h3>
+          <dl>
+            <div class="role"><dt><a href="../.agents/skills/problem-anchor-writer/SKILL.md">problem-anchor-writer</a></dt><dd>起草、修订或审核正式问题设计（Anchor），明确研究对象、变量、假设与判据。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/experiment-card-writer/SKILL.md">experiment-card-writer</a></dt><dd>正式实验的 Protocol 固定预测。Summary 解释决定性对照，Detailed 引用执行记录。普通探索只记日志。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/remote-experiment-workflow/SKILL.md">remote-experiment-workflow</a></dt><dd>查看远端作业或执行已授权的实验。交付实际任务状态、有效训练量、检查点及结果位置。</dd></div>
+          </dl>
+        </section>
+        <section class="module" aria-labelledby="writing">
+          <h3 id="writing">写作与科研交流</h3>
+          <dl>
+            <div class="role"><dt><a href="../.agents/skills/research-writing/SKILL.md">research-writing</a></dt><dd>人和 AI 共用的科研写作标准。用短句讲清论证。图能帮助理解时，按论文规格提供 SVG。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-communication/SKILL.md">research-communication</a></dt><dd>Meeting 写组会稿或回答准备度，Story 写阶段报告，Final 综合已定案的问题，Handoff 交接点名材料。</dd></div>
+          </dl>
+        </section>
+        <section class="module" aria-labelledby="records">
+          <h3 id="records">项目组织与续接</h3>
+          <dl>
+            <div class="role"><dt><a href="../.agents/skills/research-mainline/SKILL.md">research-mainline</a></dt><dd>处理项目文件的归属、命名、迁移、归档，以及明确提出的发布。本次用它清理协作目录和修复入口。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-graph-sop/SKILL.md">research-graph-sop</a></dt><dd>在需要查图或改研究图时，检查问题、实验和结论之间的节点与关系，核验图中链接。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-memory/SKILL.md">research-memory</a></dt><dd>写会话记忆或恢复对话进度。记录本轮变化、下一步和少数原件入口，方便下次接着做。</dd></div>
+          </dl>
+        </section>
+      </div>
+      <p class="platform" id="platform"><strong>平台操作</strong> 远端任务涉及 SCO 的设备、跨节点通信或存储挂载时，具体命令查 <a href="../Projects/sco-control/skills/sco-control-training/SKILL.md">sco-control-training</a>。</p>
+      <p id="empty" hidden>没有找到匹配项。清空输入框可查看全部职责。</p>
+    </section>
+    <section class="section" id="report" aria-labelledby="report-title">
+      <div class="head">
+        <div>
+          <h2 id="report-title">给合作者写一段完整的故事</h2>
+          <p class="section-intro">现行 Story 要求先交代研究问题和原先的预期，再用核对过的结果说明判断为何改变，最后写清还要决定什么。两位学长的 11 月 30 日报告都在第一页做到了这一点。</p>
+        </div>
+      </div>
+      <div class="pair">
+        <article class="peer">
+          <h3>曹恒杰把十种尝试收进一个对照</h3>
+          <p>他先问 SAE 的分组能否指导架构，再把真实分组换成随机分组。八个配置的结果跨度为 0.0198，小于他报告的种子波动尺度。读者马上知道这些对比能分辨多大的改进。</p>
+          <p><strong>借用他的对照。</strong>从“换掉这项设计，优势还在吗”写起。围绕这个问题选数，尝试过的版本留在实验记录。</p>
+          <p class="links"><a href="../Projects/small_model/users/HengjieCao/code/SAE_STRUCTURE_FOR_ARCHITECTURE.md">曹恒杰 · SAE 表征结构能否指导架构设计</a></p>
+        </article>
+        <article class="peer">
+          <h3>黄睿钧先解释每个数字回答什么</h3>
+          <p>首页把问题、观察、证据边界放在一行。举例说，同一张 3M 层级图覆盖字典里 37.95% 的特征，却覆盖 SFT 中 74.69% 的激活事件。读者能分清覆盖了多少种特征，以及它们多常出现。</p>
+          <p><strong>借用他的数字写法。</strong>把“哪两个模型、在哪一批数据、比较什么”写在数字旁，再交代它怎样引出下一问。</p>
+          <p class="links"><a href="../Projects/small_model/users/ruijunHuang/tree_moe_report/1130_SAE层级结构与HIFER知识分发_完整实验报告.md">黄睿钧 · SAE 层级结构与 HIFER 知识分发</a></p>
+        </article>
+      </div>
+      <div class="story">
+        <article class="draft">
+          <h3>星宇的阶段报告怎样承接上期</h3>
+          <blockquote><p>11 月 30 日写到教师分工给学生带来的预测优势随训练缩小。12 月 1 日接着问，如果罕见的是几条常见规则的组合，模型能否读到前文的必要条件？0.6B 模型中已经找到传递前提的注意力头，但放大这些头的写入方向只改对 2/23 个错例，同维随机方向改对 3/23。下一步用同一道题追踪这条前提怎样影响后续各层和最终预测。</p></blockquote>
+          <p class="links"><a href="../Projects/small_model/users/XingyuDeng/README.md">星宇报告索引</a><a href="../Projects/small_model/users/XingyuDeng/report/2026-12-02_长程推理中的中层注意力分工.md">12 月 2 日 · 长程推理中的中层注意力分工</a></p>
+        </article>
+        <div class="notes">
+          <h3>截图中有两处会改变读者的理解</h3>
+          <ul>
+            <li>4–6.5B 表是 HD4-T 的训练损失。0.0587 到 0.0078 nat 是另一模型 HD4-Oracle 相对 A0 在同一批留出文本上的优势。正文用后一条说明优势衰减。</li>
+            <li>读出早期叶路径的准确率下降，支持学生表征发生变化。冻结检查点上，置零根、叶都会损害预测，根的代价增长得更快。哪种变化造成了训练优势回吐，仍需对照。</li>
+          </ul>
+          <p class="links"><a href="../../MoE_Router/experiments/1129_hifer_pair_geometry/report.md">共现与梯度</a><a href="../../MoE_Router/experiments/1130_e16_nll_distill/report.md">末层专家对照</a><a href="../../MoE_Router/experiments/1130_hd4_oracle_decay/hd4_oracle_decay_diagnosis.md">共同留出及读出</a><a href="../../MoE_Router/experiments/1130_hd4_causal_followup/hd4_causal_followup_report.md">根与叶的干预</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="section template" id="automation" aria-labelledby="auto-title">
+      <h2 id="auto-title">下一次给学长写更新</h2>
+      <p>说“把这轮结果写给学长”即可。Story 会沿原始记录核实前因后果，写成截至当日可独立阅读的阶段报告。</p>
+      <ol>
+        <li><strong>取材</strong>　沿问题的 Anchor 和日期日志找到对应的模型、对照和实测结果。</li>
+        <li><strong>写稿</strong>　说明原先的预期、什么比较改变了判断，以及仍待决定什么。数字旁写清参照和单位，候选模型写明用途。</li>
+        <li><strong>归位</strong>　星宇的正文放入 <code>report/</code>，以日期和主题命名。首页按日期倒序列出各期，同日同题修订原篇。</li>
+      </ol>
+      <p class="links"><a href="../.agents/skills/research-communication/references/story.md">阶段更新</a><a href="../.agents/skills/research-communication/references/meeting.md">组会稿</a><a href="../.agents/skills/research-communication/references/final_report.md">最终报告</a><a href="../.agents/skills/research-communication/references/handoff.md">交接</a><a href="iteration_protocol.md">回查 Anchor 和实验日志</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>更新日期　2026 年 12 月 1 日</span><a href="skills.md">项目技能索引</a><a href="../AGENTS.md">项目约定</a></div></footer>
+  <script>
+    const search = document.getElementById("search");
+    const searchbar = document.getElementById("searchbar");
+    const modules = Array.from(document.querySelectorAll(".module"));
+    const platform = document.getElementById("platform");
+    const empty = document.getElementById("empty");
+    const matches = document.getElementById("matches");
+    function filterRoles() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      function includesTerms(text) {
+        const value = text.toLowerCase();
+        return terms.every(term => value.includes(term));
+      }
+      let count = 0;
+      for (const module of modules) {
+        const heading = module.querySelector("h3").textContent;
+        let visible = 0;
+        for (const row of module.querySelectorAll(".role")) {
+          row.hidden = !includesTerms(heading + " " + row.textContent);
+          if (!row.hidden) visible += 1;
+        }
+        module.hidden = visible === 0;
+        count += visible;
+      }
+      platform.hidden = !includesTerms(platform.textContent);
+      if (!platform.hidden) count += 1;
+      empty.hidden = count !== 0;
+      matches.textContent = "显示 " + count + " 项。";
+    }
+    searchbar.hidden = false;
+    search.addEventListener("input", filterRoles);
+  </script>
+</body>
+</html>

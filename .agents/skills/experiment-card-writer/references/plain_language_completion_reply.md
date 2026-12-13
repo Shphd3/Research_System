@@ -1,11 +1,6 @@
 # Plain-Language Completed-Experiment Reply
 
-Use this reference after execution to write the complete first reading in
-`summary.md`, or when the researcher explicitly requests a standalone
-single-experiment speaking or meeting brief. It does not replace the Detailed
-record. When a Summary already exists, do not duplicate its full content in
-the ordinary chat response; link the Summary first and use the compact result
-delivery rule in [SKILL.md](../SKILL.md).
+Use this guide for a formal Summary or a requested standalone experiment brief. For a routine result, explain what changed and why, include the decisive comparison and link the evidence. Follow the [experiment workflow](../../../../docs/iteration_protocol.md#execution).
 
 ## 1. Completion And Comparison Audit
 
@@ -26,7 +21,7 @@ List conditions by the rival they separate rather than by internal run name:
 - registered mechanism ablations.
 
 Do not imply that a missing comparison ran. Define any retained internal label
-in plain Chinese.
+where its meaning affects the comparison.
 
 ## 2. Actual Training Audit
 
@@ -114,5 +109,4 @@ objects separate:
 | representation | registered probe, margin, scatter, or geometry with uncertainty | Router agreement alone |
 
 When a meeting asks whether the method `works`, answer each applicable row
-separately before giving the registered typed verdict. Use plain Chinese and
-make the first visible metric the one closest to the meeting question.
+separately before giving the registered typed verdict. Make the first visible metric the one closest to the meeting question.

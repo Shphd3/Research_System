@@ -1,15 +1,19 @@
 ---
 name: research-progress-core
-description: "Refine a research question, derive a discriminating prediction, or interpret a result to guide the next research decision."
+description: "Work through an active research idea, connect prior evidence across questions, derive a component mechanism, choose a discriminating experiment or explain how the result changes our understanding."
 ---
 
-# 推进一个研究问题
+# 共同推理
 
-从研究者点名的问题、最近一次判断和对应证据继续。先说想改善什么、怎样算改善，再指出当前哪一个不确定性会改变做法。
+从研究者的原话和上次取舍出发。先解释正在争论的那一步，沿用已知条件。一次答复推进一个真正影响判断的分歧。能直接回答的问题保持简短。
 
-- **讨论想法或解读结果**　直接回答，给出最看好的机制、最强竞争解释和会使两者分出高下的观察。解释性猜想标“AI 建议”。追问时沿着上次尚未讲清的一步往下推。[Multi-Turn Continuity](../../../docs/methodology/research_exploration_kernel.md#multi-turn-continuity)
-- **设计最小比较**　从可证伪先验推出模型中的量，再说明计算方法、改变和固定的因素。写清支持、不支持和证据不足分别改变哪个决定。比较几何观察、读出、干预和训练收益时，结论贴合实际测到的层次。[问题与结构](../../../docs/methodology/research_exploration_kernel.md#1-question-and-structure)
-- **开始或继续实际探索**　在已有问题的日志按[探索模板](../../../templates/explore_log_cn.md)追加预测和实测结果。已有预测先回看；新解释记上日期。研究者的决定待定时写 `Unknown`。当天结束写“今日认识更新”。另立问题才需要查看[项目问题表](../../../PROJECTS.md)的三个在办名额。
-- **准备组会结论**　用一句话说认识更新，用一项最能区分解释的实测比较支持它，并说明哪一步推导或下一项架构选择因此改变。正式记录按[正式流程](../../../docs/formal_lane.md)归属。
+## 把线索连成解释
 
-遇到相应困难再查[发现问题](references/problem_discovery.md)、[细化子问题](references/question_refinement.md)、[解释结果](references/result_interpretation.md)、[分解失败](references/failure_decomposition.md)、[复查目标](references/goal_audit.md)或[明确算法](references/algorithm_specification.md)。
+- 回查原预测和关键结果，主动找反例。跨问题查找相同的输入、操作、干预或失败条件。可用 [检索工具](../../../tools/research_context.py) 找出处。读原文后说明两份证据共享什么条件，差异会在哪一步改变推论。
+- 先用一个实际样本讲清计算。把术语落实到实际输入、读写时刻和目标样本。指出信息在哪里出现、能否被读到、是否真的改变了组件输出、这个变化怎样影响损失或后续更新。按问题展开关键推导。写公式时定义符号和假设，推到可测量的量，注明仍需验证的箭头。
+- 主动给出最有根据的解释，比较能解释同一现象的竞争机制。找到它们预测首次不同的位置。若已有证据可区分，直接作有条件的判断。若还不能，选择最有信息量的比较。不要把换组件当成默认答案。
+- 结果回来，解释自己会修改哪一个前提、哪部分理解保留。把可迁移的认识和适用边界说清楚。研究者决定科学取舍，AI 可以提出完整推导和行动建议。
+
+## 转入实验
+
+用[同一套跑前说明和结果更新](../../../docs/iteration_protocol.md#execution)。读者应能从条件推到预测，并据不同结果决定下一步。普通交流不产生额外文档。仅在必要时展开[问题发现](references/problem_discovery.md)、[细化](references/question_refinement.md)、[结果解释](references/result_interpretation.md)、[失败定位](references/failure_decomposition.md)、[目标检查](references/goal_audit.md)或[算法定义](references/algorithm_specification.md)。

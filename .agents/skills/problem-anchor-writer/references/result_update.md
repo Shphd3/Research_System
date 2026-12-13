@@ -1,23 +1,9 @@
-# Evidence And Claim-Boundary Update
+# Updating evidence and the next decision
 
-Use with the complete Anchor self-containment contract when updating sections
-7–8 from completed evidence. This does not authorize a new experiment.
+Read the question, its pre-result expectation, the decisive record and any later counterevidence. Use the [experiment workflow](../../../../docs/iteration_protocol.md#execution). Give a complete provisional explanation unless the researcher requested facts first. The researcher need not supply a summary. Approval and execution scope remain separate.
 
-## Result Update
+- In section 7 link the result at the disputed step. Include the condition that limits its interpretation. Keep prior observations and failed predictions traceable.
+- In section 8 change only the implication for this question. Mark the author's decision or an AI suggestion. Do not assign acceptance to the researcher. Replace a stale waiting instruction with the result link and what remains unresolved.
+- Check other questions that cited this experiment or awaited its outcome. Link back only where it changes an inference. Evidence on a proxy may leave the original decision open.
 
-```text
-human closed-book summary
--> AI evidence and boundary audit
--> summary.md / summary_cn.md / detailed.md update
--> anchor sections 7 and 8 update
--> record the researcher's interpretation and next decision in Anchor sections 7–8
--> `research-final-report` writes <anchor_stem>_final_report.md once the question
-   reaches a stable bounded conclusion
-```
-
-An explicit researcher account already supplied in the current session or
-exploration log satisfies the human-summary prerequisite; do not ask for a duplicate.
-If it is absent, audit the measurements and identify the missing judgment without
-writing an AI interpretation as human-owned. The human summary states the question, direct result, confirmed and weakened
-beliefs, current mechanism, cannot-claim boundary, and one next decision. AI
-may improve expression only after that draft exists.
+No change at question level requires only the dated log. Keep frozen versions intact. A formal report is a separate requested deliverable.

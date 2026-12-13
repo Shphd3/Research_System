@@ -44,12 +44,11 @@ proxy, controlled training exposure is a different intervention, and token or
 dictionary-feature occurrence cannot silently replace either. Distinguish
 granularity, common/specific, sparsity and the rank of a named matrix.
 
-## Separate fitting protocols and three recorded audits
+## Fitting checks
 
 Separate readout training, statistical fitting (including PCA), new dictionary
 training, controlled-exposure model training, and common/remaining update
-experiments. Authorization of one does not authorize another. For each requested
-fitting/learning protocol save three concise, distinct audit records:
+experiments. Authorization of one does not authorize another. For each requested fit check the three dimensions below together. Link existing evidence and record material gaps or fixes once in the owning record.
 
 1. Scientific identification: question, rival, changed/held-fixed objects,
    observable, permissible claim and identification limits.
@@ -87,8 +86,8 @@ Do not put the full ledger on the first reading surface. Across these linked
 records, explain every requested item in its registered order: purpose and need;
 real input/control/operation; raw values, baseline, difference, units, counts
 and uncertainty; first-use terms; every plot/table encoding; validity and limits.
-At first use of a term give its Chinese name, plain meaning, experiment-specific
-object, computation or plot-reading rule, and what it cannot establish. A
+Define an unfamiliar term where the reader needs it. Explain the particular
+object or calculation and what it measures. A
 glossary alone cannot replace these local definitions. Follow a real example
 through the computation and include a real contrary/failed case where available;
 state when none exists. Never create a fictitious result for an unrun item.
@@ -98,8 +97,7 @@ fact-first mode, defer support/refutation of mechanisms, architecture rankings, 
 next scientific choices until researcher review; do not hide them in a summary,
 appendix or suggested next step. Keep scientific conclusion pending. This delay
 does not stop other authorized frozen-plan analyses or reporting quality errors.
-In fact-first mode, end with the coverage table and one or two understanding
-questions, then wait.
+In fact-first mode, give the reader the coverage table and room to review it.
 Long explanations belong in the linked report; chat supplies the reading order.
 
 ## Analysis, in the same response or after requested review

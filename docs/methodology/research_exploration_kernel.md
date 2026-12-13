@@ -13,6 +13,8 @@ unchanged length do not establish validity. Use the shared
 keep the first reading clear, permit necessary modest growth, and layer full
 derivations/audits. No phenomenon becomes a mechanism or discussed test a result.
 
+The [daily workflow](../iteration_protocol.md) owns how the researcher hears the reasoning before a run and what is recorded afterward. Use [R39–R44](research_exploration_regression_cases.md) to review cross-question reasoning, information loss in an intervention and recovery from ambiguous evidence.
+
 ## 1. Question And Structure
 
 For ongoing work, recover the researcher's original question, purpose and any

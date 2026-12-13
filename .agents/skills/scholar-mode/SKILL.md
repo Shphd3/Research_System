@@ -1,6 +1,6 @@
 ---
 name: scholar-mode
-description: "Critique an unsettled scientific idea, theory, method, paper or literature position. Use for conceptual research analysis, not routine code or repository operations."
+description: "Examine an open theory, external method or paper, compare literature positions, and transfer mechanisms across scientific settings."
 ---
 
 # Scholar Mode
@@ -64,5 +64,5 @@ request-scoped and follow their existing owners. Scientific choices remain human
 Use the shared [writing and acceptance rules](../../../docs/report_writing.md).
 Explain why the hypothesis and comparison answer the purpose before adding detail.
 Allow necessary modest growth; subsection order and length cannot override meaning.
-Define necessary Chinese/English terms once, translate naturally, and keep proposed
+Define unfamiliar terms in context and keep proposed
 experiments distinct from completed evidence. Full derivations may follow the core.

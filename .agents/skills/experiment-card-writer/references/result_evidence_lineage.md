@@ -35,30 +35,9 @@ Never turn an expected pattern, partial log, plan, filename, missing run, or
 correlated diagnostic into an observed result. Use `NOT RUN`, `UNKNOWN`,
 `MISSING`, `INVALID`, or `INELIGIBLE` when appropriate.
 
-The researcher owns the initial result judgment. AI verifies measurements,
-sources, consistency and wording. Reuse judgment already provided in this session
-or the question log; do not demand a duplicate closed-book account. If interpretation
-is missing, complete the authorized factual records and evidence lineage. Mark
-the missing human judgment `Unknown`, keep any AI interpretation `AI_PROPOSAL`,
-and scaffold only the unfilled interpretation/decision fields below. This does
-not finalize or promote human scientific judgment:
+The researcher owns scientific decisions. Unless explicitly asked for a factual pass, develop the strongest conditional explanation now. Contrast it with the original prediction and a rival, identify the first uncertain link and propose the observation that would change your judgment. Attribute this interpretation to AI. Keep unconfirmed decisions open.
 
-```text
-Question:
-Direct result:
-Confirmed:
-Weakened or rejected:
-Current mechanism and reason:
-Cannot claim:
-Exactly one next decision:
-```
-
-`summary.md` owns the first canonical result reading path. `detailed.md` owns
-the complete evidence ledger. The Protocol owns the registered plan and must
-not be rewritten with result-derived content. A subject-bearing final report
-written beside the Anchor may provide a fuller reader explanation, but it is
-derived from these canonical records and cannot become the sole evidence
-source.
+Use the [record owners](../../../../docs/formal_lane.md#record-ownership). For ordinary exploration, use the dated log. In a formal result give the decisive comparison once, link the execution record and preserve the pre-result Protocol.
 
 ## Evidence Eligibility
 
@@ -143,8 +122,7 @@ objects, comparison and boundary needed to answer the user's question, without
 repeating the full result ledger. For first-use operations, rationale and formula
 meaning, use the shared [writing contract](../../../../docs/report_writing.md#objects-operations-and-first-use-terms).
 
-Use the maintained root [Summary template](../../../../templates/research_process/experiment_summary_template.md)
-and its [Chinese companion](../../../../templates/research_process/experiment_summary_template_cn.md).
+Use the [Summary template](../../../../templates/research_process/experiment_summary_template.md).
 The content roles are:
 
 1. **Purpose:** state the scientific uncertainty and what an answer changes.
@@ -267,7 +245,7 @@ confirmed question and design in the owning Anchor
 -> named Protocol and authorized execution
 -> Summary / Detailed with evidence and eligibility
 -> researcher-confirmed claim, boundary and next decision in Anchor sections 7–8
--> final report when the bounded question is settled
+-> requested final report once the bounded question is settled
 ```
 
 Link each decisive value and figure to its experiment record. Preserve limits and
@@ -300,7 +278,4 @@ read-only audit or independent evidence verification. Report the failing item
 and its evidence without changing human-owned scientific state. Result records
 do not constitute the researcher's scientific conclusion; update Anchor sections 7–8
 only after eligible evidence and human judgment agree. After a stable bounded
-question and the researcher's confirmed judgment, route its one final report to
-`research-final-report`; the researcher closes or corrects the cycle. Explicit
-line synthesis belongs to `research-communication`, placement/state changes to
-`research-mainline`; do not create a separate closure report here.
+question and the researcher's confirmed judgment, use the [Final mode of research-communication](../../research-communication/references/final_report.md) for its single final report. Use Story for a research-line synthesis. Placement belongs to `research-mainline`.

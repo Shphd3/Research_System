@@ -2,11 +2,11 @@
 
 [English](roadmap.md) · [项目入口](README_cn.md) · [全部 Anchor](problem_anchors/README_cn.md) · [研究地图](research_map_cn.md)
 
-这是一份按问题定位的导航，不另存研究状态或执行队列。活跃问题与下一决定在[系统 PROJECTS.md](../../../PROJECTS.md)，Anchor 持有科学设计（第 8 节含下一决定），Protocol 持有精确执行契约，Summary / Detailed 持有结果与证据。
+[系统项目表](../../../PROJECTS.md)负责选择项目。研究者决定优先级。原问题及下一次取舍回到 Anchor，预测和实测回到[探索日志](explore/)。命名实验另查 Protocol 和结果证据。
 
 研究问题的完整层次与子问题作用见 [研究地图](research_map_cn.md)（[英文入口](research_map.md)）。[地图数据](research_map.json)是派生导航，原 Anchor 与结果记录保留各自权威；离线交互版的生成方法见 [项目入口](README_cn.md#研究地图与离线交互版)。
 
-## 11月4日当前地图入口
+## 11 月 4 日地图快照
 
 [谱、组合、局部干预与训练效用](research_map_update_20261104_cn.md)：166个正式问题，85父问题、81子问题。先看七组新增证据，再查完整树。
 
@@ -16,7 +16,7 @@
 
 ## 历史阅读入口（10月22日）：A15_18
 
-本轮小模型关系组织／使用分析归入 **A15_18**。先读 [逐项事实报告](experiments/A15/15_18_context_relation_organization_use/first_flow_v3/summary_cn.md)，再按需打开 [Anchor](problem_anchors/15_spectral_representation_and_functional_routing/15_18_context_relation_organization_use/15_18_context_relation_organization_use_anchor_cn.md) 和 [Protocol](experiments/A15/15_18_context_relation_organization_use/first_flow_v3/protocol_cn.md)。结果审阅与机制判断遵循这些 owner 的既有边界；此入口没有赋予其他问题新的状态或运行授权。
+小模型关系组织／使用分析归入 **A15_18**。先读 [逐项事实报告](experiments/A15/15_18_context_relation_organization_use/first_flow_v3/summary_cn.md)，再按需打开 [Anchor](problem_anchors/15_spectral_representation_and_functional_routing/15_18_context_relation_organization_use/15_18_context_relation_organization_use_anchor_cn.md) 和 [Protocol](experiments/A15/15_18_context_relation_organization_use/first_flow_v3/protocol_cn.md)。结果审阅与机制判断遵循这些 owner 的既有边界；此入口没有赋予其他问题新的状态或运行授权。
 
 ## 按研究线查找
 

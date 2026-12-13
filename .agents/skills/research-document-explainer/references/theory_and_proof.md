@@ -33,9 +33,7 @@ from a tempting overclaim.
 
 ## Proof Status
 
-Classify every central theoretical statement as one of the following. In
-Chinese output, use the Chinese status first; include the internal code only
-when the exact code helps the reader:
+Identify the proof status when it changes what the reader can conclude.
 
 | 中文状态 | Internal code | Meaning |
 |---|---|---|
@@ -53,17 +51,14 @@ feasibility, optimization convergence, or model capability without a bridge.
 
 ## Construct A Candidate Proof
 
-When the user asks for a new proof, place the whole construction under the
-Chinese label `AI 建议` and call it `未经验证的候选证明` (internal proof status
-`UNVERIFIED_PROOF`). This makes clear that the derivation was not contained in
-the source and still needs an independent check. State the target and
+Describe a proposed proof as an unverified construction and distinguish it from the source theorem. State the target and
 assumptions first, derive each step using the proof-step contract above, then
 try the closest counterexample and list every remaining gap. Do not relabel the
 candidate as a source theorem even when no gap is found.
 
 ## Suggest A Proof Route
 
-An `AI 建议` proof route marked `未经验证的候选证明` contains:
+For a proposed proof route, give the following details when relevant.
 
 ```text
 target theorem

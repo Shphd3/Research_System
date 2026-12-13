@@ -2,7 +2,7 @@
 
 [项目研究入口](../Projects/from-attention-to-search/main/roadmap.md) · [English](README.md) · [中文](README_cn.md)
 
-当前列表保留10月材料。9月已完整归入backup；10月已确认的旧版／重复ZIP可在备份索引找到。Daily保存会议与短更新，正式研究及科学状态由项目记录持有。
+按[项目保存规则](../AGENTS.md#persistent-deliverables)，当天的 `MMDD/` 只收录实际交付物及附件、ZIP 和对话中生成的图。日常讨论留在对话中。正式研究结论回查项目记录。9 月资料与 10 月旧版包见页末历史索引。
 
 | 日期 | 内容 | 阅读入口 |
 |---|---|---|

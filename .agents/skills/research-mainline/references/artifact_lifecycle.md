@@ -16,14 +16,7 @@ surface.
 | story | Explicit line-level synthesis | New experimental claim |
 | Graph, roadmap, sync | Derived navigation or reading view | Independent scientific state |
 
-The canonical experiment chain is:
-
-```text
-Anchor -> protocol.md -> summary.md / summary_cn.md -> detailed.md -> Anchor update
-```
-
-Briefs derive from the question and its evidence without question closure. Final reports still
-require a researcher-confirmed bounded answer.
+Use the [experiment workflow](../../../../docs/iteration_protocol.md#execution) for the continuing question log. Formal experiments use the [formal record owners](../../../../docs/formal_lane.md#record-ownership). Only produce a brief or final report when requested. A final report needs a researcher-confirmed bounded answer.
 
 ## Smallest Update Test
 
@@ -52,6 +45,6 @@ reading bundle. See `layout_and_naming.md` for placement and source rules.
 ## Completion
 
 After an update, check that every decision-bearing statement has one owner,
-all dependent views point to it, English and Chinese companions preserve the
+all dependent views point to it, existing companion versions preserve the
 same verdict and boundary, and no completed Anchor retains stale result links
 or a stale next decision.

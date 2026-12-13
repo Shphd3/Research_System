@@ -2,11 +2,11 @@
 
 [中文](roadmap_cn.md) · [Project entry](README.md) · [All Anchors](problem_anchors/README.md) · [Research question map](research_map.md)
 
-This is navigation by question, not a second state ledger or execution queue. Active questions and next decisions are in [System PROJECTS.md](../../../PROJECTS.md); the Anchor owns the scientific design (section 8 holds the next decision), Protocol the exact execution contract, and Summary / Detailed the results and evidence.
+[System PROJECTS.md](../../../PROJECTS.md) selects a project. The researcher chooses priorities. The Anchor owns the question and next decision. [Exploration logs](explore/) keep predictions and outcomes. Named experiments link a Protocol and result evidence.
 
 For the full question hierarchy and the role of each child, read the [research map](research_map.md) ([Chinese explanations](research_map_cn.md)). Its [data](research_map.json) is derived navigation; original Anchors and result records retain authority. See the [project entry](README.md#research-map-and-offline-interactive-view) for offline generation.
 
-## Current map entry — 4 November
+## Map snapshot — 4 November
 
 [Spectra, composition, output interventions and training utility](research_map_update_20261104.md): 166 owners, 85 parents and 81 children. Start with seven reading groups, then inspect the complete tree.
 

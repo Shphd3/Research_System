@@ -23,7 +23,7 @@ System 与 `Projects/` 下的研究项目是独立仓库。只取得 System，�
 数据集和检查点继续留在原存储位置，不纳入 System Git 或阅读包。
 
 完整工作区中，优先读用户指定的文件。否则由 `PROJECTS.md` 选择项目，由项目 roadmap 选择
-研究线路，再读需要的 Focus、Anchor 或 Summary。项目维护自己的研究入口，System 不再复制工作流表。
+研究线路，再读需要的 Anchor、日志或实验结果。项目维护自己的研究入口，System 不再复制工作流表。
 `python tools/check_current_entrypoints.py` 检查已跟踪入口；修改期间可用 `--working-tree` 检查现有文件，
 并如实报告尚未跟踪的文件。路径通过检查不代表科学批准。
 
@@ -38,16 +38,14 @@ python tools/research_paths.py daily_research_reports/0930/docs/domain_update_ge
 冒充同一个文件版本。记忆、不可变凭据和历史快照保持原样；原始字节归档不是第二份现行原件。
 
 环境无法访问项目时，明确说明未读到哪些来源，不凭项目名、System 索引或聊天补全。
-先看[按Anchor同步的阅读副本](../sync/anchors/README_cn.md)。研究者已要求在每轮实质性Anchor指导
-交付后刷新这类材料；[同步规则](anchor_sync_cn.md)规定固定目录、来源选择、哈希与发布范围。
-只拥有System的读者可直接读已选正式记录的完整副本；科学修改仍回到原项目。
+[旧镜像](anchor_sync_cn.md)已停用。科研记录直接进入 `research/<项目>/`，原始数据仍在执行盘。
 能访问两个仓库就分别读取；否则在完整工作区生成本地阅读包：
 
 ```sh
-python tools/build_reading_bundle.py --project from-attention-to-search --output /tmp/research-reading
+python tools/build_reading_bundle.py --project from-attention-to-search --source research/from-attention-to-search/main/roadmap_cn.md --output /tmp/research-reading
 ```
 
-默认跟随 roadmap 的当前 Focus 及其明确指向的设计、实验原件。
+当前项目请显式提供要交接的原件。默认 Focus 选择只用于保留该结构的历史项目。
 指定 `--source <相对System的路径.md>` 时，只收入所列文档、已有语言伴随稿、项目导航及引用的小型资产；
 要增加记录就重复 `--source`，链接不会自动扩大文档范围。
 加 `--zip` 可同时生成便携压缩包；输出目录和压缩包均不得已存在。

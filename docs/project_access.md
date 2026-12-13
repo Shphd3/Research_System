@@ -34,7 +34,7 @@ Datasets and checkpoints remain outside System Git and portable reading bundles.
 ## Full workspace
 
 Start at a named file. Otherwise use `PROJECTS.md` to select a project, its
-`main/roadmap.md` to select a workstream, then the Focus/Anchor or Summary needed
+`main/roadmap.md` to select a workstream, then the Anchor, log or experiment result needed
 for the task. Do not read every record. Project roadmaps own project routing;
 System does not maintain a second workstream table.
 
@@ -59,12 +59,7 @@ state. Never treat the immutable byte archive as another live research source.
 
 ## Incomplete workspace or one-repository reader
 
-First check [Anchor reading copies](../sync/anchors/README.md). The researcher
-requested a bounded refresh after each substantive Anchor guidance delivery;
-[the sync workflow](anchor_sync.md) records the stable destination, source profile,
-hashes and publication boundary. These copies let a System-only reader inspect
-selected full records when an independent project is unavailable. Scientific
-edits still return to the original project.
+The [legacy mirror](anchor_sync.md) was retired. Start with the owning files in `research/<project>/`.
 
 If the project is unavailable, say which sources could not be read. Do not infer
 their contents from the project name, System index or earlier chat. An environment
@@ -72,11 +67,10 @@ with access to both repositories can read them separately; otherwise create a
 local reading bundle from a complete workspace:
 
 ```sh
-python tools/build_reading_bundle.py --project from-attention-to-search --output /tmp/research-reading
+python tools/build_reading_bundle.py --project from-attention-to-search --source research/from-attention-to-search/main/roadmap.md --output /tmp/research-reading
 ```
 
-By default, the builder follows the roadmap's current Focus and its explicit
-design/experiment owners. With `--source <System-relative-path.md>`, it includes
+Use explicit sources for current projects. Default Focus discovery is for legacy layouts. With `--source <System-relative-path.md>`, it includes
 only the named documents, their available language companions, the project route
 and referenced small assets. Repeat `--source` to include another record; links
 do not silently expand the document selection. Add `--zip` for one portable archive.

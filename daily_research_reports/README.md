@@ -2,7 +2,7 @@
 
 [项目研究入口](../Projects/from-attention-to-search/main/roadmap.md) · [English](README.md) · [中文](README_cn.md)
 
-October remains on the active reading surface. September is archived in backup; superseded or duplicate October ZIPs have a separate recoverable archive. Project records retain scientific authority.
+See the [project storage rule](../AGENTS.md#persistent-deliverables). Dated directories hold only actual deliverables with their attachments and ZIPs, plus figures generated in conversation. Ordinary discussion stays in chat. Project records retain scientific authority.
 
 | Date | Topic | Reading entry |
 |---|---|---|

@@ -1,21 +1,15 @@
 # Projects
 
-## Active questions (≤3 per project) — AI 建议，待研究者确认
+## 从科学问题进入
 
-Goal: understand the MoE representation space, find root causes, design better routing / architecture.
+| 想弄清什么 | 去哪里查 |
+|---|---|
+| 容量、检索、专家选择怎样影响长尾预测 | [小模型问题与对照](research/small-model-moe/README.md) |
+| 特征分组、路由和共享更新何时有用 | [表征与计算复用](research/from-attention-to-search/main/README_cn.md) |
+| 为什么做一次实验，结果改变哪条认识 | [研究流程](docs/iteration_protocol_cn.md) |
+| 定位到组件后，哪个仓库值得复用 | [代码与适用范围](docs/training_reuse_index.md) |
 
-| # | Active question (from-attention-to-search) | Where it lives | Next decision (researcher) |
-|---|---|---|---|
-| 1 | 长尾为什么学得慢：信噪比与信号集中 | [explore log](research/from-attention-to-search/main/explore/1109_snr_longtail/log.md) · formal: A17_13 R02 (done), R03 (11-09 记录为训练中，当前读数见实验记录) | Accept the bounded H1 reading; judge R03 when it finishes |
-| 2 | 特征层级与 expert 分发：嵌套/复用成员如何被路由 | A15_27 R17_D1 S13–S18 | Which follow-up (independent replication vs MoE-side nesting) |
-| 3 | 记忆分工：末层记忆为何退化为单槽 | MoE_Router `20261105_last_layer_memory`; diagnostic design in A17_13 R02 | Run the forward-only diagnostic or freeze |
-
-All other registered questions are candidates for **frozen** (identity and evidence kept, resumable). Freezing needs the researcher's confirmation. The full question tree stays in each project roadmap.
-
-System owns shared rules and access. Each project owns its research route and
-canonical records. Start with a named source; otherwise select a project below.
-The project roadmap links its Anchors and results. Do not maintain a second
-workstream/status table here.
+研究者确定优先级。这里保留入口，问题的当前判断回到 Anchor，跑前预测和实测回到日期日志。历史候选题仍保留在项目中。页面顺序不代表优先级。
 
 [科研系统组织图](docs/system_map.html) · [归档项目](Projects/archive/)
 
@@ -24,9 +18,9 @@ workstream/status table here.
 | Project | Role | Entry |
 |---|---|---|
 | ntp-learning-mechanisms | 已归档，保留独立仓库和复现实验入口。 | [Research route](Projects/archive/ntp_learning_mechanisms/main/roadmap.md) · [中文](Projects/archive/ntp_learning_mechanisms/main/roadmap_cn.md); [local entry](Projects/archive/ntp_learning_mechanisms/README_cn.md); [runtime-asset registry](Projects/archive/ntp_learning_mechanisms/asset_manifest.json); [cross-machine rules](Projects/archive/ntp_learning_mechanisms/docs/working_cycle_cn.md); [GitHub project](https://github.com/Shphd3/ntp-learning-mechanisms) |
-| from-attention-to-search | Default active research project; existing lines keep their own priorities | [Research route](research/from-attention-to-search/main/roadmap.md) · [中文](research/from-attention-to-search/main/roadmap_cn.md) |
-| small_model | 组内协作代码与成员实验记录 | [成员目录](Projects/small_model/users/) |
-| small-model-moe | 小模型长尾学习与专家分工。承接上表问题 2，本轮首要问题候选待研究者裁定 | [研究入口与历史副本](research/small-model-moe/README.md) · [项目代码与执行入口](Projects/small-model-moe/README.md) |
+| from-attention-to-search | 表征、条件计算与共享学习的原始研究线 | [Research route](research/from-attention-to-search/main/roadmap.md) · [中文](research/from-attention-to-search/main/roadmap_cn.md) |
+| small_model | 组内协作与供应仓，只读引用，系统维护不改动 | [成员目录](Projects/small_model/users/) |
+| small-model-moe | 小模型的长尾学习、信息读取和计算复用 | [研究入口与历史副本](research/small-model-moe/README.md) · [项目代码与执行入口](Projects/small-model-moe/README.md) |
 | diffusion-language-models | 已归档，保留研究记录 | [Literature audit](Projects/archive/diffusion-language-models/main/literature/2026-07-17_diffusion_language_model_evidence_audit.md) |
 | router-representation-coupling | 已归档，保留梯度反馈实验的 Anchor 与结果 | [Research route](Projects/archive/router-representation-coupling/main/roadmap.md) · [中文](Projects/archive/router-representation-coupling/main/roadmap_cn.md) |
 | decommon-router-training | Retained model/data/checkpoint helpers; old training retired | `Projects/archive/decommon-router-training/` |

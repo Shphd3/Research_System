@@ -5,7 +5,7 @@ requested files and verify identity/completeness. Missing evidence stays
 missing; job success is not a result. Status inspection does not authorize a
 new analysis or copying a whole run.
 
-Use `experiment-card-writer` for requested Summary/Chinese companion and
+Use `experiment-card-writer` for the requested Summary and
 Detailed. Summary owns first reading; Detailed owns conformance, deviations,
 stage evidence and the artifact map. Separate observation, interpretation,
 decision and claim boundary. Only human-confirmed judgment permits a scientific

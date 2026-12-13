@@ -10,43 +10,29 @@ of rewriting history.
 
 | Record | Owns |
 |---|---|
-| `PROJECTS.md` / project roadmap | Project access, active question set, navigation |
-| Anchor | Sole scientific design (eight sections, via `problem-anchor-writer`) |
-| Protocol | Exact experiment contract, approval and amendments |
-| Summary (+ `_cn`) | Purpose, necessary model, hypothesis, bounded conclusion, supporting analysis |
-| Detailed / execution record | Setup, provenance, deviations, results, execution state |
-| Story / Graph / sync / final report | Derived reading; never new authority |
-| `docs/execution_envelope.md` | Profiles, images, submission, execution certificates |
+| Project route | Stable paths into questions, without a second status table |
+| Anchor | Mechanism, linked evidence, current judgment and open decision |
+| Dated log | Prediction, run history, failures and what changed |
+| Protocol | Named comparison, thresholds, scope, authorization and dated amendments |
+| Summary | Decisive formal comparison and its implications |
+| Detailed / execution record | Actual implementation, provenance, deviations, complete evidence and receipts |
+| Story / Graph / sync / final report | Requested views derived from owner records |
+| `docs/execution_envelope.md` | Profiles, images, submission and execution certificates |
 
-- The Focus layer was retired on 2026-11-09 (originals archived, old links
-  resolve via `docs/research_locations.json`). A question's next decision lives
-  in `PROJECTS.md` (active set), its explore log, and Anchor section 8. Where an
-  older skill or reference says "Focus", read it as that active-question entry
-  plus Anchor section 8; do not create new Focus files.
-- Each named formal experiment records its stable name and owning Anchor path in
-  its Protocol. Link the experiment from the Anchor or its experiment index.
-  Keep replayable code and configuration in the project repository; record the
-  actual execution directory and code revision with its results.
-- A completed Anchor round records question/hypothesis, setup/controls, data,
-  confirmation split, result or `NOT RUN`, and insight/boundary/next decision.
-- Canonical formal records are English with `_cn.md` companions unless the
-  researcher chooses Chinese-only for that record.
-- Question closure and its single final report need a researcher-confirmed
-  bounded answer; negative or insufficient results are not polished into support.
+Ordinary work uses the [dated log](iteration_protocol.md#execution) and its Anchor. Update the question only when an inference or next choice changes. No additional Summary, formal promotion, bilingual copy or weekly report is required by default. Historical Focus files were retired on 2026-11-09. Resolve them through `docs/research_locations.json`.
+
+For named formal work link the owning Anchor, log, Protocol, Summary and Detailed evidence. Freeze the contract before execution. Use a versioned shared setup across matched arms and record the differences. Keep failures and changed assumptions in chronological order. If a manifest or log supplies details, cite it from Detailed. Keep the deciding observation and its limits legible in the Summary. Never paste the same analysis into every file or backfill predictions. Retain frozen records.
+
+Separate provisional AI interpretation from a researcher's decision. A settled question requires a researcher-confirmed bounded answer. Write its final report only on request.
 
 ## Meetings
 
 A requested brief goes in `daily_research_reports/MMDD/meeting_report/` and is
-linked from that day's index. Order: purpose, 2–3 conclusions (as knowledge
-updates), hypotheses (expected knowledge update, not expected numbers),
-analysis with decisive raw values, Q&A, `AI 建议` next steps. Drafts produced by
-`tools/meeting_digest.py` stay pending until the researcher confirms them.
+linked from that day's index. The [Meeting guide](../.agents/skills/research-communication/references/meeting.md) covers the writing. The optional log digest produces a draft.
 
 ## Sync, handoff and publication (explicit trigger only)
 
-- Anchor reading sync (`docs/anchor_sync.md`), handoff packages and external
-  sync run only when the researcher asks in the current conversation. There is
-  no standing sync authorization.
+- Prepare reading copies and handoffs for the requested sources and destination. See the [current handoff index](../sync/README.md).
 - Reuse `tools/build_reading_bundle.py`; preserve source bytes and pending
   states; verify links before delivery. Prefer a manifest of source paths and
   hashes over copying bytes when the reader has repository access.

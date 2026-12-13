@@ -12,7 +12,7 @@ are Research_System-root-relative unless linked. Read only the selected mode.
 |---|---|---|
 | Existing-run status | Job ID or execution record; Status below | Verified progress, source/time and failure/unknown |
 | Startup / requested monitoring | Submission receipt; [startup.md](references/startup.md) | Bounded startup report or requested monitoring outcome |
-| Implementation / Smoke / submit / resume | Owning explore log (exploration lane) or Protocol (formal lane); [execution.md](references/execution.md) | Authorized stage receipt, then startup boundary |
+| Implementation / Smoke / submit / resume | Owning Anchor and dated log, plus the Protocol for a formal run. [Execution](references/execution.md) | Link the actual receipt, job and verified state from the log. |
 | Completed outputs / recovery | Named run/result records; [artifacts.md](references/artifacts.md) | Verified requested artifacts and evidence links |
 
 Use `PROJECTS.md` only to resolve unknown ownership; no Graph/roadmap preamble.
@@ -22,6 +22,8 @@ Training/resume or analysis that reads asset payloads uses the
 [asset lifecycle](../../../assets/README.md#training-and-analysis-lifecycle).
 Completed-training artifact handoff includes registration of actual saved
 checkpoints; status-only inspection does not trigger a full asset inventory.
+
+Before an authorized launch, pilot or resume, explain the [question, evidence and outcome branches](../../../docs/iteration_protocol.md#execution) to the researcher. For a retry identify which technical assumption failed and what makes this attempt informative. Carry forward unchanged controls and approvals.
 
 ## Status: Inspect The Existing Job
 
@@ -43,7 +45,6 @@ not execution approval. Full/expensive runs, changed scope and confirmation
 access follow existing authorization and frozen gates; never relax a failed
 gate. Small in-scope local checks follow root AGENTS without added gates.
 
-Append job ID, status and result paths to the owning explore log. Completion cannot update scientific judgment. Keep runnable code and configuration in the project repository. Link its revision,
-actual run directory, logs and checkpoints from the research record. Preserve concurrent work.
+For a run, link the Anchor, dated log and available evidence. Keep runnable code and configuration in the project repository.
 Commit/push/publication, Graph edits and collaborator sync are explicit actions
 outside this skill.

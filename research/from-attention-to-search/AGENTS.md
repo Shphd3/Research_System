@@ -5,6 +5,10 @@ history inside Research_System; code lives in the project repository
 (`Projects/from-attention-to-search`, branch `Xingyu`), raw outputs and
 checkpoints in `/data/250010109/MoE_Router/`.
 
+## Follow one inference
+
+Start with the [question route](main/README_cn.md). Recover the original input, operation and prediction. State which result distinguishes a learned computation from a correlated feature or an answer shortcut. Follow the [shared workflow](../../docs/iteration_protocol.md#execution). Link the code in `Projects/from-attention-to-search/` and the result in the execution workspace. Preserve registered claims, IDs and historical evidence.
+
 ## Layout
 - `main/explore/MMDD_<slug>/` — exploration lane (default): `log.md` + a pointer
   to the script in the project repo or execution workspace.

@@ -1,5 +1,6 @@
 """Verify replacement preservation, link resolution and repeat installation."""
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -39,6 +40,34 @@ class SkillRouteTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 install(source.parent, base/'user', base/'user/backup', True)
             self.assertFalse((base/'user').exists())
+
+    def test_retire_only_generated_routes_from_this_checkout(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            source, dest, backup = base/'canonical', base/'skills', base/'backup'
+            for name in ['report', 'merged', 'customized', 'with-assets', 'other-workflow']:
+                owner = source/name
+                owner.mkdir(parents=True)
+                (owner/'SKILL.md').write_text(f'---\nname: {name}\ndescription: Write.\n---\n')
+            install(source, dest, backup, True)
+            original = (dest/'merged/SKILL.md').read_bytes()
+            (dest/'customized/SKILL.md').write_text('A local workflow with its own instructions.')
+            (dest/'with-assets/template.md').write_text('A local template.')
+            foreign = base/'other'/'different'
+            foreign.mkdir(parents=True)
+            (foreign/'SKILL.md').write_text('---\nname: different\ndescription: Other.\n---\n')
+            install(foreign.parent, dest, backup, True)
+            for name in ['merged', 'customized', 'with-assets', 'other-workflow']:
+                shutil.rmtree(source/name)
+
+            retired = ['merged', 'customized', 'with-assets', 'different']
+            self.assertIn(('merged', 'retire'), install(source, dest, backup, retire=retired))
+            self.assertTrue((dest/'merged').exists())
+            self.assertFalse(backup.exists())
+            install(source, dest, backup, True, retired)
+            self.assertEqual({p.name for p in dest.iterdir()}, {'report', 'customized', 'with-assets', 'different', 'other-workflow'})
+            self.assertEqual((backup/'merged/SKILL.md').read_bytes(), original)
+            self.assertEqual(install(source, dest, backup, True, retired), [('report', 'unchanged')])
 
 
 if __name__ == '__main__':

@@ -9,8 +9,8 @@ one-off formats belong in their original records, not in a template archive.
 | Template | Use only when |
 |---|---|
 | `research_process/task_start_template.md` | The researcher opens a conversation and wants one task clarified and advanced from minimal context. |
-| [Explore log](explore_log_cn.md) | An actual exploration begins or continues under an active question. |
-| `research_process/experiment_summary_template.md` / `_cn.md` companion | A complete experiment Summary is written or revised in Purpose → Model → Hypothesis → Conclusion → Analysis order. |
+| [Experiment log](explore_log.md) | An authorized experiment begins or continues. Reuse the question log and link its Anchor. |
+| [Experiment Summary](research_process/experiment_summary_template.md) | A formal result or requested standalone brief needs a concise interpretation. Routine exploration uses the question log. |
 | `research_process/parking_lot_template.md` | A project needs a concise list of consequential inactive questions and has no local format. |
 | `research_process/continuation_brief_template.md` | A workstream is handed to a different conversation and needs one current entry point. |
 | `reading/paper_summary_card.md` | A paper or essay needs only a first-pass reading record. |
@@ -21,9 +21,7 @@ one-off formats belong in their original records, not in a template archive.
 
 ## Boundaries
 
-- Templates shape a requested artifact; they do not require an artifact for a
-  narrow answer, local diagnosis, or temporary exploration.
-- The exploration log records predictions and the researcher’s decision. The Protocol records execution approval; the experiment record identifies the actual run.
+- Routine discussion or code checks can use the existing materials. For a local or remote research experiment, the agent maintains the Anchor and dated log as part of execution. [Experiment workflow](../docs/iteration_protocol.md#execution)
 - The Anchor is the sole canonical current research design. No template creates
   a parallel `design.md`.
 - Meeting and reading templates cannot create or strengthen scientific claims.

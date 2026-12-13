@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PROJECT = ROOT / "Projects/from-attention-to-search"
+DEFAULT_PROJECT = ROOT / "research/from-attention-to-search"
 HISTORY_PARTS = {"archive", "archives", "backup", "snapshots", ".git", ".local"}
 LINE_ID = re.compile(r"A\d{2,}\Z")
 ANCHOR_ID = re.compile(r"\d{2,}(?:_\d{2,})*\Z")
@@ -40,6 +40,12 @@ def is_anchor(path: Path) -> bool:
 
 def inspect(project_root: Path = DEFAULT_PROJECT) -> tuple[list[str], dict[str, int]]:
     project = project_root.resolve()
+    # The Xingyu checkout exposes the same records through its main/ symlink.
+    # Only accept the declared sibling owner. Keep all other containment checks.
+    if project.parent.name == "Projects" and (project / "main").is_symlink():
+        owner = project.parent.parent / "research" / project.name
+        if (project / "main").resolve() == owner / "main":
+            project = owner
     registry = project / "main/anchor_ownership.json"
     issues: list[str] = []
     counts = {"lines": 0, "anchors": 0, "anchor_files": 0, "experiment_records": 0}

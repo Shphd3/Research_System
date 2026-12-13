@@ -14,6 +14,20 @@ class MethodContractTests(unittest.TestCase):
     def test_no_competing_root_skill(self):
         self.assertFalse((ROOT / '.agents/skills/research-exploration').exists())
 
+    def test_core_research_skills_reachable_from_session_instructions(self):
+        instructions = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('](docs/skills.md)', instructions)
+        routes = re.findall(r'\[([\w-]+)\]\((\.agents/skills/[\w-]+/SKILL\.md)\)', instructions)
+        for name, path in routes:
+            self.assertEqual(name, Path(path).parent.name)
+            self.assertTrue((ROOT / path).is_file(), path)
+        required = {
+            'research-progress-core', 'research-document-explainer',
+            'research-reasoning-auditor', 'scholar-mode',
+            'research-writing', 'research-communication',
+        }
+        self.assertLessEqual(required, {name for name, _ in routes})
+
     def test_scenario_ids(self):
         text = (ROOT / 'docs/methodology/research_exploration_regression_cases.md').read_text(encoding='utf-8')
         ids = re.findall(r'^\| (R\d+) \|', text, re.M)
@@ -24,8 +38,11 @@ class MethodContractTests(unittest.TestCase):
             self.assertIn(case, ids)
 
     def test_skill_frontmatter(self):
-        folders = [ROOT / '.agents/skills' / name for name in ['experiment-card-writer', 'problem-anchor-writer', 'research-communication', 'research-final-report', 'research-progress-core', 'research-reasoning-auditor', 'research-sync-gate', 'scholar-mode']]
+        folders = sorted(folder for folder in (ROOT / '.agents/skills').iterdir() if folder.is_dir())
         self.assertTrue(folders)
+        index = (ROOT / 'docs/skills.md').read_text(encoding='utf-8')
+        indexed_names = set(re.findall(r'\]\(\.\./\.agents/skills/([a-z0-9-]+)/SKILL\.md\)', index))
+        self.assertEqual(indexed_names, {folder.name for folder in folders})
         for folder in folders:
             self.assertTrue(folder.is_dir(), str(folder))
             text = (folder / 'SKILL.md').read_text(encoding='utf-8')

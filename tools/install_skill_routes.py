@@ -18,7 +18,11 @@ def route_text(source: Path) -> str:
     parts = text.split('---', 2)
     if len(parts) != 3 or parts[0].strip():
         raise ValueError(f'Invalid skill frontmatter: {source}')
-    return ('---' + parts[1] + '---\n\n# Canonical Research_System route\n\n'
+    return '---' + parts[1] + '---' + route_body(source)
+
+
+def route_body(source: Path) -> str:
+    return ('\n\n# Canonical Research_System route\n\n'
             f'Read [{source.parent.name}]({source.as_posix()}) before acting.\n'
             'That file and its applicable references own this skill; this entry\n'
             'contains no independent workflow or scientific/run authorization.\n'
@@ -27,12 +31,12 @@ def route_text(source: Path) -> str:
             'to an archived skill or infer missing scientific choices.\n')
 
 
-def install(source_root: Path, destination: Path, backup: Path, apply=False):
+def install(source_root: Path, destination: Path, backup: Path, apply=False, retire=()):
     source_root, destination, backup = (p.resolve() for p in (source_root, destination, backup))
     if destination == source_root or destination.is_relative_to(source_root):
         raise ValueError('Destination must be outside the canonical skills tree')
-    if backup == destination or backup.is_relative_to(destination):
-        raise ValueError('Backup must be outside the discovery destination')
+    if backup.is_relative_to(destination) or backup.is_relative_to(source_root):
+        raise ValueError('Backup must be outside the discovery and canonical skills trees')
     sources = sorted(source_root.glob('*/SKILL.md'))
     if not sources:
         raise ValueError(f'No canonical skills: {source_root}')
@@ -45,13 +49,27 @@ def install(source_root: Path, destination: Path, backup: Path, apply=False):
             raise ValueError(f'Review existing symlink before replacement: {target}')
         current = target / 'SKILL.md'
         if current.is_file() and current.read_text(encoding='utf-8') == body:
-            plan.append((source, target, body, 'unchanged'))
+            plan.append((target, body, 'unchanged'))
             continue
+        plan.append((target, body, 'replace' if target.exists() else 'create'))
+    # Retire a stale entry only if its sole file still forwards to this checkout.
+    if retire and destination.is_dir():
+        active = {source.parent.name for source in sources}
+        for target in sorted(destination.iterdir()):
+            if target.name not in retire or target.name in active or target.is_symlink() or not target.is_dir():
+                continue
+            current = target / 'SKILL.md'
+            if current.is_symlink() or not current.is_file() or list(target.iterdir()) != [current]:
+                continue
+            parts = current.read_bytes().split(b'---', 2)
+            expected = route_body(source_root / target.name / 'SKILL.md').encode()
+            if len(parts) == 3 and parts[0] == b'' and parts[2] == expected:
+                plan.append((target, '', 'retire'))
+    for target, _, action in plan:
         saved = backup / target.name
-        if saved.exists():
+        if action != 'unchanged' and saved.exists():
             raise ValueError(f'Backup already exists: {saved}')
-        plan.append((source, target, body, 'replace' if target.exists() else 'create'))
-    for source, target, body, action in plan:
+    for target, body, action in plan:
         print(f'{action}: {target.name}')
         if not apply or action == 'unchanged':
             continue
@@ -59,9 +77,10 @@ def install(source_root: Path, destination: Path, backup: Path, apply=False):
         if target.exists():
             backup.mkdir(parents=True, exist_ok=True)
             shutil.move(str(target), str(backup / target.name))
-        target.mkdir()
-        (target / 'SKILL.md').write_text(body, encoding='utf-8', newline='\n')
-    return [(target.name, action) for _, target, _, action in plan]
+        if action != 'retire':
+            target.mkdir()
+            (target / 'SKILL.md').write_text(body, encoding='utf-8', newline='\n')
+    return [(target.name, action) for target, _, action in plan]
 
 
 def main():
@@ -69,9 +88,11 @@ def main():
     p.add_argument('--skills-root', type=Path, default=ROOT / '.agents/skills')
     p.add_argument('--destination', type=Path, default=Path.home() / '.codex/skills')
     p.add_argument('--backup', type=Path, required=True)
+    p.add_argument('--retire', action='append', default=[], metavar='NAME',
+                   help='Archive a named obsolete route generated from this checkout (repeatable)')
     p.add_argument('--apply', action='store_true')
     a = p.parse_args()
-    install(a.skills_root, a.destination, a.backup, a.apply)
+    install(a.skills_root, a.destination, a.backup, a.apply, a.retire)
 
 
 if __name__ == '__main__':

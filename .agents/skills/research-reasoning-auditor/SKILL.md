@@ -1,6 +1,6 @@
 ---
 name: research-reasoning-auditor
-description: "Audit research purposes, hypotheses, causal or mathematical mechanisms, rivals, proxies and result interpretations; distinguish missing research from missing explanation. Not formal artifact ownership or execution."
+description: "Audit a disputed causal inference, mathematical derivation, proxy or conclusion. Use for targeted challenges or a consequential gap in an argument."
 ---
 
 # Research Reasoning Auditor

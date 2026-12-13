@@ -3,7 +3,18 @@
 > **2026-10-31 storage retirement:** The old decommon runs, training configs and launchers were removed at the researcher's request. Only reusable model/data/checkpoint source and evaluation tools are retained in the archived project directories linked below. Old scientific records below resolve to a byte-preserving archive; historical approvals do not authorize new work. Actual spectral routing is in the separate early spectral execution packages, not the decommon source. [Cleanup receipt](/data/250010109/MoE_Router/storage_cleanup_receipts/20261031T033809Z_decommon_academic_order/completion.json).
 
 
-Verified locally: 2026-09-12
+## 按要验证的计算选择仓库
+
+先指出待查的操作、能使结论翻转的对照和需要保持不变的接口。下表是本地源码入口。复用前核对实际版本、数据口径、可干预位置和已知失败。用已有仓库能回答的问题，先复用其最小实现和测量。只有缺少必要对照时才提出新增实现。新找到的仓库只记来源与版本、可用的组件及一条不能外推的边界。
+
+| 要验证的环节 | 先读哪里 | 复用限制 |
+|---|---|---|
+| 跨轮历史是否改变选专家 | [K1 路由实现](../Projects/small-model-moe/code/1211_history_readout_routing/model_moe.py)与[冻结干预](../Projects/small-model-moe/code/1211_history_readout_routing/diagnose.py) | 核对重建 K1 的模型、训练阶段和干预位置。区分换语境与换专家。 |
+| 控制残差可见信息或公共更新 | [Loop 合成对照](../Projects/small-model-moe/code/1211_loop_mechanisms/synthetic.py) | 可定位充分条件，真实语言训练收益需独立证据。 |
+| 按操作、按模式与共享混训 | [A17 对照实现](../Projects/from-attention-to-search/code/1209_a17_operation_routing/run.py) | 核对每题可用参数、答案曝光和已使用的 DEV。 |
+| 复用自动化实验仓库 | [已有仓库评估](../Projects/auto-research/workbench/selection_cn.md)与[实测脚本](../Projects/auto-research/workbench/qualify_openresearch.py) | 只核对哪段实现适合当前机制。先验收来源、重放和失败恢复。工具验证不提供科研结论或执行授权。 |
+
+`Projects/small_model` 用于只读核对合作者来源。记录上游版本和本地适配的差异。旧训练栈的原核查日期为 2026-09-12。
 
 Read this file before proposing a new model-training implementation or whenever
 the researcher asks to reference or reuse previous training code. It is an

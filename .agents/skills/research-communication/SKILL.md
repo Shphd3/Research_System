@@ -1,23 +1,21 @@
 ---
 name: research-communication
-description: "Write a requested meeting brief, speaking outline, stage Story or curated handoff from named research sources, without changing scientific authority."
+description: "Write or review meeting briefs, collaborator updates, research-line stories, and final reports on settled questions. Package a handoff when requested."
 ---
 
-# Research Communication
+# Research communication
 
-组会结论默认按一分钟准备。每条先讲对研究问题的认识更新，再用一句比较说明依据。以导师接下来需要判断的取舍收尾。具体写法见 [一分钟组会](references/meeting.md#一分钟组会)。
+Write for the decision the reader faces. Verify the decisive evidence in the question log, Anchor or original experiment records. Apply the shared writing standard while reviewing, drafting and revising. [Research writing](../research-writing/SKILL.md)
 
-Choose the requested mode; do not run a serial skill chain:
-- Meeting or speaking: [meeting](references/meeting.md).
-- Research-line synthesis: [story](references/story.md).
-- Curated copy or external sync: [handoff](references/handoff.md).
+Choose figures when they make the decisive comparison or a mechanism easier to follow. Check the rendered SVG, caption and source for each figure used. [Report figure guidance](../../../docs/report_writing.md#publication-ready-svg-figures)
 
-Use canonical evidence. Apply the shared writing standard to the brief, story or handoff. Choose figures that help the reader see the comparison or mechanism. [Research writing](../research-writing/SKILL.md) · [Report figure guidance](../../../docs/report_writing.md#publication-ready-svg-figures)
-Separate derivation, measurement, interpretation and decision. Inspect existing
-work before calling it missing. Preserve negative results and source disagreements.
+| Requested deliverable | What to use |
+|---|---|
+| Meeting brief, speaking notes, or advice on what is ready to discuss | [Meeting](references/meeting.md) for the dated speaking entry or a direct answer. |
+| Collaborator update or research-line synthesis | [Story](references/story.md) for a cumulative account of the question, evidence and next decision. |
+| Final report or review of a settled question | [Final](references/final_report.md) for a self-contained synthesis beside the owning Anchor. |
+| Sending documents or files to the researcher, or syncing named materials | [Handoff](references/handoff.md) for the requested selection and destination. |
 
-Use the current project's question record and dated evidence. Build the talk
-around the conclusion that changes what the team would do next, and the
-reason for that choice. Place the requested reading format in the dated meeting
-folder. Detailed tables and history stay with the experiment.
-Create only the requested output; execution and publication require their own scope.
+When delivering documents or files to this researcher, use the Google Drive handoff workflow even when another skill owns authoring. The researcher's default destination is the dedicated **交接文档** folder. Follow any different destination explicitly requested for the current delivery. [Delivery workflow](references/handoff.md#google-drive-delivery)
+
+Read the relevant mode. Retain adverse evidence and distinguish observations, explanations and decisions. Link full methods and audit tables to their original experiment. [Research writing](../../../docs/report_writing.md)

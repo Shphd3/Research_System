@@ -1,20 +1,13 @@
 ---
 name: experiment-card-writer
-description: "Draft or audit an Anchor-aligned Protocol, or write and audit canonical Summary/Detailed experiment results. Not question redefinition, remote operations or publication."
+description: "Prepare or audit a named experiment's Protocol or formal results. Preserve the pre-run prediction and use existing evidence without duplicating the log."
 ---
 
 # Experiment Protocol And Result Writer
 
-Apply the shared writing standard to Protocol, Summary and Detailed. Use short sentences for the purpose, comparison and decisive result. [Research writing](../research-writing/SKILL.md)
+Use the [experiment workflow](../../../docs/iteration_protocol.md#execution) before execution and for ordinary results. Use this skill for the requested formal artifact. [Record ownership](../../../docs/formal_lane.md#record-ownership) · [Research writing](../research-writing/SKILL.md)
 
-撰写结论段时，每条先写对研究问题的认识更新，再用一句关键结果解释为什么。用对照的对象、分母与方向说明理想假设对目标预测是否合理。完整的实验细节留在 Detailed；一分钟口头版沿用项目组会写法。
-
-The Anchor owns question, model and scientific choices; Protocol owns exact
-execution/approval; Summary owns purpose, necessary model, hypothesis, bounded
-conclusion and supporting analysis in a reader-driven order; Detailed owns
-an understandable account of the actual procedure, provenance, deviations,
-full rounds and artifact lineage, with full audits in owned appendices. Do not invent
-missing scientific choices or create a parallel implementation plan.
+Freeze the distinguishing prediction and what each outcome would change. Put later observations in the result owner, never back into the prediction. Reuse linked evidence for common setup and actual execution. A Summary should make the key inference understandable without repeating the procedure.
 
 ## Read For The Requested Output
 
@@ -39,8 +32,7 @@ read a frozen result contract. Preserve existing valid layouts and language role
 For a requested complete analysis matrix, first delivery of the researcher's own new results, or
 several fitting/learning protocols, apply the shared
 [coverage, fitting-audit and review-mode contract](../../../docs/research_analysis_review_contract.md).
-Keep its task ledger and three recorded audit rounds proportionate; this adds
-no execution authority and does not force unrelated tasks into a full matrix.
+Check the scientific, statistical and implementation risks together. Link existing checks and record material exceptions once.
 
 ## Mechanism And Evidence Checks
 
@@ -63,13 +55,12 @@ its owner contract; design confirmation alone is not execution authorization.
 For results, eligibility and source lineage precede interpretation. Preserve
 `NOT RUN`, `UNKNOWN`, `MISSING`, `INELIGIBLE` and failed predictions. Complete
 factual records while missing human judgment stays unknown; do not fabricate a
-verdict or next decision. Bilingual Summary content and complete Detailed must
+verdict or next decision. The Summary and Detailed must
 agree with frozen scope and actual evidence. Never rewrite source results to fit
 an explanation.
 
 Use the shared [writing rules](../../../docs/report_writing.md) for result delivery.
-With Summary link it first; deliver the decisive result, necessary figure/reading
-sentence and boundary. Use the shared review mode for interpretation and next-step
+Lead with the change in understanding. Give the decisive evidence and link the result. Use the shared review mode for interpretation and next-step
 analysis. Unconfirmed proposals are `AI 建议`.
 Verify chosen contracts, links and repeated fields. Execution, publication and
 scientific transitions remain within explicit authority, without redundant gates.

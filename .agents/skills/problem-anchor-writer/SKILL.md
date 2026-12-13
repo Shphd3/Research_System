@@ -6,13 +6,13 @@ description: "Clarify, create, revise or audit a formal research Anchor and its 
 # Problem Anchor Writer
 
 Maintain one canonical Anchor, never a parallel `design.md`. The researcher owns
-question, prior, model and scientific decisions; AI audits and formalizes confirmed
-meaning, keeping unresolved choices `Unknown`, `BLOCKED` or `AI_PROPOSAL`.
+question, prior, model and scientific decisions. Develop a reasoned AI proposal even when human judgment remains open. Preserve confirmed meaning and mark the proposal's source and status.
 
 ## Route By Change
 
 Read the current Anchor and only decision-bearing parent clauses/evidence.
 Reuse explicit confirmations; ask only for genuinely missing judgment.
+When an agreed question moves into execution, the agent finds or drafts the owning Anchor and links the dated run log. [Experiment workflow](../../../docs/iteration_protocol.md#execution)
 
 | Request | Required contract |
 |---|---|
@@ -42,7 +42,7 @@ priority over unchanged length or subsection order; retain the eight content
 owners, allow necessary modest growth, and put full derivations in linked detail.
 Explain the shortest derivation needed before linking fuller proof; local closure
 does not settle a larger design decision. Links audit meaning, not replace it.
-Preserve language companions and mathematical meaning.
+Keep any existing versions consistent with the same mathematical meaning.
 
 An audit is read-only unless revision is requested. Passing checks is not human
 approval or a scientific state transition. Complete authorized independent checks

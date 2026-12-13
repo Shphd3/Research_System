@@ -69,8 +69,7 @@ its assumptions, proof/computation and evidence.
 Section 6 states the decisive check, separated rival, allowed claim and boundary;
 experimental claims also state the metric and justified threshold.
 Every linked artifact must exist. Inline formulas use `\(...\)`, displays `\[...\]`.
-Canonical English and `_cn.md` companions preserve the same question, model,
-criterion, boundary and next decision unless the user chooses otherwise.
+If the Anchor already has companion versions, keep their question, model, criterion and next decision consistent.
 
 ## Research-Question Contract
 
