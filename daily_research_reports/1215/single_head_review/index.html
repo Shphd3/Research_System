@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单头 Attention 与低频例外 · E02 审核稿</title><style>
+
+:root {
+  color-scheme: light;
+  --ink: #172b40; --muted: #536575; --line: #ced9e1; --paper: #f5f8fa;
+  --focus: #11558b; --change: #975000; --tint: #e9f3fa; --warm: #fff3df;
+  font: 17px/1.75 system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink); background: white;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+main { width: min(100% - 2rem, 48rem); margin: auto; padding: clamp(1.5rem, 5vw, 4rem) 0 }
+h1, h2, h3 { line-height: 1.36; text-wrap: balance; margin: .55em 0 }
+h1 { font-size: clamp(1.7rem, 4vw, 2.32rem) }
+h2 { font-size: clamp(1.3rem, 3vw, 1.65rem) }
+p { max-width: 44em; margin: .8em 0 }
+section, footer { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.25rem }
+a, strong, summary, output { color: var(--focus) }
+small, figcaption, footer { color: var(--muted); font-size: .9rem }
+a, code, pre { overflow-wrap: anywhere }
+pre { white-space: pre-wrap }
+figure { margin: 1rem 0; break-inside: avoid }
+figcaption { margin-top: .6rem }
+figure > svg, .scroll > svg { width: 100%; height: auto; display: block }
+.scroll, .katex-display { overflow-x: auto; max-width: 100%; padding: .4rem 0 }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums }
+th, td { text-align: start; padding: .4rem .7rem; border-bottom: 1px solid var(--line) }
+button, input, select, summary { font: inherit; cursor: pointer; accent-color: var(--focus) }
+input[type=range] { width: min(100%,22rem); vertical-align: middle }
+button, select { color: var(--ink); background: white; border: 1px solid #879baa; padding: .35em .8em; border-radius: .4em }
+button[aria-pressed=true] { background: var(--focus); color: white; border-color: var(--focus) }
+:focus-visible { outline: 3px solid var(--change); outline-offset: 3px }
+@media (max-width: 540px) { :root { font-size: 16px } }
+@media print { main { width: 100%; padding: 0 } :root { font-size: 11pt } .scroll > svg { min-width: 0 !important } }
+
+.sample{background:var(--paper);padding:.7em 1em;border-left:3px solid var(--focus)} .sample b{color:var(--change)}details{margin:.65em 0}button{margin-right:.65em} .scroll>svg{min-width:765px} output{font-weight:600} #demo{padding:.5em 1em;background:var(--tint)}
+</style></head>
+<body><main>
+<header><small>小模型研究　/　E02 单头实验审核稿　/　2026.12.15</small>
+<h1>再教木工领锤子，会让模型忘了另一镇要领针吗？</h1>
+<p>先检查两组能否从同一个模型出发，学同样的普通句，却对例外产生不同的影响。另从还没学过例外时出发，单独看谁学得快。</p>
+<p class="sample" lang="en">In <strong>Alder</strong>, the carpenter visits the depot and receives the <b>hammer</b>.<br>In <strong>Glen</strong>, the carpenter visits the depot and receives the <b>needle</b>.</p>
+<p>停在最后一个 the。两句只换了地名，正确物品就变了。这里借用旧世界 12152 的例子。新世界将重抽规则。当前没有单头实测结果。</p></header>
+<figure><div class="scroll" tabindex="0" aria-label="单头实验比较示意，小屏可左右滑动"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" width="880" height="530" role="img" aria-labelledby="ttl des" xml:lang="zh-CN">
+<title id="ttl">单头实验的两个分叉点</title>
+<desc id="des">先从同一个混训终点出发。普通木工的新更新通过共享参数也能到达例外木工。经互补专家写入后，只有该笔 X 到不了例外。两组都检查旧答案针。学习速度另从同一个预热终点出发，比较不分、随机、学习和理想分发。所有数字只描述计划。</desc>
+<defs>
+ <marker id="arrowG" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#4a6073"/></marker>
+ <marker id="arrowB" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#135f93"/></marker>
+ <style>
+ .review text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:17px;fill:#183248}
+ .review .muted{fill:#496377;font-size:16px}
+ .review .big{font-size:21px;font-weight:700}
+ .review .b{font-weight:700;fill:#135f93}
+ .review .o{font-weight:700;fill:#9b470d}
+ .review .g,.review .blue{fill:none;stroke:#4a6073;stroke-width:2.3;marker-end:url(#arrowG)}
+ .review .blue{stroke:#135f93;marker-end:url(#arrowB)}
+ </style>
+</defs>
+<g class="review">
+<rect width="880" height="530" rx="9" fill="white"/>
+<text x="18" y="30" class="big">A　已经学会了针，再学锤子会忘吗？</text>
+<text x="860" y="29" text-anchor="end" class="muted">单头 · 方案示意 · 未运行</text>
+<text x="18" y="62" class="muted">复制同一个混训终点。两组再读相同的 8,192 句常规文本。下图跟踪其中一句的 X 更新。</text>
+<rect x="14" y="82" width="852" height="224" rx="10" fill="#f3f7fa"/>
+<text x="102" y="113" text-anchor="middle" class="muted">本次训练</text>
+<text x="351" y="113" text-anchor="middle" class="muted">只改第二层 O 的写入</text>
+<text x="722" y="113" text-anchor="middle" class="muted">用另一镇的木工复测</text>
+<text x="102" y="195" text-anchor="middle">普通镇木工</text>
+<text x="102" y="225" text-anchor="middle" class="big">领锤子</text>
+<path class="g" d="M170 206H198V154H248"/>
+<path class="blue" d="M198 206V258H248"/>
+<circle cx="198" cy="206" r="4" fill="#4a6073"/>
+<rect x="254" y="132" width="194" height="45" rx="6" fill="white" stroke="#8da2b4"/>
+<text x="351" y="161" text-anchor="middle">共享参数写入 X</text>
+<path class="g" d="M448 154H615"/>
+<text x="532" y="142" text-anchor="middle" class="muted">仍可传递</text>
+<text x="721" y="161" text-anchor="middle" class="o">针的概率怎么变？</text>
+<path d="M249 204H839" stroke="#c9d7e2" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="254" y="236" width="194" height="45" rx="6" fill="#e1effa" stroke="#135f93"/>
+<text x="351" y="265" text-anchor="middle" class="b">专家 1、2 写入 X</text>
+<path d="M448 258H530" stroke="#135f93" stroke-width="2.4"/>
+<path d="M530 246V270" stroke="#135f93" stroke-width="4"/>
+<text x="534" y="238" text-anchor="middle" class="b">这笔 X 隔开</text>
+<text x="721" y="251" text-anchor="middle" class="b">读取专家 3、4</text>
+<text x="721" y="280" text-anchor="middle" class="o">针的概率怎么变？</text>
+<text x="20" y="334">两组对普通木工自身的这笔 X 改动相同。其他更新仍能改变“针”的概率。</text>
+<path d="M16 354H864" stroke="#adc1d0"/>
+<text x="18" y="389" class="big">B　还没见过例外时，谁先学会？</text>
+<text x="18" y="418" class="muted">从更早的同一个预热终点分四路。混训 40,960 句，其中 1,024 句包含例外。</text>
+<g text-anchor="middle">
+<path d="M229 441V513M440 441V513M651 441V513" stroke="#cad8e1"/>
+<text x="123" y="462" font-weight="700">Dense</text>
+<text x="123" y="495" class="muted">全部共享</text>
+<text x="334" y="462" font-weight="700">固定随机</text>
+<text x="334" y="495" class="muted">每种组合抽一对</text>
+<text x="545" y="462" class="b">学习分发</text>
+<text x="545" y="495" class="muted">只看前文选一对</text>
+<text x="756" y="462" class="o">理想分发</text>
+<text x="756" y="495" class="muted">额外知道是否例外</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption>先看上半张图的两条路径。每层只有一个注意力头。四个专家是读完前文后可以选择的四套输出参数。两组都用同样的专家分组。下半张图换了起点，单独测试学习速度。</figcaption></figure>
+<section><h2>哪一笔更新能传过去？</h2>
+<p>注意力先读出前文。输出投影 O 再把读到的内容写回模型。我们把“用一组常用输入改变其他输出”的这部分更新记作 X。是否与例外有关，需要靠预测变化来判断。</p>
+<p>普通木工把 X 写给专家 1、2。两位各分一半，读取时各占一半。把写入步长加倍，普通木工自己收到的影响就和共享时相同。试着改变例外木工调用的专家。</p>
+<div id="choices" hidden><button data-m="0" aria-pressed="true">3、4</button><button data-m="1" aria-pressed="false">1、3</button><button data-m="2" aria-pressed="false">1、2</button></div>
+<p id="demo" hidden><output id="answer" aria-live="polite"></output></p>
+<noscript>选 3、4 时系数为 0。选 1、3 时为一半。选 1、2 时为 1。</noscript>
+<p>这些系数来自门权，只描述一笔 X 经过专家时保留的比例。针的概率还受其他职业、其他更新和后续计算影响。要实际重问模型。</p>
+<details><summary>为什么另设两组步长对照</summary>
+<p>如果不加倍，普通木工自己也只收到一半。它可能只是学得轻，所以忘得少。为此比较专家原步与共享半步。最后固定训练结果，只打乱例外读取 X 的专家对。若仍然同样好，就缺少支持定向分组的证据。</p></details>
+<details><summary>怎么选“常用输入”</summary><p>预热后分别按出现频率、响应能量、O 的奇异值和常规梯度一致性各选 8 对输入与输出方向。用每种定义独立重复同一个比较。四种结果等权。不能从结果里挑一种最有利的。</p></details></section>
+<section><h2>看什么结果才值得继续？</h2>
+<p><strong>A　保住例外。</strong> 先确认模型学会了例外，且共享更新确实让它遗忘。再比较 42 项例外的正确答案损失。专家组若损失更低，还要胜过共享半步和乱换专家，且不能明显牺牲常规题和整体表现。</p>
+<p><strong>B　更快学会。</strong> 每 64 步看一次。暂定连续两次例外正确率达到 70%、常规达到 95%。比较达标需要的词元数，同时列出没达标的世界。理想门额外知道规则身份，只有学习门依靠前文本身学着选专家。</p>
+<p>理想分组若能保护例外，下一步才值得检验模型能否靠文本学会分配 X。四种方法的效率排名本身不能证明哪部分更新起了作用。</p></section>
+<footer>待审方案。研究对象为两层、每层一个 96 维头的合成语言模型。只在物品预测前的第二层 O 加入条件参数。未启动训练。数据构造沿用 E01 的 world.py。详细条件见项目问题 12 的 E02 第 7 至 17 节。</footer>
+</main>
+<script>const buttons=Array.from(document.querySelectorAll("[data-m]"));
+const lines=["共用 0 位。相对共享写入，这笔 X 的系数为 0。","共用 1 位。相对共享写入，这笔 X 的系数为 1/2。","共用 2 位。相对共享写入，这笔 X 的系数为 1。"];
+function pick(b){buttons.forEach(k=>k.setAttribute("aria-pressed",String(k===b)));document.querySelector("#answer").textContent=lines[Number(b.dataset.m)];}
+buttons.forEach(b=>b.addEventListener("click",()=>pick(b)));pick(buttons[0]);
+document.querySelector("#choices").hidden=false;document.querySelector("#demo").hidden=false;</script>
+</body></html>

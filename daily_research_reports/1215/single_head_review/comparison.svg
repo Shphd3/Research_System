@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" width="880" height="530" role="img" aria-labelledby="ttl des" xml:lang="zh-CN">
+<title id="ttl">单头实验的两个分叉点</title>
+<desc id="des">先从同一个混训终点出发。普通木工的新更新通过共享参数也能到达例外木工。经互补专家写入后，只有该笔 X 到不了例外。两组都检查旧答案针。学习速度另从同一个预热终点出发，比较不分、随机、学习和理想分发。所有数字只描述计划。</desc>
+<defs>
+ <marker id="arrowG" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#4a6073"/></marker>
+ <marker id="arrowB" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#135f93"/></marker>
+ <style>
+ .review text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:17px;fill:#183248}
+ .review .muted{fill:#496377;font-size:16px}
+ .review .big{font-size:21px;font-weight:700}
+ .review .b{font-weight:700;fill:#135f93}
+ .review .o{font-weight:700;fill:#9b470d}
+ .review .g,.review .blue{fill:none;stroke:#4a6073;stroke-width:2.3;marker-end:url(#arrowG)}
+ .review .blue{stroke:#135f93;marker-end:url(#arrowB)}
+ </style>
+</defs>
+<g class="review">
+<rect width="880" height="530" rx="9" fill="white"/>
+<text x="18" y="30" class="big">A　已经学会了针，再学锤子会忘吗？</text>
+<text x="860" y="29" text-anchor="end" class="muted">单头 · 方案示意 · 未运行</text>
+<text x="18" y="62" class="muted">复制同一个混训终点。两组再读相同的 8,192 句常规文本。下图跟踪其中一句的 X 更新。</text>
+<rect x="14" y="82" width="852" height="224" rx="10" fill="#f3f7fa"/>
+<text x="102" y="113" text-anchor="middle" class="muted">本次训练</text>
+<text x="351" y="113" text-anchor="middle" class="muted">只改第二层 O 的写入</text>
+<text x="722" y="113" text-anchor="middle" class="muted">用另一镇的木工复测</text>
+<text x="102" y="195" text-anchor="middle">普通镇木工</text>
+<text x="102" y="225" text-anchor="middle" class="big">领锤子</text>
+<path class="g" d="M170 206H198V154H248"/>
+<path class="blue" d="M198 206V258H248"/>
+<circle cx="198" cy="206" r="4" fill="#4a6073"/>
+<rect x="254" y="132" width="194" height="45" rx="6" fill="white" stroke="#8da2b4"/>
+<text x="351" y="161" text-anchor="middle">共享参数写入 X</text>
+<path class="g" d="M448 154H615"/>
+<text x="532" y="142" text-anchor="middle" class="muted">仍可传递</text>
+<text x="721" y="161" text-anchor="middle" class="o">针的概率怎么变？</text>
+<path d="M249 204H839" stroke="#c9d7e2" stroke-width="1.3" stroke-dasharray="3 5"/>
+<rect x="254" y="236" width="194" height="45" rx="6" fill="#e1effa" stroke="#135f93"/>
+<text x="351" y="265" text-anchor="middle" class="b">专家 1、2 写入 X</text>
+<path d="M448 258H530" stroke="#135f93" stroke-width="2.4"/>
+<path d="M530 246V270" stroke="#135f93" stroke-width="4"/>
+<text x="534" y="238" text-anchor="middle" class="b">这笔 X 隔开</text>
+<text x="721" y="251" text-anchor="middle" class="b">读取专家 3、4</text>
+<text x="721" y="280" text-anchor="middle" class="o">针的概率怎么变？</text>
+<text x="20" y="334">两组对普通木工自身的这笔 X 改动相同。其他更新仍能改变“针”的概率。</text>
+<path d="M16 354H864" stroke="#adc1d0"/>
+<text x="18" y="389" class="big">B　还没见过例外时，谁先学会？</text>
+<text x="18" y="418" class="muted">从更早的同一个预热终点分四路。混训 40,960 句，其中 1,024 句包含例外。</text>
+<g text-anchor="middle">
+<path d="M229 441V513M440 441V513M651 441V513" stroke="#cad8e1"/>
+<text x="123" y="462" font-weight="700">Dense</text>
+<text x="123" y="495" class="muted">全部共享</text>
+<text x="334" y="462" font-weight="700">固定随机</text>
+<text x="334" y="495" class="muted">每种组合抽一对</text>
+<text x="545" y="462" class="b">学习分发</text>
+<text x="545" y="495" class="muted">只看前文选一对</text>
+<text x="756" y="462" class="o">理想分发</text>
+<text x="756" y="495" class="muted">额外知道是否例外</text>
+</g>
+</g>
+</svg>
