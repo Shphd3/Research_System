@@ -1,0 +1,265 @@
+{
+  "run": {
+    "setting": "a0_8l_mid_split_hier_qo",
+    "out_dir": "/data/250010109/MoE_Router/experiments/1202_a0_mid_split/runs/formal",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "seed": 17,
+    "backbone_checkpoint": null,
+    "backbone_config": null,
+    "log_every": 1,
+    "eval_every": 250,
+    "checkpoint_every": 500,
+    "keep_last_checkpoints": 3
+  },
+  "model": {
+    "vocab_size": 151936,
+    "max_seq_len": 2048,
+    "hidden_size": 1024,
+    "intermediate_size": 1536,
+    "num_hidden_layers": 8,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "rms_norm_eps": 1e-06,
+    "rope_theta": 1000000.0,
+    "initializer_range": 0.02,
+    "attention_dropout": 0,
+    "head_type": "dot",
+    "a0_moe": {
+      "enabled": true,
+      "num_experts": 8,
+      "top_k": 2,
+      "bias_update_rate": 0.001
+    },
+    "split_attention": {
+      "enabled": true,
+      "target_layers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fusion": "smooth_gate",
+      "gamma_init": 0.1,
+      "per_head_gate": false,
+      "alpha_res": 1.0,
+      "learnable_alpha_res": false
+    },
+    "shared_kv_pool": {
+      "enabled": false
+    },
+    "hier_qo_experts": {
+      "enabled": true,
+      "target_layers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "num_experts": 4,
+      "rank": 8,
+      "router_mode": "annealed_gate",
+      "top_k": 1,
+      "temperature_start": 2.0,
+      "temperature_end": 0.5,
+      "anneal_steps": 572,
+      "hard_after_steps": 572,
+      "ortho_loss_weight": 0.0001,
+      "load_balance_weight": 0.01,
+      "full_probe_rank": 4,
+      "random_seed": 1729
+    }
+  },
+  "rankone": {
+    "enabled": true,
+    "target_layers": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "target_suffixes": [
+      "self_attn.q_proj",
+      "self_attn.k_proj",
+      "self_attn.v_proj",
+      "self_attn.o_proj"
+    ],
+    "forward_mode": "factorized",
+    "geometry_step_mode": "grouped",
+    "expert_mutual_orthogonality": false,
+    "expert_scale_mode": "fixed_at_extraction",
+    "strategy": "direction_stability",
+    "direction_stability": {
+      "interval_steps": 191,
+      "phase_offset_steps": 190,
+      "score_threshold": 0.99,
+      "required_consecutive_windows": 3,
+      "min_spectral_gap_ratio": 0
+    },
+    "step0_check": false,
+    "threshold_tolerance": 1e-06,
+    "find_unused_parameters": true
+  },
+  "spectral_normalization": {
+    "enabled": false
+  },
+  "distributed": {
+    "world_size": 4
+  },
+  "data": {
+    "manifest": "/data/250010109/training_data_views/dclm_pair_v1/manifest.json",
+    "sampler": "ReferenceTopologyBlockSampler",
+    "training_view": "/data/250010109/training_data_views/dclm_pair_v1/train",
+    "validation_view": "/data/250010109/training_data_views/dclm_pair_v1/validation"
+  },
+  "training": {
+    "max_steps": 3815,
+    "micro_batch_size": 16,
+    "grad_accum_steps": 2,
+    "fail_on_nonfinite": true,
+    "architecture_metrics": false,
+    "recompute_split_layers": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.0003,
+    "min_lr_ratio": 1.0,
+    "warmup_steps": 1000,
+    "schedule_steps": 190749,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "fused_ordinary": true
+  },
+  "evaluation": {
+    "validation_sequences": 1024,
+    "micro_batch_size": 2,
+    "batches": 128,
+    "at_step_zero": true,
+    "initial_validation_sequences": 32,
+    "at_milestones": true,
+    "at_reference_stage_step": 200,
+    "token_file": "/data/250010109/MoE_Router/experiments/20261109_teacher_routing_signal_concentration/data/EVAL_tokens.npy",
+    "frozen_code_root": "/data/250010109/MoE_Router/experiments/20261109_teacher_routing_signal_concentration/data",
+    "reduction": "sum CE / valid targets",
+    "native_evaluator": "evaluation.evaluate_features"
+  },
+  "spectral_monitor": {
+    "enabled": true,
+    "interval": 250
+  },
+  "a0_reference": {
+    "source_dir": "/data/250010109/MoE_Router/experiments/20261109_teacher_routing_signal_concentration",
+    "resolved_config": "/data/250010109/MoE_Router/experiments/20261109_teacher_routing_signal_concentration/runs/A0/resolved_config.json",
+    "resolved_sha256": "873070c6e83ed0d462dc7d90b23d50e5dd5bd82c8f3e3e4a2f8f3e93579dda7d",
+    "native_contract": {
+      "arm": "A0",
+      "auxiliary_balance_loss": "NONE",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "bias_update": "0.001*sign(global_valid_tokens*topk/experts-global_expert_count)",
+      "checkpoint_boundary_policy": "Dense_exact_target_mask_first_complete_optimizer_update_with_prefix_supervision",
+      "checkpoint_checksum": true,
+      "checkpoint_every_seconds": null,
+      "checkpoint_every_updates": 500,
+      "data_dir": "/data/250010109/training_data_views/dclm_pair_v1/train",
+      "data_manifest_path": "/data/250010109/training_data_views/dclm_pair_v1/manifest.json",
+      "data_manifest_sha256": "8a91bdbb0eb537bd80612015b99f178ca1cbb54a2fa7cf8442ab1eae7f0a2f2d",
+      "data_order": "Dense actual ReferenceTopologyBlockSampler,4reference ranks,32sequences/reference/update; four physical ranks reproduce paired8rank stream",
+      "distill_lambda": 0.1,
+      "distill_tau": null,
+      "drop_partial_superblock": false,
+      "enforce_dense_history": true,
+      "epsilon": 1e-08,
+      "eval_micro_batch_size": 2,
+      "evaluation_root": "/data/250010109/MoE_Router/experiments/20261109_teacher_routing_signal_concentration/eval",
+      "fused_optimizer": true,
+      "global_valid_tokens_per_update": 262144,
+      "grad_clip": 1.0,
+      "gradient_accumulation_steps": 2,
+      "historical_missing_milestones": [],
+      "initial_model_asset": "checkpoint_moe_baseline_dense_aligned_initial_20261030",
+      "keep_last_n_checkpoints": 2,
+      "learning_rate": 0.0003,
+      "lr_peak_multiplier": 1.0,
+      "max_steps": 3815,
+      "micro_batch_size": 16,
+      "milestone_tokens": [
+        262144000,
+        524288000,
+        786432000,
+        1000079360
+      ],
+      "model": {
+        "ce_chunk_tokens": 128,
+        "checkpoint_ce": true,
+        "gradient_checkpointing": false,
+        "head_dim": 128,
+        "hidden_size": 1024,
+        "initializer_range": 0.02,
+        "intermediate_size": 1536,
+        "load_bias_update_rate": 0.001,
+        "max_position_embeddings": 2048,
+        "num_attention_heads": 16,
+        "num_experts": 8,
+        "num_experts_per_tok": 2,
+        "num_hidden_layers": 8,
+        "num_key_value_heads": 8,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 1000000.0,
+        "tie_word_embeddings": true,
+        "vocab_size": 151936
+      },
+      "reference_sequences_per_lane_per_update": 32,
+      "reference_world_size": 4,
+      "resume_tolerance": {
+        "loss_atol": 1e-06,
+        "loss_rtol": 1e-06,
+        "parameter_atol": 1e-07,
+        "parameter_rtol": 1e-06
+      },
+      "routing_mode": "native",
+      "sampler_block_size": 512,
+      "schedule": "linear_warmup_then_constant_matching_Dense_actual_engine",
+      "schedule_horizon_max_steps": 190749,
+      "schedule_horizon_tokens": 50000000000,
+      "scope": "A17_13_R03_teacher_routing_1b",
+      "score_source": null,
+      "seed": 17,
+      "seq_len": 2048,
+      "shuffle_blocks": false,
+      "target_tokens": 1000079360,
+      "teacher": "NONE",
+      "tokenizer_name_or_path": "/data/share/Qwen3-0.6B-Base",
+      "unique_data_tokens": 30000000000,
+      "validation_dir": "/data/250010109/training_data_views/dclm_pair_v1/validation",
+      "validation_every_updates": 250,
+      "validation_sequences": 1024,
+      "warmup_steps": 1000,
+      "weight_decay": 0.1,
+      "world_size": 4
+    },
+    "initial_identity": {
+      "experts_independent": true,
+      "parameters": {
+        "experts": 301989888,
+        "router": 65536,
+        "shared": 205933568,
+        "total": 507988992
+      },
+      "path": "/data/250010109/MoE_Router/experiments/20261030_dense_aligned_moe_baseline/inputs/initial_state.pt",
+      "seed": 17,
+      "sha256": "02e8ca8bd6984b223d97ab4eb09e34a009c4047239b078bcd1cacc3f2580169c"
+    }
+  }
+}

@@ -1,0 +1,500 @@
+[
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "power",
+    "parameters": {
+      "log_A": 4.464397639454338,
+      "alpha": 2.0831441690605317,
+      "A": 86.86868750693971
+    }
+  },
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "exponential",
+    "parameters": {
+      "log_A": -5.125575457867757,
+      "rate": 8.425637508807464,
+      "A": 0.005942796543272257
+    }
+  },
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "shifted_power",
+    "parameters": {
+      "log_A": 99.99999999999939,
+      "alpha": 13.445300341868979,
+      "log_shift": 7.795538608710542,
+      "A": 2.6881171418144926e+43,
+      "shift": 2429.7377500258162
+    }
+  },
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "stretched_exponential",
+    "parameters": {
+      "log_A": -6.605284230212981,
+      "rate": 8.325199819752234,
+      "stretch": 2.0460267658481515,
+      "A": 0.0013531984990919337
+    }
+  },
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "broken_power",
+    "parameters": {
+      "log_A": -4.046081553997469,
+      "alpha": 0.408513338156033,
+      "beta": 19.999999999999996,
+      "log_break": 7.624618986159398,
+      "A": 0.01749077720210594,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "edge_power",
+    "parameters": {
+      "log_A": -1.9516526096582982,
+      "alpha": 0.8107619282097189,
+      "log_shift": 1.7519830280180473,
+      "edge_gamma": 2.001300089450453,
+      "A": 0.14203914225839095,
+      "shift": 5.76602553652794
+    }
+  },
+  {
+    "layer": 3,
+    "site": "attention_out",
+    "model": "broken_edge",
+    "parameters": {
+      "log_A": -2.7757962350675838,
+      "alpha": 0.6622478249782151,
+      "beta": 3.3227598537932637,
+      "log_break": 7.624618986159398,
+      "edge_gamma": 1.8249568110106649,
+      "A": 0.062299851609124116,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "power",
+    "parameters": {
+      "log_A": 4.219649194410906,
+      "alpha": 0.773568948312139,
+      "A": 68.00962194865134
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "exponential",
+    "parameters": {
+      "log_A": 0.35949455380496614,
+      "rate": 2.531228049077456,
+      "A": 1.4326051267212068
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "shifted_power",
+    "parameters": {
+      "log_A": 4.851533711036308,
+      "alpha": 0.8624000765469337,
+      "log_shift": 2.9099569623916914,
+      "A": 127.93645700846987,
+      "shift": 18.35600855131171
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "stretched_exponential",
+    "parameters": {
+      "log_A": 4.081234353356486,
+      "rate": 5.8926767771458985,
+      "stretch": 0.1816565357069559,
+      "A": 59.21852133551035
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "broken_power",
+    "parameters": {
+      "log_A": 3.335422418002493,
+      "alpha": 0.5994658959297752,
+      "beta": 2.6405776566155534,
+      "log_break": 7.624618986159398,
+      "A": 28.09024654381925,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "edge_power",
+    "parameters": {
+      "log_A": 3.520419709464237,
+      "alpha": 0.6364297250571248,
+      "log_shift": -8.999999999999986,
+      "edge_gamma": 0.2096175921362938,
+      "A": 33.79861108430149,
+      "shift": 0.0001234098040866813
+    }
+  },
+  {
+    "layer": 3,
+    "site": "mlp_in",
+    "model": "broken_edge",
+    "parameters": {
+      "log_A": 3.7101076734304623,
+      "alpha": 0.7120700467573741,
+      "beta": 0.6300899687966097,
+      "log_break": 2.7991678522528662,
+      "edge_gamma": 0.21278122165965382,
+      "A": 40.858205633315656,
+      "break": 16.430968087466294
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "power",
+    "parameters": {
+      "log_A": 5.672869792420061,
+      "alpha": 2.342211019286532,
+      "A": 290.86806876333657
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "exponential",
+    "parameters": {
+      "log_A": -5.087317596270157,
+      "rate": 9.518310733190399,
+      "A": 0.006174560356873709
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "shifted_power",
+    "parameters": {
+      "log_A": 99.99999999999999,
+      "alpha": 13.673627549766929,
+      "log_shift": 7.657132084209995,
+      "A": 2.688117141816097e+43,
+      "shift": 2115.681124275787
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "stretched_exponential",
+    "parameters": {
+      "log_A": -6.744441116579464,
+      "rate": 9.408316221425153,
+      "stretch": 2.0329269296591335,
+      "A": 0.0011774065284546093
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "broken_power",
+    "parameters": {
+      "log_A": -4.056826602011484,
+      "alpha": 0.4242511913140629,
+      "beta": 19.999999999999996,
+      "log_break": 7.535901856940225,
+      "A": 0.017303844062590095,
+      "break": 1874.13379739796
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "edge_power",
+    "parameters": {
+      "log_A": -0.47199314144644505,
+      "alpha": 1.0744318049759294,
+      "log_shift": 3.4292210537320367,
+      "edge_gamma": 2.174152918325306,
+      "A": 0.6237577909792962,
+      "shift": 30.852600868922224
+    }
+  },
+  {
+    "layer": 11,
+    "site": "attention_out",
+    "model": "broken_edge",
+    "parameters": {
+      "log_A": -2.8146042841432997,
+      "alpha": 0.6757904992787548,
+      "beta": 6.024816305400267,
+      "log_break": 7.624618986159398,
+      "edge_gamma": 1.8497167391075262,
+      "A": 0.05992842867809863,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "power",
+    "parameters": {
+      "log_A": 4.960471869706724,
+      "alpha": 0.9252475409039197,
+      "A": 142.66109746717692
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "exponential",
+    "parameters": {
+      "log_A": 0.33835350239882644,
+      "rate": 3.0173897962011456,
+      "A": 1.4026362510555952
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "shifted_power",
+    "parameters": {
+      "log_A": 5.600326517722874,
+      "alpha": 1.0154523563425741,
+      "log_shift": 2.6850396949876285,
+      "A": 270.5147208580762,
+      "shift": 14.658783248933707
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "stretched_exponential",
+    "parameters": {
+      "log_A": 5.093011046904772,
+      "rate": 7.337544117926604,
+      "stretch": 0.1716350234008838,
+      "A": 162.87956243040878
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "broken_power",
+    "parameters": {
+      "log_A": 3.941300147804365,
+      "alpha": 0.7245740119185639,
+      "beta": 3.0771869855015805,
+      "log_break": 7.624618986159398,
+      "A": 51.48549655955017,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "edge_power",
+    "parameters": {
+      "log_A": 4.18756997319876,
+      "alpha": 0.7736589722787656,
+      "log_shift": -8.999999999989376,
+      "edge_gamma": 0.23170363859912627,
+      "A": 65.86254858437067,
+      "shift": 0.00012340980408799071
+    }
+  },
+  {
+    "layer": 11,
+    "site": "mlp_in",
+    "model": "broken_edge",
+    "parameters": {
+      "log_A": 4.113269997797236,
+      "alpha": 0.7589530271095156,
+      "beta": 1.160721885133523,
+      "log_break": 7.624618986159398,
+      "edge_gamma": 0.2017981028355909,
+      "A": 61.146339405427554,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "power",
+    "parameters": {
+      "log_A": 9.552959602487492,
+      "alpha": 2.381070560815483,
+      "A": 14086.322955989797
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "exponential",
+    "parameters": {
+      "log_A": -1.561300371188778,
+      "rate": 9.325298664008532,
+      "A": 0.20986299389746135
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "shifted_power",
+    "parameters": {
+      "log_A": 99.99999999999986,
+      "alpha": 13.257496251221319,
+      "log_shift": 7.626822627228607,
+      "A": 2.6881171418157533e+43,
+      "shift": 2052.5180331431216
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "stretched_exponential",
+    "parameters": {
+      "log_A": -2.6601969985337353,
+      "rate": 9.023094685552946,
+      "stretch": 1.5318559724129892,
+      "A": 0.06993444340473522
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "broken_power",
+    "parameters": {
+      "log_A": 1.0609608980421092,
+      "alpha": 0.7099431253198095,
+      "beta": 19.999999999999996,
+      "log_break": 7.616199496222684,
+      "A": 2.889145830456573,
+      "break": 2030.829270434832
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "edge_power",
+    "parameters": {
+      "log_A": 3.5370219294432164,
+      "alpha": 1.1747590991724386,
+      "log_shift": 2.0914086024517573,
+      "edge_gamma": 1.949314161467761,
+      "A": 34.36442696392319,
+      "shift": 8.096311620281298
+    }
+  },
+  {
+    "layer": 23,
+    "site": "attention_out",
+    "model": "broken_edge",
+    "parameters": {
+      "log_A": 2.1812023489982906,
+      "alpha": 0.9339272231926741,
+      "beta": 4.924319453463484,
+      "log_break": 7.624618986159398,
+      "edge_gamma": 1.691688688351824,
+      "A": 8.856949003053987,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "power",
+    "parameters": {
+      "log_A": 5.306787211241613,
+      "alpha": 0.8903737136031414,
+      "A": 201.70116306232103
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "exponential",
+    "parameters": {
+      "log_A": 0.8495475203910762,
+      "rate": 2.8849990251362203,
+      "A": 2.3385884489043622
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "shifted_power",
+    "parameters": {
+      "log_A": 5.636319962594201,
+      "alpha": 0.9371967055969471,
+      "log_shift": 1.8719833884422514,
+      "A": 280.42882868630426,
+      "shift": 6.50117798174301
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "stretched_exponential",
+    "parameters": {
+      "log_A": 6.501715844115753,
+      "rate": 8.10369812698357,
+      "stretch": 0.14234562031957876,
+      "A": 666.2838920905493
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "broken_power",
+    "parameters": {
+      "log_A": 4.373342480181465,
+      "alpha": 0.7065797128192381,
+      "beta": 2.861304117905903,
+      "log_break": 7.624618986159398,
+      "A": 79.30827550894813,
+      "break": 2047.9999999999984
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "edge_power",
+    "parameters": {
+      "log_A": 4.440897202219907,
+      "alpha": 0.7205475648453024,
+      "log_shift": -8.999999999999998,
+      "edge_gamma": 0.2595794214088728,
+      "A": 84.85103607061663,
+      "shift": 0.00012340980408667978
+    }
+  },
+  {
+    "layer": 23,
+    "site": "mlp_in",
+    "model": "broken_edge",
+    "parameters": {
+      "log_A": 4.808335338243655,
+      "alpha": 0.7996945372562068,
+      "beta": 0.465299170130413,
+      "log_break": 6.374308199504694,
+      "edge_gamma": 0.3232458664324651,
+      "A": 122.52748084368685,
+      "break": 586.5794945595306
+    }
+  }
+]

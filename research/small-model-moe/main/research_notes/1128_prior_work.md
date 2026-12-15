@@ -17,7 +17,7 @@
 
 ## 哪些架构实际训练过
 
-DCLM 学生主线是 8 个 Transformer 块，残差宽 1,024。表中“宽”指 SwiGLU 中间宽度；每个启动的专家仍可读完整残差，除非注明了输入投影。专家组之间的层级、Transformer 的网络深度和教师 SAE 的取样层位是三个不同的坐标。[模型记录](../../../../Projects/small_model/users/XingyuDeng/ablation/training_record.md) · [八层父叶与 Flat 源码](/data/250010109/MoE_Router/experiments/1127_hier_teacher_50b/arms.py) · [HD4 源码](/data/250010109/MoE_Router/experiments/1127_qwen_hd4_oracle/hd4_model.py)
+DCLM 学生主线是 8 个 Transformer 块，残差宽 1,024。表中“宽”指 SwiGLU 中间宽度；每个启动的专家仍可读完整残差，除非注明了输入投影。专家组之间的层级、Transformer 的网络深度和教师 SAE 的取样层位是三个不同的坐标。[模型记录](https://github.com/memxlife/small_model/blob/7a03131d9e0d00b5f26be461be6334c2de41fd64/users/XingyuDeng/ablation/training_record.md) · [八层父叶与 Flat 源码](/data/250010109/MoE_Router/experiments/1127_hier_teacher_50b/arms.py) · [HD4 源码](/data/250010109/MoE_Router/experiments/1127_qwen_hd4_oracle/hd4_model.py)
 
 | 架构 | 设计依据和实际执行 | 可判读的结果 |
 |---|---|---|

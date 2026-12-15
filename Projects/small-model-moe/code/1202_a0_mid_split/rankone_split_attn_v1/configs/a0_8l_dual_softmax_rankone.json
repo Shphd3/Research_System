@@ -1,0 +1,116 @@
+{
+  "run": {
+    "setting": "a0_8l_dual_softmax_rankone",
+    "out_dir": "runs/a0_8l_dual_softmax_rankone",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "seed": 17,
+    "backbone_checkpoint": null,
+    "backbone_config": null,
+    "log_every": 1,
+    "eval_every": 20,
+    "checkpoint_every": 20
+  },
+  "model": {
+    "vocab_size": 151936,
+    "max_seq_len": 2048,
+    "hidden_size": 1024,
+    "intermediate_size": 1536,
+    "num_hidden_layers": 8,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "rms_norm_eps": 0.000001,
+    "rope_theta": 1000000,
+    "initializer_range": 0.02,
+    "attention_dropout": 0,
+    "head_type": "dot",
+    "a0_moe": {
+      "enabled": true,
+      "num_experts": 8,
+      "top_k": 2,
+      "bias_update_rate": 0.001
+    },
+    "split_attention": {
+      "enabled": true,
+      "target_layers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fusion": "smooth_gate",
+      "gamma_init": 0,
+      "per_head_gate": false,
+      "alpha_res": 1,
+      "learnable_alpha_res": false
+    }
+  },
+  "rankone": {
+    "enabled": true,
+    "target_layers": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "target_suffixes": [
+      "self_attn.q_proj",
+      "self_attn.k_proj",
+      "self_attn.v_proj",
+      "self_attn.o_proj"
+    ],
+    "forward_mode": "factorized",
+    "geometry_step_mode": "grouped",
+    "expert_mutual_orthogonality": false,
+    "expert_scale_mode": "fixed_at_extraction",
+    "strategy": "direction_stability",
+    "direction_stability": {
+      "interval_steps": 125,
+      "phase_offset_steps": 93,
+      "score_threshold": 0.99,
+      "required_consecutive_windows": 3,
+      "min_spectral_gap_ratio": 0
+    },
+    "step0_check": false,
+    "threshold_tolerance": 0.000001,
+    "find_unused_parameters": true
+  },
+  "spectral_normalization": {
+    "enabled": false
+  },
+  "distributed": {
+    "world_size": 4
+  },
+  "data": {
+    "manifest": "inputs/dclm_pair_v1/manifest.json",
+    "sampler": "sequential"
+  },
+  "training": {
+    "max_steps": 20,
+    "micro_batch_size": 16,
+    "grad_accum_steps": 2,
+    "fail_on_nonfinite": true,
+    "architecture_metrics": true
+  },
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.0003,
+    "min_lr_ratio": 1,
+    "warmup_steps": 1000,
+    "schedule_steps": 2000,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-8,
+    "grad_clip": 1
+  },
+  "evaluation": {
+    "batches": 2,
+    "micro_batch_size": 1
+  },
+  "spectral_monitor": {
+    "enabled": true,
+    "interval": 100
+  }
+}

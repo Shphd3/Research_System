@@ -1,3 +1,21 @@
 # 会议原件
 
-本目录在共享工作区保存 11 月 23 日至 28 日的逐字稿、勘误和沟通原件。系统 Git 保存[组会讨论稿](../../../../daily_research_reports/1128/meeting_report/feature_grouping_cn.md)、[前两轮研究进展](../../main/research_notes/1128_prior_work.md)与[原件校验清单](../source_documents.tsv)。需要核对原话时，按清单的相对路径在共享盘打开原件。
+本目录在共享工作区保存 11 月 23 日至 30 日的逐字稿、勘误和沟通原件。系统 Git 保存[组会讨论稿](../../../../daily_research_reports/1128/meeting_report/feature_grouping_cn.md)、[前两轮研究进展](../../main/research_notes/1128_prior_work.md)与[原件校验清单](../source_documents.tsv)。需要核对原话时，按清单的相对路径在共享盘打开原件。
+
+### 11 月 27 日小模型训练 3 · 分段原件
+
+以下沿用分段附件的标题，时间从各段开头算起。另可查阅[此前保存的合并稿](<1127 小模型训练 3 · 三段讨论逐字稿与会议纪要.md>)。
+
+| 录音 | 原话定位 |
+|---|---|
+| [星宇讨论](<1127 小模型训练 3：dxy 讨论 1.md>) | 01:05 起追查失效假设，02:08 起讨论合学判据，02:35 起讨论下游代理，04:00 起举单个公共特征的宽度例题。 |
+| [HZD 讨论](<1127 小模型训练 3：hzd 学长讨论 2.md>) | 00:00 起讨论可复现的推理和观测平台，03:30 起讨论如何复盘原先的推理。 |
+| [Ruijun 与 Zhendong 讨论](<1127 小模型训练 3：ruijun 与 zhendong 讨论.md>) | 05:50 起用数学与代码说明跨分支复用，11:58 起比较共享与分学，16:16 起区分分类线索和类内信息的维度。 |
+
+### 11 月 30 日小模型讨论（四）· Attention 拆分
+
+13:49 起讨论常见要素怎样组成值得学习的长尾，27:36 起讨论如何在长推理中观察表征迁移，47:30 起讨论在已有小模型的中层加矩阵。52:35 起给出双路 Attention 与后续专家门控，58:06 起另议 rank-one 基座预训练。[完整转写稿](1130-小模型讨论4-attention拆分-完整转写稿.md)
+
+### 12 月 8 日与 11 日小模型讨论（八、九）· 逐层表征与语境检索
+
+12 月 12 日归档。[System 原始 ZIP](../../../../daily_research_reports/1212/1212_表征分析_组会与实验交接.zip) · [每日入口与校验](../../../../daily_research_reports/1212/README_cn.md) · [展开材料索引](/data/250010109/MoE_Router/research_record_archives/20261212_representation_analysis/materials/01_材料索引.md) · [组会追溯](../../main/research_notes/1212_sentence_kv.md) · [冻结观察与图解](../../main/explore/1212_representation_geometry/2026-12-12_句内相似性与具体事实读取.md)

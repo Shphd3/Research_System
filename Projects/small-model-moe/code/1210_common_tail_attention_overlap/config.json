@@ -1,0 +1,90 @@
+{
+  "version": "E01-v1",
+  "tokenizer": "/data/250010109/model_cache/Qwen3-0.6B-Base-official",
+  "tokenizer_asset": "tokenizer_qwen3_0p6b_base_official_a5",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "run_root": "/data/250010109/MoE_Router/experiments/1210_common_tail_attention_overlap",
+  "source_assets": [
+    "data_popqa_098765c_20261210",
+    "data_popqa_wikipedia_contexts_1b91217_20261210"
+  ],
+  "seed": 1210,
+  "panel": {
+    "min_pairs_per_cell": 8,
+    "relation_limit": 4,
+    "common_candidate_pairs": 24,
+    "common_selected_pairs": 8,
+    "tail_pairs": 10,
+    "max_prompt_tokens": 256
+  },
+  "analysis": {
+    "ranks": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "primary_rank": 8,
+    "random_projections": 3,
+    "bootstrap_replicates": 1200,
+    "random_gradient_replicates": 256,
+    "relative_steps": [
+      0.00005,
+      0.0001
+    ],
+    "batch_size": 8,
+    "gram_chunk": 262144
+  },
+  "checkpoints": {
+    "qwen06": {
+      "kind": "qwen",
+      "asset": "model_qwen3_0p6b_base_official_a5",
+      "path": "/data/250010109/model_cache/Qwen3-0.6B-Base-official",
+      "dtype": "float32",
+      "layers": [
+        19
+      ]
+    },
+    "qwen8": {
+      "kind": "qwen",
+      "asset": "model_qwen3_8b_base_shared_20261210",
+      "path": "/data/share/Qwen3-8B-Base",
+      "dtype": "bfloat16",
+      "layers": [
+        24,
+        28
+      ]
+    },
+    "a0_37b": {
+      "kind": "a0",
+      "asset": "checkpoint_a0_baseline_37b_20261210",
+      "tokens": 37000000000,
+      "dtype": "float32",
+      "layers": [
+        7
+      ]
+    },
+    "a0_19b": {
+      "kind": "a0",
+      "asset": "checkpoint_a0_baseline_19b_20261210",
+      "tokens": 19000000000,
+      "dtype": "float32",
+      "layers": [
+        7
+      ],
+      "common_from": "a0_37b"
+    },
+    "a0_05b": {
+      "kind": "a0",
+      "asset": "checkpoint_moe_baseline_exact_500m_20261031",
+      "tokens": 500000000,
+      "dtype": "float32",
+      "layers": [
+        7
+      ],
+      "common_from": "a0_37b"
+    }
+  },
+  "a0_root": "/data/250010109/MoE_Router/experiments/20261031_dense_order_aligned_moe_baseline"
+}

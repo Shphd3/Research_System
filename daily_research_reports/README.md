@@ -6,6 +6,8 @@ See the [project storage rule](../AGENTS.md#persistent-deliverables). Dated dire
 
 | Date | Topic | Reading entry |
 |---|---|---|
+| 12-15 | Attention updates, rare combinations and retention | [Interactive report, data and replay package in Chinese](1215/README_cn.md) |
+| 12-13 | Fact retrieval and attention head substitution | [Report, evidence package and design exercise (Chinese)](1213/README_cn.md) |
 | 10-31 | Domain-discriminating CrossCoder members: one frozen list and five analyses | [Open](1031/README.md) |
 | 10-23 | Parameter protection and residual diagnosis: conclusion figures | [Open](1023/README.md) |
 | 10-22 | Questions and current answers from the 21 October meeting: relations, representations and low-dimensional routing | [Open](1022/README.md) |

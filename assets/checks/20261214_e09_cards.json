@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-13T18:59:42.125647+00:00",
+  "context": {
+    "host": "app-110ebd7841a6480ebe272362b5d54844-6cd8b84d9b-hlts2",
+    "real_uid": 0,
+    "effective_uid": 0
+  },
+  "check_scope": "stat, one-byte file read, directory traversal/list and registered probes; no deserialization, full hashing, GPU, network or download",
+  "catalog": "/data/250010109/Research_System/assets/catalog.json",
+  "projects": [
+    {
+      "id": "small-model-moe",
+      "title_cn": "小模型长尾学习与专家分工",
+      "category": "project",
+      "projects": [],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PROJECT_ENTRYPOINTS",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/Projects/small-model-moe",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "project_root",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/README.md",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 2011,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/code",
+              "expected": "directory",
+              "status": "LISTABLE_DIRECTORY",
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ],
+      "required_for_selection": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "data_e09_qwen_red_blue_20261214",
+      "title_cn": "E09 两条中文登记卡的二选一标签与 Qwen3 最后层精确缓存",
+      "category": "dataset",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/assets/data_e09_qwen_red_blue_20261214.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 2893,
+          "ok": true,
+          "role": "assets/data_e09_qwen_red_blue_20261214.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/cards1/baseline.csv",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 120800,
+          "ok": true,
+          "role": "cards1/baseline.csv",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/cards1/features.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 63404292,
+          "ok": true,
+          "role": "cards1/features.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/cards1/input.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1198209,
+          "ok": true,
+          "role": "cards1/input.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/cards1/verified.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1936,
+          "ok": true,
+          "role": "cards1/verified.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/inputs/cards1.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 6058,
+          "ok": true,
+          "role": "inputs/cards1.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    }
+  ],
+  "selected_required_failures": []
+}

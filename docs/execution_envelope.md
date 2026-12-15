@@ -35,6 +35,9 @@ default_profile: h100-4-reserved
 default_image: shphd-lite-0911
 
 researcher_decisions:
+  - date: "2026-11-26"
+    scope: small_model_a0_ablations_four_gpu_topology
+    decision: "For the four-GPU small-model experiments, the researcher selected two nodes with two H100s per node for both Spot and Reserved. For the existing SD-MoE B trajectory the researcher requested one direct Spot continuation to 3B and handoff on submission."
   - date: "2026-11-09"
     scope: reserved_workspace_access
     decision: "The researcher explicitly selected both share-space and P12 Reserved resources for future training and requested a detailed Agent submission guide. Register p12-h100-4-reserved with the same verified hardware, image and AFS mount as h100-4-reserved, changing only the workspace. P12 engineering job pt-mqi6ojfn SUCCEEDED: four H100 80GB devices, per-device matmul, four-rank NCCL all-reduce, and AFS bidirectional hash verification passed. Keep each main training task in one selected workspace; separate smoke tests are allowed, but no automatic duplicate main submission or Spot fallback. This resource selection does not approve an unspecified training experiment."
@@ -209,6 +212,20 @@ profiles:
     priority: normal
     storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
     gpu_used: true
+  h100-2-reserved-hier-teacher:
+    status: requires_explicit_selection
+    allowed_scope: "1127 Hier-Oracle and Hier-Learn, single node, two H100 Reserved per job"
+    surface: acp
+    workspace: share-space
+    aec2: share-cluster
+    worker_spec: n6ls.iu.i40.2
+    worker_nodes: 1
+    worker_processes: 2
+    gpus: "2x H100 80GB"
+    quota_type: reserved
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
   h100-2x2-reserved-sd-moe:
     status: requires_explicit_selection
     allowed_scope: "SD-MoE 14 replacement requested on 2026-11-25; require real cross-node NCCL IB/GDRDMA before training."
@@ -221,6 +238,51 @@ profiles:
     worker_processes: 2
     gpus: "2 nodes x 2 H100 80GB per node"
     quota_type: reserved
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
+  h100-2x2-spot-sd-moe:
+    status: requires_explicit_selection
+    selected_on: "2026-11-26"
+    allowed_scope: "Small-model four-GPU Spot experiments when authorized. B resumes the existing four-rank training trajectory."
+    surface: acp
+    workspace: share-space
+    aec2: share-cluster
+    worker_spec: n6ls.iu.i40.2
+    worker_nodes: 2
+    worker_processes: 2
+    gpus: "2 nodes x 2 H100 80GB per node"
+    quota_type: spot
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
+  h100-2x1-reserved-attention-pair:
+    status: requires_explicit_selection
+    allowed_scope: "Attention experiments requiring two Reserved H100s across two nodes. Require real cross-node NCCL IB/GDRDMA before training."
+    verified_by: "ACP pt-w6htd1mb ran on n6ls.iu.i40.1 x 2 in share-space. New trainers verify transport at each launch."
+    surface: acp
+    workspace: share-space
+    aec2: share-cluster
+    worker_spec: n6ls.iu.i40.1
+    worker_nodes: 2
+    worker_processes: 1
+    gpus: "2 nodes x 1 H100 80GB per node"
+    quota_type: reserved
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
+  h100-2x1-spot-loop-exp1:
+    status: requires_explicit_selection
+    selected_on: "2026-12-05"
+    allowed_scope: "LiShang Experiment 1 only, the two-node one-H100-per-node Spot fallback authorized if the original two-node two-card allocation remains blocked. Preserve the global target batch and all scientific settings."
+    surface: acp
+    workspace: share-space
+    aec2: share-cluster
+    worker_spec: n6ls.iu.i40.1
+    worker_nodes: 2
+    worker_processes: 1
+    gpus: "2 nodes x 1 H100 80GB per node"
+    quota_type: spot
     priority: normal
     storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
     gpu_used: true
@@ -309,7 +371,7 @@ profiles:
     status: requires_explicit_selection
     selected_on: "2026-09-13"
     scope_extended_on: "2026-09-15"
-    allowed_scope: "fixed-heldout SAE checkpoint audits; analysis1 checkpoint-only semantic evaluation; 0915 four-layer online SAE sidecar exploration under separately adopted execution scope; retired 0916 paired sidecar Smoke; sequential 0916 raw Attention-output plugin Smokes for blocks 3+7 and all eight blocks after the final-layer 4H100 full run submission"
+    allowed_scope: "fixed-heldout SAE checkpoint audits; analysis1 checkpoint-only semantic evaluation; 0915 four-layer online SAE sidecar exploration under separately adopted execution scope; retired 0916 paired sidecar Smoke; sequential 0916 raw Attention-output plugin Smokes for blocks 3+7 and all eight blocks after the final-layer 4H100 full run submission; 2026-12-05 LiShang Experiment 1, same two-rank trajectory resumed after H100 Spot preemption with single-node two-RTX 5090 Spot explicitly selected by the researcher"
     surface: acp
     workspace: share-space
     aec2: computing-cluster-5090-01g
@@ -388,7 +450,7 @@ profiles:
     status: requires_explicit_selection
     selected_on: "2026-09-13"
     scope_extended_on: "2026-09-25"
-    allowed_scope: "native Dense baseline scopes already registered; 0915/0917 existing-checkpoint representation audits; A15_17_E05 exact-10B five-model read-only Smoke and pass-gated full measurement; A15_17_E06 exact-21B three-model dual-pooling frozen audit; A15_17_E07 exact-15B and E08 verified common 0-10B two-model frozen read-only analyses after ordered local Smoke passes; A15_17_01_E01 frozen 21B S7/SALL implementation, engineering Smoke and smoke-pass-gated 192-example full read-only audit under its 2026-09-22 Protocol A2; A15_17_01_E02 user-authorized direct-full17B S7 history comparison with explicit Smoke waiver; A15_17_01_E03 user-authorized direct-full exact-15B pre-lambda1 versus exact-17B post-lambda0.1 transition audit; A15_17_01_E04 user-authorized direct-full exact-15B S7 lambda0.1 versus lambda1 comparison with embedded guards; A15_17_02_E01 one user-authorized exact-17B Dense/fresh-S7/reweighted-S7 N8 full read-only audit with no additional Spot Smoke and embedded guards; task_update_compatibility researcher-selected four-card Spot target with parallel independent task permission, subject to its own Protocol execution gates; human_semantic_update_alignment multiple independent four-card Spot allocations alongside one four-card H100 Reserved allocation under hardware-matched block and aggregate-budget gates"
+    allowed_scope: "native Dense baseline scopes already registered; 0915/0917 existing-checkpoint representation audits; A15_17_E05 exact-10B five-model read-only Smoke and pass-gated full measurement; A15_17_E06 exact-21B three-model dual-pooling frozen audit; A15_17_E07 exact-15B and E08 verified common 0-10B two-model frozen read-only analyses after ordered local Smoke passes; A15_17_01_E01 frozen 21B S7/SALL implementation, engineering Smoke and smoke-pass-gated 192-example full read-only audit under its 2026-09-22 Protocol A2; A15_17_01_E02 user-authorized direct-full17B S7 history comparison with explicit Smoke waiver; A15_17_01_E03 user-authorized direct-full exact-15B pre-lambda1 versus exact-17B post-lambda0.1 transition audit; A15_17_01_E04 user-authorized direct-full exact-15B S7 lambda0.1 versus lambda1 comparison with embedded guards; A15_17_02_E01 one user-authorized exact-17B Dense/fresh-S7/reweighted-S7 N8 full read-only audit with no additional Spot Smoke and embedded guards; task_update_compatibility researcher-selected four-card Spot target with parallel independent task permission, subject to its own Protocol execution gates; human_semantic_update_alignment multiple independent four-card Spot allocations alongside one four-card H100 Reserved allocation under hardware-matched block and aggregate-budget gates; 2026-12-06 LiShang Experiment 1 adaptive continuation and original fixed-R=1 control after explicitly stopping the two-RTX 5090 job; researcher-approved separate concurrent four-RTX5090 Spot job for the existing fixed-R=1 control while the adaptive job continues; researcher-approved third allocation for the 30,000 to 35,000 step fixed-R=2 continuation while the other two arms continue"
     selection_source: "Researcher explicitly selected the single-node four-RTX5090 Spot profile for scoped audits on 2026-09-15, 2026-09-18, and A15_17_E06 on 2026-09-20; researcher selected it for task_update_compatibility on 2026-09-25; each run still requires its own Protocol gates"
     surface: acp
     workspace: share-space

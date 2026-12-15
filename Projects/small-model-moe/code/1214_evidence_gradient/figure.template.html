@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换一种公共任务，Q、K、V 的梯度重叠会变多少？</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f7;color:#17384a;font:17px/1.7 'Noto Sans CJK SC','Microsoft Yahei',sans-serif;margin:0}
+main{max-width:1090px;margin:20px auto;background:#fff;padding:18px 34px 28px;border:1px solid #dae3e8;border-radius:15px}
+h1,h2{line-height:1.4;font-size:26px}h2{font-size:22px;margin:25px 0 10px}p{margin:11px 0}label{display:inline-block;margin-right:17px}select{background:white;border-radius:6px;border:1px solid #93a8b4;color:#163446;font:inherit;padding:4px 8px}
+.head{position:sticky;top:0;padding:8px 0;border-bottom:1px solid #d4dfe5;background:white;z-index:3}
+.explain{padding:10px 16px;background:#f0f7f6;border-left:4px solid #137968}
+.plot{overflow:auto}svg{display:block;width:100%;height:auto;min-width:750px}table{border-collapse:collapse;width:100%;margin:10px 0;min-width:600px;font-size:16px;font-variant-numeric:tabular-nums}th,td{padding:7px 12px;text-align:right;border-bottom:1px solid #d9e4ea}th:first-child,td:first-child{text-align:left}th{color:#37586a;background:#f4f7fa}small{color:#466273}summary{cursor:pointer;font-weight:bold}details{margin-top:15px}code{font-size:.93em}select:focus-visible{outline:3px solid #036658}footer{border-top:1px solid #d9e4ea;margin-top:22px;padding:14px 0}
+@media(max-width:730px){main{margin:0;padding:8px 12px}h1{font-size:23px}body{font-size:16px}label{margin:3px 4px}.head{position:static}}
+</style>
+<main>
+<h1>换一种公共任务，Q、K、V 的梯度重叠会变多少？</h1>
+<p>同一篇作品，既能出一道需要找作者的题，也能出一道只要抄写名字的题。用这两种任务分别构造参照，观察同一批低热度问题有多少梯度落在这些参照方向里。</p>
+<div class="head"><label>模型与层位 <select id="model"><option value="0">8B L28</option><option value="1">8B L24</option><option value="2">0.6B L19</option></select></label>
+<label>参数 <select id="block"><option>QKV</option><option>Q</option><option>K</option><option>V</option></select></label>
+<label>参照方向数 <select id="rank"><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label></div>
+<h2>同一条记录，怎么判断是否需要作者信息？</h2>
+<div class="plot" id="books"></div>
+<p>原题来自 E01 留出集第 241 行。反事实版本只交换两位作者的名字，用于检验模型能否根据给定上下文改答。复制版在问题里给出 Jon Cleary，段落中的名字怎么换都不应改变目标。比较的是两个答案的首词元偏好，分差为正时偏好 Jon，为负时偏好 Ka。数值来自模型最终输出。</p>
+<p class="explain" id="behavior"></p>
+<h2>在这道题上，重叠是怎样算的？</h2>
+<p id="math"></p>
+<div class="plot" id="example"></div>
+<small>单题表固定取前 8 个方向。原高热度问答与复制参照各用 64 个目标事实，每题两种顺序。参照基里没有这道留出题。QKV 由同一题的三块梯度拼接后重新拟合。</small>
+<h2>为什么分簇后，答案会变？</h2>
+<p>每簇先平均 40 条梯度，再算投影能量占比。彼此抵消的更新会变弱。汇总时，簇的权重还取决于平均梯度的平方范数。可以在页首切换参数和方向数。</p>
+<div class="plot" id="bars"></div>
+<p id="notes" class="explain"></p>
+<div class="plot" id="matrix"></div>
+<small>问答和复制使用相同高热度页面与答案。原文续词改用维基原句中答案出现前的普通功能词。低热度参照用拟合页的配对问答和复制，按关系各取 32 条。五列独立拟合，每列都是 128 条参照梯度。</small>
+<details open><summary>这些数字能决定是否拆分注意力吗？</summary><p>这里的参照反映了任务、词元、位置和模板共同决定的敏感方向。能量占比只说明几何上的重合，互相帮助和互相妨碍都可能出现。任务需求由受控规则定义，模型是否遵循规则由替换检验。页面访问量不能代替训练频率。真实任务中还要测更新方向、后续公共批次带来的损失变化及同质量训练成本。</p></details>
+<details><summary>数据、分母和统计边界</summary><p>E01 使用 PopQA 与对应的维基百科原句。作者、导演、体裁、编剧各自在合格页面中取上、下四分位。高热度问答还要求两种顺序下首词元均胜过竞争词，按模型筛选。两个 8B 层位共用一份预测和同一批事实，0.6B 的高热度筛选可能不同。低热度留出集有 80 个目标事实，来自 40 对文档。层号从 0 起。</p>
+<p>每个参照用未中心化的梯度矩阵做 SVD。每个关系的投影能量和总能量分别乘以其在低热度候选池中的占比，最后求两个和的比。四关系权重正比于 296、284、158、133。该候选池缺少自然训练分母。</p>
+<p>重采样以同一关系内的文档对为单位。在拟合与留出两端独立抽取，问答与复制共用抽取索引。每次重拟合两个参照基。此检查在主比较后补充。重采样分位数用来看方向稳定性，不作为总体无偏区间。去掉体裁只改变目标端的汇总。未训练新模型。</p></details>
+<footer><small>问题 08 · E01 复核与分块测量 · 2026-12-14　|　来自本地冻结检查点的实测数据。页面自带数据，可离线浏览。</small></footer>
+</main>
+<script>
+const all=__MEASURES__;
+const $=s=>document.getElementById(s), pc=(v,n=2)=>(100*v).toFixed(n)+'%',sg=x=>(x>0?'+':'')+x.toFixed(3), ink='#15394e',sub='#4b6577',hot='#255db2',copy='#087b69',a='#285aa4',b='#a64416',hair='#dce6eb'
+let s=''
+function openSVG(title,h,desc){s='<svg width="1000" height="'+h+'" viewBox="0 0 1000 '+h+'" role="img" xmlns="http://www.w3.org/2000/svg" aria-labelledby="t'+h+' d'+h+'"><title id="t'+h+'">'+title+'</title><desc id="d'+h+'">'+desc+'</desc><style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style><rect width="1000" height="'+h+'" fill="#fff"/>'}
+function txt(x,y,t,z=18,c=ink,w=400,d='start'){s+='<text x="'+x+'" y="'+y+'" text-anchor="'+d+'" font-weight="'+w+'" font-size="'+z+'" fill="'+c+'">'+t+'</text>'}
+function rect(x,y,w,h,fill,rad=0){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+fill+'"/>'}
+function line(x,y,u,v,c=hair,w=1.4){s+='<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function closeSVG(id){$(id).innerHTML=s+'</svg>'}
+const refs=['hot_qa','hot_copy','wiki_text','cold_qa_128','cold_copy_128'],groups=['author','director','genre','screenwriter'],zh=['作者','导演','体裁','编剧']
+function table(head,body){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function draw(){
+ const D=all[+$('model').value],B=$('block').value,r=+$('rank').value
+ openSVG('原文和交换姓名后的首词元偏好',355,'E01 第 241 行。姓名互换时，查作者的答案应随之更换。复制题仍要求 Jon。')
+ txt(18,34,'同一对作品，只交换段落中的作者',25,ink,700);txt(982,33,D.name.split('  ')[0]+'   ·   E01 面板第 241 行',17,sub,400,'end')
+ line(16,52,984,52)
+ txt(23,87,'作品',18,sub);txt(461,87,'原文',20,ink,650,'middle');txt(800,87,'交换作者后',20,ink,650,'middle')
+ for(let i=0;i<2;i++){
+  const y=112+i*46;rect(24,y-4,26,32,'#edf2f6',3);rect(25,y-4,5,32,'#648498',2);line(34,y+5,46,y+5,'#7995a5',2);txt(62,y+19,i?'A Positive':'Endpeace',20,ink,600)
+  for(let j=0;j<2;j++){const alt=(i+j)%2,x=461+339*j
+    rect(x-121,y-9,242,40,alt?'#fff1e5':'#eaf2ff',5);txt(x,y+18,alt?'Kaaron Warren':'Jon Cleary',21,alt?b:a,600,'middle')}
+ }
+ line(16,202,984,202)
+ for(let i=0;i<2;i++){txt(22,238+i*43,i?'照抄 Jon Cleary':'找 Endpeace 的作者',19,ink,600)
+ for(let j=0;j<2;j++){const x=461+339*j,m=D.case[(i?'copy':'qa')+'0'][j]
+ txt(x-21,239+43*i,m>0?'Jon':'Ka',24,m>0?a:b,700,'end');txt(x-1,238+43*i,sg(m),19,sub)}}
+ line(16,303,984,303);txt(21,335,'分差 = 首词元 Jon 的分数 − Ka 的分数。正值偏好 Jon，负值偏好 Ka。',18,sub)
+ closeSVG('books')
+ const count=k=>D.pass[k].join('/')
+ $('behavior').textContent='要求原始和交换后的偏好都正确，且两种段落顺序都通过。原 E01 高热度拟合题有 '+count('common_fitqa')+' 通过，改为复制后有 '+count('common_fitcopy')+' 通过。低热度留出问答有 '+count('tail_evalqa')+' 通过。'
+ const loss=D.case.qa0[2]
+ $('math').textContent='模型在 Answer: 后给目标首词元 Jon 的全词表概率是 '+pc(Math.exp(-loss))+'。负对数损失为 '+loss.toFixed(4)+' nat。分别对第 '+D.name.split('  L')[1]+' 层的三个权重矩阵求导。表中每个百分比都以本行的总梯度能量为分母。'
+ $('example').innerHTML=table(['参数','梯度平方和','问答投影平方和','问答重叠','复制投影平方和','复制重叠'],['Q','K','V','QKV'].map(k=>{const h=D.one[k+'hot_qa'],c=D.one[k+'hot_copy'];return [k,h[0].toFixed(4),h[1].toFixed(4),pc(h[2]),c[1].toFixed(4),pc(c[2])]}))
+ const vals=refs.map(k=>D.curve[B+k+r]),w=groups.map(g=>D.weights[B+g][2])
+ const rest=vals.map(v=>(v[0]-w[2]*v[3])/(1-w[2]))
+ openSVG('低热度问答的梯度重叠',572,'两套任务用同一批高热度记录作为参照。水平条显示低热度目标梯度的投影能量占比。各簇行尾标记它在四簇分母中的权重。')
+ txt(16,34,'同一批低热度问题，换参照后重叠多少？',24,ink,700);txt(982,33,D.name+'   ·   '+B+'   ·   秩 '+r,18,sub,500,'end')
+ rect(19,59,19,13,hot,2);txt(48,73,'高热度问答参照',18,hot,600);rect(248,59,19,13,copy,2);txt(277,73,'同页复制参照',18,copy,600);txt(983,73,'四簇分母占比',17,sub,500,'end')
+ const x=157,wid=580
+ rect(9,238,982,58,'#f5f8f9',6)
+ for(let i=0;i<=5;i++){const X=x+i*wid/5;line(X,114,X,489);txt(X,104,(20*i)+'%',16,sub,400,'middle')}
+ for(let j=0;j<6;j++){
+ const y=149+59*j+(j>=4?20:0)
+ txt(19,y+6,[...zh,'四簇汇总','去掉体裁'][j],19,ink,j>=4?700:550)
+ for(let i=0;i<2;i++){
+ const v=j<4?vals[i][j+1]:j===4?vals[i][0]:rest[i],cc=i?copy:hot,cy=y+(i?12:-12)
+ rect(x,cy-7,wid*v,14,cc,2);txt(x+wid*v+9,cy+6,pc(v),17,cc,600)}
+ if(j<4)txt(964,y+6,pc(w[j]),19,sub,500,'end')
+ }
+ line(15,361,985,361);line(15,498,985,498)
+ txt(17,527,'每簇 20 个事实，各用两种段落顺序。先平均梯度，再求投影能量占比。',17,sub)
+ txt(17,555,'汇总权重取决于候选池占比和平均梯度的平方范数。去掉体裁仅改变目标端的汇总。',17,sub)
+ closeSVG('bars')
+ const boot=D.boot[B];$('notes').textContent=(r===8?'问答减复制相差 '+(100*boot[0]).toFixed(2)+' 个百分点。两侧按文档对重采样并重新拟合后，500 次中的 '+boot[3]+' 次为正。中间 95% 的差值为 '+(100*boot[1]).toFixed(1)+' 到 '+(100*boot[2]).toFixed(1)+' 个百分点。':'主分析使用秩 8。当前显示秩 '+r+' 的敏感性对照。')+' 这些百分比描述当前梯度，没有测量遗忘率。'
+ $('matrix').innerHTML=table(['参数','高热度问答','同页复制','原文续词','低热度问答','低热度复制'],['Q','K','V','QK','QKV'].map(k=>[k,...refs.map(n=>pc(D.curve[k+n+r][0]))]))
+}
+for(const k of ['model','block','rank'])$(k).onchange=draw;draw()
+</script></html>

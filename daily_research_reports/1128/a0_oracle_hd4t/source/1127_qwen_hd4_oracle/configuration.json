@@ -1,0 +1,30 @@
+{
+  "active_width": 3072,
+  "arm": "Qwen-HD4-Oracle",
+  "checkpoint_every": 250,
+  "contract": "0ce618f706470da5cd47c98f715d97b64329bd0ae46140b7275810770fcf77a0",
+  "initial_checkpoint": "/data/250010109/MoE_Router/experiments/20261031_dense_order_aligned_moe_baseline/inputs/initial_state.pt",
+  "milestones": [
+    250000000,
+    500000000,
+    1000000000,
+    2000000000,
+    3000000000,
+    5000000000,
+    10000000000,
+    15000000000,
+    20000000000,
+    25000000000,
+    30000000000,
+    35000000000,
+    40000000000,
+    45000000000,
+    50000000000
+  ],
+  "parameters": 507169792,
+  "resource": "h100-4-reserved",
+  "seed": 17,
+  "target": 50000000000,
+  "teacher": "qwen35_2b_L23_IDF4",
+  "world": 4
+}

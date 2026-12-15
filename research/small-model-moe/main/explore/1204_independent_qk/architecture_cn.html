@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E06 · 独立 Q/K 路由的双路注意力</title>
+<style>
+:root{--ink:#142633;--muted:#4f6270;--canvas:#f4f5ef;--paper:#fffefa;--line:#d9e1da;--shared:#13588e;--shared-bg:#eaf4ff;--gate:#945114;--gate-bg:#fff3dc;--special:#116a57;--special-bg:#e8f7f0;--dark:#112d35;color:var(--ink);background:var(--canvas);font-family:"Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}body{line-height:1.65}a{color:inherit;text-underline-offset:4px}button,summary{font:inherit}button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #cf802a;outline-offset:3px}
+header{background:var(--dark);color:#f6faf3}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{min-height:55px;display:flex;gap:24px;align-items:center;border-bottom:1px solid #3b5559;font-size:14px}
+nav strong{margin-right:auto;color:#a8e0cd}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding:33px 0 34px}
+.hero h1{font-size:clamp(27px,4.2vw,52px);letter-spacing:-.047em;line-height:1.18;margin-bottom:13px}
+.hero p{color:#d0e2dd;max-width:770px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:17px;font:500 13px/1.6 ui-monospace,monospace;color:#bfdfd4}
+main{padding:28px 0 45px} section{margin-bottom:34px;scroll-margin-top:16px}h2{font-size:clamp(21px,3vw,29px);line-height:1.3;letter-spacing:-.03em}
+.caveat{padding:18px 21px;border-left:4px solid var(--gate);border-radius:6px;background:#fff6e6}
+.caveat strong{color:#794314}.caveat p{margin-top:5px}
+.section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.section-head p{font-size:14px;color:var(--muted);margin-top:5px}
+.switch{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#e7ede6}
+.switch button{border:0;padding:5px 10px;border-radius:6px;color:var(--ink);background:none;font-size:13px}
+.switch button[aria-pressed=true]{background:var(--dark);color:#fff}
+.diagram{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:20px;box-shadow:0 8px 28px #273a3110}
+.lanes,.fork{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.entry,.joint{margin:auto;text-align:center;width:min(100%,700px)}
+.card{position:relative;border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:#f3f5f2}
+.card h3{font-size:15px;line-height:1.4}.card p{font-size:13px;margin-top:4px;color:#3c5160}
+.shared{background:var(--shared-bg);border-color:#a9cde8}.shared h3{color:var(--shared)}
+.gate{background:var(--gate-bg);border-color:#e7c694}.gate h3{color:var(--gate)}
+.special{background:var(--special-bg);border-color:#a6d9c6}.special h3{color:var(--special)}
+.math{font:600 14px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+.arrow{font-weight:600;text-align:center;color:var(--muted);margin:3px 0;font-size:12px;line-height:1.8}
+.arrow span{display:block;font-size:19px;line-height:1.15}
+.lane{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fafbf7}
+.caption{font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 7px;color:var(--muted)}
+.tap{font-size:13px;color:var(--muted);margin:9px 2px 0;text-align:center}
+.status{margin-top:13px;font-size:14px;background:#eef2eb;border-radius:7px;padding:8px 12px}
+[data-focus=q] .k-lane,[data-focus=k] .q-lane{opacity:.56}
+[data-focus=q] .q-lane,[data-focus=k] .k-lane{border-color:#b17138;box-shadow:0 0 0 2px #e3ad7360}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+details{border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:12px 15px}
+summary{font-weight:700}details p{font-size:14px;color:#364b56;margin:8px 0}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:10px 0 26px}
+@media(max-width:650px){.wrap{width:calc(100% - 24px)}.diagram{padding:12px}.lanes,.fork,.details{grid-template-columns:1fr}.lane,.card{padding:10px}nav{gap:12px;font-size:12px}.hero{padding:24px 0}.meta{gap:5px 12px}}
+@media print{nav,.switch{display:none}header{background:white;color:#142633}.hero p,.meta{color:#3a5355}section{margin-bottom:18px}.diagram{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="页内导航"><strong>E06 / A0</strong><a href="#flow">数据流</a><a href="#grad">稀疏约束</a><a href="#code">实现依据</a></nav>
+<div class="hero"><h1>双路注意力，独立选 Q 与 K</h1>
+<p>每个词元用完整共享 Q/K 读取一次前文，再用自己选出的 Q、K 专家读取一次。两次读取共用 V，在 O 投影前相加。</p>
+<div class="meta"><span>L0–L7 每层重复</span><span>隐藏宽度 1024</span><span>16 个 Q 头 / 8 个 KV 头</span><span>头宽 128</span></div>
+</div></div></header>
+
+<main class="wrap">
+<section class="caveat" aria-label="Top-k 约束的作用范围">
+<strong>Top‑32 只在 Q/K 路由器的特征激活上做稀疏截断。</strong>
+<p>它是前向中的硬约束。本次正式训练的目标是下一词预测交叉熵，配置里没有额外的稀疏重建或负载均衡损失。随后还有一次 Top‑1，用来选特化专家。</p>
+</section>
+
+<section id="flow">
+<div class="section-head"><div><h2>一层注意力的完整前向</h2><p>向下读。橙色产生专家编号和门值，蓝色与绿色各自读取前文。</p></div>
+<div class="switch" role="group" aria-label="高亮查询或键路径"><button type="button" data-choice="all" aria-pressed="true">完整图</button><button type="button" data-choice="q" aria-pressed="false">追踪 Q</button><button type="button" data-choice="k" aria-pressed="false">追踪 K</button></div></div>
+<div class="diagram" data-focus="all" id="diagram">
+<div class="card entry"><h3>层输入 h → RMSNorm → x</h3><p>每个词元都得到一份完整的 <span class="math">x[1024]</span></p></div>
+<div class="arrow"><span aria-hidden="true">↓</span>同一份 x 送入三个共享线性投影</div>
+<div class="card shared entry"><h3>共享投影</h3><p class="math">qₛ = WQ·x [2048]　 ·　 kₛ = WK·x [1024]　 ·　 v = WV·x [1024]</p></div>
+<div class="arrow"><span aria-hidden="true">↓</span>完整 qₛ、kₛ、v 留给共享路；qₛ 与 kₛ 同时各送入自己的路由器</div>
+
+<div class="lanes">
+<article class="lane q-lane">
+<p class="caption">查询侧 · 位置 t</p>
+<div class="card gate"><h3>Q 路由器接收投影残差</h3><p class="math">rQ = (I − UQ·UQᵀ) qₛ</p><p>Q 残差 2048 → 编码器 8192 → ReLU → 全局 Top‑32 → 四组平方和 → softmax → Q 专家编号 aₜ 与门值 gQₜ</p></div>
+<div class="arrow"><span aria-hidden="true">↓</span>编号选专家；门值送往打分</div>
+<div class="card special"><h3>选中的 Q 专家接收完整 xₜ</h3><p>同层四个 Q 专家中只执行一个。线性输出 2048 维，按头做 Q RMSNorm 与 RoPE，再乘 <span class="math">gQₜ</span>。</p></div>
+</article>
+
+<article class="lane k-lane">
+<p class="caption">键侧 · 可见位置 j</p>
+<div class="card gate"><h3>K 路由器接收投影残差</h3><p class="math">rK = (I − UK·UKᵀ) kₛ</p><p>K 残差 1024 → 编码器 4096 → ReLU → 全局 Top‑32 → 四组平方和 → softmax → K 专家编号 bⱼ 与门值 gKⱼ</p></div>
+<div class="arrow"><span aria-hidden="true">↓</span>编号选专家；门值送往打分</div>
+<div class="card special"><h3>选中的 K 专家接收完整 xⱼ</h3><p>同层四个 K 专家中只执行一个。线性输出 1024 维，按头做 K RMSNorm 与 RoPE，再乘 <span class="math">gKⱼ</span>。</p></div>
+</article>
+</div>
+
+<div class="arrow"><span aria-hidden="true">↓</span>共享路取上方完整投影；特化路取两侧专家输出；V 同时送给两路</div>
+<div class="fork">
+<div class="card shared"><h3>共享注意力接收 qₛ、kₛ、v</h3><p>完整 Q/K 按头做 RMSNorm 和 RoPE。沿可见键独立做因果 softmax，再用结果读取共享 V。</p><p class="math">zₛ = Aₛ V</p></div>
+<div class="card special"><h3>特化注意力接收带门值的专家 Q/K 与 v</h3><p>只要 j 对 t 可见，Q/K 专家编号不同也可配对。沿可见键独立做因果 softmax，再读取同一份 V。</p><p class="math">zᵤ = Aᵤ V</p></div>
+</div>
+<div class="arrow"><span aria-hidden="true">↓</span>逐头相加</div>
+<div class="card joint"><h3>共享 O 投影与 A0 前馈块</h3><p class="math">h′ = h + WO·concat_heads(zₛ + zᵤ)</p><p>然后对 h′ 做 RMSNorm、8 专家 Top‑2 SwiGLU 前馈与第二次残差相加。WO 用 A0 权重的一半初始化，随后正常训练。</p></div>
+<p class="status" id="trace" aria-live="polite">三种去向。完整共享投影 → 共享图；去公共的投影残差 → 路由器；完整层输入 → 选中的特化专家。</p>
+</div></section>
+
+<section id="grad">
+<h2>Top‑32、Top‑1 与 Rank‑1 各作用在哪里</h2>
+<div class="details">
+<details open><summary>Top‑32 · 约束组成门控分数的特征</summary><p>每个词元、每层、每侧，从整个升维向量保留最多 32 个非零激活。四个组使用各自保留下来的特征计算平方和。Top‑32 的特征掩码只由路由器使用。</p></details>
+<details open><summary>Top‑1 · 决定实际执行哪个专家</summary><p>对四个组分数取 softmax。最大概率对应专家编号，同时这个概率作为门值，在归一化与 RoPE 后乘到专家 Q 或 K 上。路由 softmax 在 Q、K 两侧各算一次，归一化范围是四个组；注意力 softmax 在共享、特化两路各算一次，归一化范围是可见键。</p></details>
+<details><summary>Rank‑1 · 决定路由器先去掉哪些方向</summary><p>共享 WQ 与 WK 在训练中各自提取稳定方向，将其输出方向写入 UQ、UK。路由器只看正交补上的余量；共享图继续用完整共享投影，专家继续用完整 x。提取前 U 为空，此时路由器直接读共享投影。</p></details>
+<details><summary>反传 · 门控有语言损失梯度</summary><p>交叉熵通过特化注意力回传到门值，再经四组 softmax 和平方和回到保留的正激活。硬选编号本身没有梯度，未选专家没有该词元的任务梯度。加入 SAE 重建属于额外训练目标，需要独立消融。</p></details>
+</div>
+</section>
+
+<footer id="code">实现依据：<code>release_retry01/independent_qk.py</code>（路由与两路注意力）、<code>release_retry01/a0_formal.py</code>（残差、前馈与交叉熵）、<code>formal/resolved_config.json</code>（正式维度与配置）。</footer>
+</main>
+<script>
+const diagram = document.querySelector("#diagram");
+const trace = document.querySelector("#trace");
+const choices = [...document.querySelectorAll("[data-choice]")];
+const descriptions = {
+  all: "三种去向。完整共享投影 → 共享图；去公共的投影残差 → 路由器；完整层输入 → 选中的特化专家。",
+  q: "Q 路径。qₛ → 去 UQ → 2048 升到 8192 → Top‑32 → 四组选一；选中的 Q 专家另从完整 xₜ 产生查询。",
+  k: "K 路径。kₛ → 去 UK → 1024 升到 4096 → Top‑32 → 四组选一；选中的 K 专家另从完整 xⱼ 产生键。"
+};
+for (const button of choices) {
+  button.addEventListener("click", () => {
+    const choice = button.dataset.choice;
+    diagram.dataset.focus = choice;
+    trace.textContent = descriptions[choice];
+    for (const item of choices) item.setAttribute("aria-pressed", String(item === button));
+  });
+}
+</script>
+</body>
+</html>

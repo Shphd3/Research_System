@@ -1,0 +1,38 @@
+﻿stage,purpose,status,count,producer,evidence,sha256,eligibility,dependency_or_recovery
+0,输入、环境和结果登记,DONE_VALID,10 个输入和父项，30 个新资产,check_registry.py,reviews/registry_integrity.csv,4f1520dbc845ca8801fcba05d27d2d1caade0255abeee5d4f62c136a73516a8b,登记对象全量摘要核对，资格见 artifacts.csv,无
+P1,冻结 PC2 归因,DONE_EXPLORATORY,"1,310,720 位置",pc.py read_pc.py,analysis_pc-r1/activation.csv,bc1b4e64db407ced76fac464018d41a6d5d07778d762a50c5ab6797ea005d443,历史汇总已见，阈值跨硬件有差异,无
+P2,同词控制和配对抹除,DONE_EXPLORATORY,"2,796 强响应空白",pc2.py read_follow.py,real_results/pc_verify.csv,54e6237a03b17b00bbd922f96bbc9bbc64ba96440244ec60acb93d2826bfeed0,同词均值与评分分开。64 组与 P1 干预重合,无
+P2-复核,排除两轮干预重合的组,DONE_EXPLORATORY,192 组，2063 个词位,check_pc_packs.py,reviews/pc2_packs.csv,052d6a1336e1679bb92ba0f25cbcdc3b04a475966538767c1c468dac0bba8023,只重算历史数组,无
+R1,四种公共候选及随机，异分片实步,DONE_VALID,4 块 × 5 选法 × 6 有向对,real.py read_real.py,real_results/library.csv,ca4d770c6bb18b1c493405e23724ca095381e48bdcdf3ef9086083983d12682c,读数含同一来源分片的多次复用,无
+R1-QA,写入与常规续训，交换材料顺序,DONE_VALID,32 个反序事实，120 个主组合,real.py bridge.py,reviews/matrix.csv,d2a917bece6d7d46e3702fefb2817c285925a902e75ea3a3f688a131c0a7c6e6,每个投影各自一组计算。见主表的问答部分,无
+R2,只取 X 的一阶信号与波动,DONE_EXPLORATORY,80 个接收题，96 个来源组,transport.py read_follow.py,real_results/noise.csv,d43a3cde097f50ba1fb645e4869c882ba61cc86dd223018d4204c6c7bbece9a2,160 次方向复核共享题目,无
+R3,阈值、中心化和归一化,DONE_EXPLORATORY,4 块,read_follow.py,real_results/scale_checks.csv,1fd3c4c8dd536fb3779214a1c8f541fc40077c810364e8bc9274e5980e8dfaf1,不重选最终测试基底,无
+R4,跳过低热度写入,DONE_EXPLORATORY,4 块，4 组，每组 8 题,read_follow.py,real_results/sham.csv,b119b04c67d74351fd44c04e6fb48ede2662de02d5733b088580993351cd3b8f,分派附加面板只复核 F 的 a0、a1、equal,无
+R5,独立选择步长与净收益,DONE_EXPLORATORY,4 块，13 档，80 个开发及 80 个评价事实,steps.py read_steps.py,real_results/steps_paired.csv,06a8d074778044b21ef0b94fb5b0d2e62299c1fbf4bab02589701b5b4b3a8421,只测 F 的 X，O 达上界,无
+R6,门种子与多词位抵消,DONE_EXPLORATORY,额外 8 个门初始化,router_repeat.py read_repeat.py cancel.py,reviews/repeat_summary.csv,277881e9247e23ed7d003714d8ac896ddf0ca35659168138b791776580e389e6,冻结 CPU 反传,无
+S1,O 等范数分派，Q 竞争，K/V 定位,DONE_VALID,96 开发及 420 正式分支,synthetic.py read_syn.py,synthetic_results/paired.csv,7120d6d7c0db198ec04854f49dca2676871e1cc22ce9df2a246f1d4bcc6a5a6a,按四个配对世界裁决。其他分支不替换主判断,无
+S2,前文路由与共用低秩读取,DONE_EXPLORATORY,272 开发，400 确认，216 敏感性,s2.py read_s2.py,method_results/newtest_paired.csv,30dd6bebd938c289d1c284dbebc23b516e4410cf79dd87ac244773e7ff83ba42,16 个确认世界，扩展条件另表,无
+S2-alt,额度、冲突和语序,DONE_EXPLORATORY,216 分支,s2.py read_s2.py,method_results/newcheck_paired.csv,89f0a855cb5fa34c2a0bcd011633277e20eb8d90bc64caa24266458fd2f385d4,不同条件分开报告,无
+S3,前文乘法与调幅控制,DONE_EXPLORATORY,408 开发及 304 确认,modulate.py read_mod.py,mod_results/paired.csv,8245c2ac3419ba1338c186cc821c8a2253b272dd758b4f663c8ca713db6d963b,16 个新世界，272 条预选主分支,无
+S4,换同词位的选路,DONE_EXPLORATORY,两批各 16 世界,positions.py,reviews/positions_s3_mean.csv,98d16ec624798a81bc1e57ec3e4fdad617c0f5a61536e29b0ebea6c0dbd67525,同词不同镇，后续层重算,无
+S5-c1,移动城镇与逗号，首次资格失败,FAILED,427/450 常规正确,syntax.py,inputs/syntax.log,b36f39009de999069237dbb6cd22a1592079afe727876b79be89ac272a1dde87,无正式终点,保存预热。c2 保留原样本另报资格
+S5,移动城镇、逗号和相邻词,DONE_EXPLORATORY,12 世界，108 分支，11 个成对合格,syntax.py read_syntax.py,reviews/syntax_sites.csv,7d9ea3a15e252fa6f4e0094d63515dcb6d79b77a7778913287a692e403ee070c,合格与全体并报,无
+S6,共享拟合与按位置启用修正,DONE_EXPLORATORY,两批独立终点及移位组,fold_syn.py read_fold_syn.py,reviews/bypass_s3_means.csv,ac48673032d20614f2d4c00d88f46477245238f9a3c6be085bee5b3d27382f3e,冻结 CPU。硬阈值数值敏感,无
+S7,选择与幅度对照,DONE_EXPLORATORY,首批 16 世界及复核,harden.py calibrate.py read_calibration.py,reviews/calibration_s2_mean.csv,a0002501df88a72af6818dcad121925c2da67ea7cdc96edd8dc4e066a6bafff1,有等幅及反向配长对照,无
+S8,一参数调节 V,DONE_EXPLORATORY,第二批 16 世界,harden.py calibrate.py read_calibration.py,reviews/calibration_s3_paired.csv,f34f57170e77d31af4e000c58b2d816d9b46f39e5840d6866f97a20ebd990911,没有新训练，倍率仅用历史混训下词选择,无
+S9,重放与未在校准里出现的旧组合,DONE_EXPLORATORY,96 条 CPU 续训，两个世界集,rehearse.py read_rehearse.py,reviews/memory_s3_summary.csv,6cba3c02d8fdc212cb7ea5a50c24c6be7453dfc543b0665ec7c2669a3eaf70ba,第二批 509 个组合，按世界等权,无
+S10,调共享、调专家与 Dense,DONE_EXPLORATORY,两批各 16 世界,single_gain.py read_calibration.py,reviews/where_s3_mean.csv,2f3f3ba45811656a6d53dc6be2ad107bbe9b5ecf3183951ea5dad413292a68d8,校准后端对照,无
+S11,固定门、常数与开发同档,DONE_EXPLORATORY,4 开发及 16 确认世界,transfer_gain.py,reviews/external_means.csv,21bdd0e367517d2062d0c3579f9831a7c8c77f53b927840eeda42fad33066097,确认按各自选优,无
+S11-same,同一步长交叉比较可学门与固定 V 门,BLOCKED,0/16 个正式世界完整交叉,transfer_gain.py,reviews/external_pick.csv,482d22281382f28632203e9acfd0b4ccabcffd5577850cd570b8e8a329324387,没有同档交叉确认结果,只有开发 4 个世界具备全套端点。不得用它们补入确认组
+N1,O 的真实全词表短训,DONE_VALID,96 开发，204 确认，30 个主组合,ntp.py read_ntp.py,ntp_results/test_mean.csv,95feab765ec8b3a3a178684cff18cf391b1d84977cda506d6c4c16c7791c24d5,四流。N 只作为外部方向核验,无
+N2,平均门、全并与缓存,DONE_EXPLORATORY,4 流,collapse.py read_steps.py,real_results/collapse.csv,d71f6a62c16918e11e8d2f39558f3528cb214ccfe844103f20b51eb21022a1f5,复用 N1,无
+N3-first,主节点中断,FAILED,75 个完整，1 个不合格，8 个缺失,native.py check_zero.py,inputs/zero_diag2.log,1434b1434110fbefca7b4bdb39871512b3f12beaf0a0820aef87c22878bdcdb3,首轮失败的单臂从汇总中排除,保留原状态与 5 个零概率，r8 重放缺失九项
+N3,低秩和完整版调优比较,DONE_EXPLORATORY,420 开发，84 确认，其中 9 条补齐,native.py repair.py read_native.py,native_results/test_mean.csv,ebc451433683ad9ce5890af2323a0da4102549a066c1f79812e15e6dbc5fc916,21 族。prefixCal 为首选，wordCal 为事后发现,无
+N4,秩敏感性,DONE_EXPLORATORY,180 分支,ranks.py read_ranks.py,ntp_results/ranks_mean.csv,949375ed1810d8bcd9cd36c43d522acb29437ca4dfe7cea107b1c1d39cde3e17,起始基底与 N1 相同，配对复用,无
+N5,合并、选择和校准,DONE_EXPLORATORY,"65,536 个下词",serve.py read_serve.py,serve_results/means.csv,9c89d763ef63f1ed18425ccb4cceb8912cfbad3301ce036112f9f226059c1419,两个原生投影分报,无
+N6,相同位置 the 的门互换,DONE_EXPLORATORY,307 对网页,same_word.py read_serve.py,serve_results/swap_summary.csv,eb63b96e386a990693f367cacf09fb6de080a10ffd2b64bd0cd127c17606dea3,固定词元和绝对位置,无
+N7,单专家预合并,DONE_EXPLORATORY,"每块 65,536 个下词",deploy.py read_deploy.py,reviews/packed_error.csv,186a9b03091a3c3504b7551621c229c40adb24fe44420d38856fa754b8f3eb70,相同单专家的数值与耗时,无
+N8,调幅与选路各自替换,DONE_EXPLORATORY,"65,536 个下词。缓存另 512 位置",word_eval.py read_word.py,reviews/word_panels.csv,d42675b34ef3d004c602c4941b519cd60f82c6bab96051a6b30a5f0ef04f86a2,N5 新网页，重用 N3 权重,无
+N9,分开、统一与只按网页选倍率,DONE_EXPLORATORY,"131,072 个下词，160 个事实",guard.py read_guard.py,reviews/guard_paired.csv,9c2a173485a8fe77b13913e65599835bde76f4ee90d2ad0af0eb334fb7cdd65f,事后开发保护。纯文本和有标签保护分开,无
+engineering,资格检查和工程失败,INVALID,按资产列出,audit.py,reviews/verified_groups.csv,691dd358c08d9d0ac13a14f0c97c5ad53d7de2e5aed81e4ba3acff6eb1c6fbcd,工程样本不作效应量,技术证据见 artifacts.csv 与运行日志
+deploy,挂载与退出,DONE_VALID,首流已有 64 个位置,attach_word.py verify_attach.py,inputs/attach.log,51433240f86c3dda8bd37ab525c51a4588580768b06f0cccd91e8e73aba7bca9,包装验证，无新科学读数,无

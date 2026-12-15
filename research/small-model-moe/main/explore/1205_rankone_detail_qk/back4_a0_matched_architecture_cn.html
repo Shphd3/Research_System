@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后四层双路注意力 · A0 参数对齐</title>
+<style>
+:root{
+  color-scheme:light; --ink:#182633; --dim:#4e6170; --bg:#f3f6f7; --paper:#fff;
+  --line:#cbd7df; --navy:#135471; --pale:#eaf4f8; --green:#1d6756; --mint:#e9f6f1;
+  --warm:#8b481c; --sand:#fdf1e5; --radius:14px;
+  font:15px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);margin:0}
+main{max-width:1150px;margin:auto;padding:30px 26px 38px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.18;letter-spacing:-.035em}
+h2{font-size:21px;line-height:1.3}
+h3{font-size:16px}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+header p,.section p{color:var(--dim)}
+header p{padding-top:7px}
+.total{min-width:192px;padding:12px 15px;background:var(--navy);color:white;border-radius:var(--radius)}
+.total strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.total span{font-size:13px}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 12px}
+.section h2{margin-bottom:11px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:center}
+.group{padding:11px;border-radius:var(--radius);background:var(--pale);color:var(--navy)}
+.group.late{background:var(--mint);color:var(--green)}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.layers span{display:block;text-align:center;border:1px solid currentColor;border-radius:8px;background:white;font-weight:700;padding:2px}
+.arrow,.down{color:var(--dim);text-align:center;font-size:19px;font-weight:bold;line-height:1.1}
+.flow{display:grid;gap:6px}
+.node{padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-align:center}
+.neutral{background:#f4f7f9}
+.node strong{display:block;margin-bottom:2px}
+.node small,.caption{font-size:13px;color:var(--dim)}
+.sources{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:7px}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:stretch}
+.branch{padding:11px;border-radius:var(--radius);display:flex;flex-direction:column;justify-content:flex-start;gap:6px}
+.full{background:var(--pale);color:var(--navy)}
+.detail{background:var(--mint);color:var(--green)}
+.branch .node{background:var(--paper);border-color:color-mix(in srgb,currentColor 25%,white);color:var(--ink)}
+.branch .tail{margin-top:auto}
+.branch h3{padding:0 4px}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.outputs{background:var(--warm);color:white;border:none}
+.outputs small{color:white}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;color:var(--ink);margin:1px 0 4px}
+td,th{padding:5px 7px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-size:13px}
+.total-row{font-weight:700;background:var(--mint);color:var(--green)}
+.loss{background:var(--sand);margin-top:11px;text-align:left}
+.notes{margin-top:7px;font-size:13px}
+.status{display:flex;flex-wrap:wrap;gap:5px 12px;color:var(--dim);font-size:13px}
+.status span::before{content:"✓ ";color:var(--green);font-weight:700}
+@media(max-width:700px){
+  main{padding:15px 12px}header{align-items:start;flex-direction:column}.total{width:100%}
+  .section{padding:12px}.branches,.budget-grid,.sources{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr;gap:5px}.arrow{transform:rotate(90deg)}
+}
+@media print{body{background:white}main{max-width:none;margin:0;padding:8px}.section{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>后四层双路注意力</h1><p>8 层 A0 · 隐藏宽度 1,024 · 层号从 0 起</p></div>
+  <div class="total"><span>全模型可训练参数 · 与 A0 相同</span><strong>507,988,992</strong></div>
+</header>
+
+<section class="section" aria-labelledby="topology">
+<h2 id="topology">全模型数据流</h2>
+<div class="node neutral">输入词元 → A0 词嵌入</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="pair">
+  <div class="group">
+    <h3>前四层 · 原生 A0</h3><div>16 Q 头 / 8 KV 头 · 单路注意力</div>
+    <div class="layers"><span>L0</span><span>L1</span><span>L2</span><span>L3</span></div>
+  </div>
+  <div class="arrow" aria-label="向后四层传递">→</div>
+  <div class="group late">
+    <h3>后四层 · 双路注意力</h3><div>14 Q 头 / 7 KV 头 · 每层各自的 Q/K/V/O</div>
+    <div class="layers"><span>L4</span><span>L5</span><span>L6</span><span>L7</span></div>
+  </div>
+</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="node neutral">A0 最终 RMSNorm → 与词嵌入绑权重的输出层 → 下一词预测</div>
+</section>
+
+<section class="section" aria-labelledby="block">
+<h2 id="block">展开后四层中的任一层</h2>
+<div class="flow">
+  <div class="node neutral"><strong>输入 h → A0 RMSNorm → x</strong><small>1,024 维，专家也从这里读入 x</small></div>
+  <div class="down" aria-hidden="true">↓</div>
+  <div class="sources">
+    <div class="node"><strong>Q、K 投影</strong><small>Q 1,792 维，K 896 维</small></div>
+    <div class="node"><strong>RankOne 拆分 Q、K</strong><small>各 16 个预留槽位，提取后激活</small></div>
+    <div class="node"><strong>共享 V</strong><small>896 维，同层两路读取同一份 V</small></div>
+  </div>
+  <div class="down" aria-hidden="true">↓</div>
+  <div class="branches">
+    <div class="branch full">
+      <h3>完整路</h3>
+      <div class="node"><strong class="formula">Q = Qc + Qr　 K = Kc + Kr</strong><small>在保留的头内使用完整 Query 和 Key</small></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="node"><strong>Q/K 归一化 + RoPE</strong><small>完整路使用自己的因果 Softmax</small></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="node tail"><strong>完整路权重 × V</strong><small class="formula">A_full</small></div>
+    </div>
+    <div class="branch detail">
+      <h3>细节路</h3>
+      <div class="node"><strong>Qr → SAE 1,792 → 112 → 2,944 → Top-32</strong><small>四组各 736 坐标，按激活平方和选一个 Q 专家</small></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="node"><strong>x → 所选秩 16 Q 叶 → ΔQ</strong><small>投影掉 Q Common 方向，与 Qr 相加</small></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="node"><strong class="formula">Q = Qr + ΔQ⊥　 K = Kr</strong><small>归一化、RoPE，门值缩放 Q，单独做因果 Softmax</small></div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="node tail"><strong>细节路权重 × V</strong><small class="formula">A_detail</small></div>
+    </div>
+  </div>
+  <div class="down" aria-hidden="true">↓</div>
+  <div class="node outputs"><strong class="formula">W_O(0.9 A_full + 0.1 A_detail)</strong><small>融合系数固定，使用同一个输出投影</small></div>
+  <div class="down" aria-hidden="true">↓</div>
+  <div class="node neutral">加回 h → A0 RMSNorm → A0 Top-2 SwiGLU MoE 残差 → 下一层</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="allocation">
+<h2 id="allocation">每个后层的参数从哪里来</h2>
+<div class="budget-grid">
+<table>
+  <caption>从 A0 释放 1 个 GQA 组</caption>
+  <thead><tr><th scope="col">投影</th><th scope="col">减少参数</th></tr></thead>
+  <tbody>
+    <tr><td>Q 的 2 个头</td><td>262,144</td></tr>
+    <tr><td>K 的 1 个头</td><td>131,072</td></tr>
+    <tr><td>V 的 1 个头</td><td>131,072</td></tr>
+    <tr><td>O 对应的输入通道</td><td>262,144</td></tr>
+    <tr class="total-row"><td>释放合计</td><td>786,432</td></tr>
+  </tbody>
+</table>
+<table>
+  <caption>同一层重新分配</caption>
+  <thead><tr><th scope="col">模块</th><th scope="col">使用参数</th></tr></thead>
+  <tbody>
+    <tr><td>SAE，编码与解码绑权重</td><td>530,432</td></tr>
+    <tr><td>4 个秩 16 的 Q 叶</td><td>180,224</td></tr>
+    <tr><td>Q 的 RankOne 槽位</td><td>45,056</td></tr>
+    <tr><td>K 的 RankOne 槽位</td><td>30,720</td></tr>
+    <tr class="total-row"><td>使用合计</td><td>786,432</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="node loss"><strong>训练损失</strong>下一词交叉熵 + 0.01 × SAE 重建。Q 路由负载均衡损失权重为 0。SAE 解码重建只在训练目标计算。A0 前馈路由偏置按原配方更新。</div>
+</section>
+
+<section class="section" aria-labelledby="check">
+<h2 id="check">本地审核</h2>
+<table>
+  <thead><tr><th scope="col">核算口径</th><th scope="col">A0</th><th scope="col">后四层双路</th></tr></thead>
+  <tbody>
+    <tr class="total-row"><td>全模型可训练参数</td><td>507,988,992</td><td>507,988,992</td></tr>
+    <tr><td>每词元预测激活参数</td><td>281,496,576</td><td>280,652,800–280,955,904</td></tr>
+    <tr><td>每头计算一次注意力图的总数</td><td>128</td><td>176</td></tr>
+  </tbody>
+</table>
+<div class="notes status"><span>前四层与全部 A0 前馈参数原样保留</span><span>RankOne 激活前后参数量相等</span><span>因果掩码通过</span><span>语言梯度到达 SAE 编码器</span><span>未选 Q 叶梯度为零</span></div>
+<p class="notes">按因果掩码，在正确与干扰 Key 同时可见时，关注分差 q·(k⁺−k⁻)/√128。两路独立 Softmax，让细节分差拥有自己的归一化和读取份额。以上是本地架构验收，实训效率需另测。</p>
+</section>
+</main>
+</body>
+</html>

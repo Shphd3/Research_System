@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-06T02:36:08.527687+00:00",
+  "context": {
+    "host": "app-110ebd7841a6480ebe272362b5d54844-6cd8b84d9b-n95wx",
+    "real_uid": 0,
+    "effective_uid": 0
+  },
+  "check_scope": "stat, one-byte file read, directory traversal/list and registered probes; no deserialization, full hashing, GPU, network or download",
+  "catalog": "/data/250010109/Research_System/assets/catalog.json",
+  "projects": [
+    {
+      "id": "small-model-moe",
+      "title_cn": "小模型长尾学习与专家分工",
+      "category": "project",
+      "projects": [],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PROJECT_ENTRYPOINTS",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/Projects/small-model-moe",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "project_root",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/README.md",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 2445,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/code",
+              "expected": "directory",
+              "status": "LISTABLE_DIRECTORY",
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ],
+      "required_for_selection": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "annotation_loop_exp1_teacher_sae_20261206",
+      "title_cn": "循环 Transformer 固定留出前缀的教师 SAE 低频激活标注",
+      "category": "representation",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "ARRAY_FILES_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/teacher_sae/heldout_labels.npz",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1174743,
+          "ok": true,
+          "role": "teacher_mask",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/teacher_sae/labels.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1588,
+          "ok": true,
+          "role": "annotation_manifest",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/teacher_sae/mask_audit.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 306,
+          "ok": true,
+          "role": "mask_audit",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    },
+    {
+      "id": "loop_exp1_4x5090_restore_smoke_20261206",
+      "title_cn": "循环基线四卡第 30081 步工程资格状态",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/qualification-07/four_rank_restore/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1436536753,
+          "ok": true,
+          "role": "smoke_only",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    },
+    {
+      "id": "loop_exp1_acp_step30080_snapshot_20261206",
+      "title_cn": "循环基线停双卡第 30080 步完整状态",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/recovery_4x5090/ckpt_step00030080.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1436537417,
+          "ok": true,
+          "role": "spot_resume",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    },
+    {
+      "id": "loop_exp1_plateau_r1_20261206",
+      "title_cn": "循环基线 R1 平台完整状态",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/main/plateau_R1.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1436537147,
+          "ok": true,
+          "role": "plateau",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    },
+    {
+      "id": "loop_exp1_plateau_r2_20261206",
+      "title_cn": "循环基线 R2 平台完整状态",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/main/plateau_R2.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1436537147,
+          "ok": true,
+          "role": "plateau",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    }
+  ],
+  "selected_required_failures": []
+}

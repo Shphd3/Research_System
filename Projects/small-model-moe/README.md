@@ -1,14 +1,17 @@
-# 小模型 MoE：长尾特征应该怎样分给专家？
+# 小模型 MoE · 代码与复现
 
-本地独立研究项目。目标是在总体预测质量受控时，降低小模型学会长尾细节所需的训练 token 与计算。当前有一个待裁定的候选问题：两个特征共用参数时，一方学到的东西能否改善另一方在新文本上的预测？
+从[科学问题](../../research/small-model-moe/README.md)找到实验和运行配置，再到 [code](code/) 查实现。主目录的 `main/` 指向同一份科研记录。实验原始产物见各日志中的执行路径。
 
-| 需要做什么 | 从这里进入 |
+| 想核对什么 | 源码与运行经过 |
 |---|---|
-| 判断本轮问题与首个 ablation | [项目总入口](../../research/small-model-moe/README.md) · [组会讨论稿](../../daily_research_reports/1128/meeting_report/feature_grouping_cn.md) |
-| 继续研究记录 | [探索日志](../../research/small-model-moe/main/explore/1128_feature_grouping/log.md) |
-| 查理论原稿或旧实验 | [理论推导库](../../research/small-model-moe/sources/theory/README.md) · [完整历史副本](../../research/small-model-moe/history/README.md) |
-| 查代码 | [本项目代码](code) · [协作仓中的作者工作区](../small_model/users) |
+| Attention 更新归属与条件写入 | [Q、K、V、O 实现与复核](code/1215_attention_update_allocation/README.md) · [E01 证据](../../research/small-model-moe/main/experiments/12_attention_update_allocation/E01_attention_update/detailed.md) · [接口与限制](../../daily_research_reports/1215/attention/method/METHOD.md) |
+| 低频组合如何选择已有专家 | [名册、分发与自检](code/1214_compositional_routing/README.md) · [待审方案](../../research/small-model-moe/main/experiments/11_compositional_routing/E01_roster_routing/protocol.md) · [构造记录](../../research/small-model-moe/main/explore/1214_compositional_routing/log.md) |
+| 残差宽度与专家容量 | [模型](code/narrow_residual_moe/) · [同质量比较](code/replay_narrow896_supervised_rank.sh) · [日志](../../research/small-model-moe/main/explore/1128_feature_grouping/log.md) |
+| 按句平均 V 会丢掉哪些事实 | [分析与复算](code/1213_sentence_value_pooling/README.md) · [原生重放](code/1213_sentence_value_pooling/run.py) · [独立核对](code/1213_sentence_value_pooling/verify.py) |
+| 双路 Attention 与两跳检索 | [训练实现](code/1201_spectral_training/) · [日志](../../research/small-model-moe/main/explore/1201_spectral_training/log.md) |
+| 历史如何改变专家选择 | [历史入口](code/1211_history_readout_routing/model.py) · [路由计算](code/1211_history_readout_routing/model_moe.py) · [干预](code/1211_history_readout_routing/diagnose_observers.py) · [日志](../../research/small-model-moe/main/explore/1211_history_readout_routing/log.md) |
+| 共享方向与训练轨迹 | [梯度](code/1211_loop_mechanisms/gradients.py) · [合成对照](code/1211_loop_mechanisms/synthetic.py) · [日志](../../research/small-model-moe/main/explore/1211_loop_mechanisms/log.md) |
 
-从系统根目录用 Python 3 和 Matplotlib 运行 `python Projects/small-model-moe/code/1128_meeting_figure.py`，即可从共享执行盘的留出评估 CSV 重画[组会图与数值表](../../research/small-model-moe/main/explore/1128_feature_grouping/figures/SOURCES.md)。
+历史图表可从系统根目录用 `python Projects/small-model-moe/code/1128_meeting_figure.py` 重绘，原始输入见[图表出处](../../research/small-model-moe/main/explore/1128_feature_grouping/figures/SOURCES.md)。[容量算例](code/width_warmup.py)的预测和原始读数保留在 11 月 28 日的探索日志中。
 
-本目录承载问题摘要和可运行代码，[main](main) 通向本轮研究，[research](research) 通向含原件与历史的完整目录。上游协作仓继续位于 Projects/small_model，训练输出归执行工作区。当前成果与研究者的下一步选择见探索日志。
+[运行约定](AGENTS.md) · [复用索引](../../docs/training_reuse_index.md) · [历史推导](../../research/small-model-moe/sources/theory/README.md) · [组内来源](../small_model/users/)

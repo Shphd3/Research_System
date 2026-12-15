@@ -1,0 +1,2 @@
+export PYTHONPATH=/tmp/round3-transformers:/data/250010109/dependency_packages/dense_baseline_torch280_cu128_py310/site-packages
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false ROUND2_DELTA_TRIANGULAR=1

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一个词元怎样走过双路注意力</title>
+<style>
+:root{font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#172a37;background:#f3f7f8}
+*{box-sizing:border-box}main{max-width:960px;margin:auto;padding:26px 16px 40px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,5vw,38px);line-height:1.18}h2{font-size:20px;margin-bottom:9px}h3{font-size:16px}header p,p.note{color:#435a65;margin-top:7px}section{background:white;border:1px solid #d6e0e4;border-radius:15px;padding:15px;margin-top:13px}
+.box{border-radius:9px;padding:8px 12px;background:#edf3f5;text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.blue,.green{padding:12px;border-radius:11px}.blue{background:#e8f2fa;color:#174e72}.green{background:#e8f6ee;color:#145947}.path{display:grid;align-content:start;gap:7px}.path .box{background:#fff;text-align:left}.arrow{text-align:center;color:#4c6672;line-height:1.2;margin:4px 0}.band{background:#184657;color:#fff}.legend{margin-top:10px;padding:9px 12px;border-left:3px solid #637e8a;background:#f4f7f8}.steps{display:grid;gap:7px}.track{border-left:3px solid #34735d;padding-left:10px}.math{font-family:ui-monospace,monospace}summary{font-weight:650;cursor:pointer}details p{margin-top:7px}small{color:#435a65} @media(max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>一个词元怎样走过双路注意力</h1><p>1B 分叉候选 · 保留 16 个 Q 头 · 完整路和细节路分别选前文位置</p></header>
+<section>
+<h2>看第 L5 层的 Q6 头</h2>
+<div class="box"><b>当前词元的输入 x（1,024 维）</b><br>经本层 Q、K、V 投影。Q 和 K 各拆成 Common 与 Residual。</div>
+<div class="arrow">↓</div>
+<div class="box"><b>Q6 读取第 3 组 K/V</b>。Q7 也读这一组。两路都使用同一份 V3。</div>
+<div class="arrow">↓</div>
+<div class="grid">
+<div class="path blue">
+<h3>完整路 · 用完整 Q 和 K</h3>
+<div class="box">用 <b>Q6 Common + Q6 Residual</b><br>与前文各位置的 <b>K3 Common + K3 Residual</b> 打分。</div>
+<div class="arrow">↓</div>
+<div class="box">本路单独做因果 Softmax，加权读取 <b>V3</b>。</div>
+</div>
+<div class="path green">
+<h3>细节路 · 用修正后的 Q 和剩余 K</h3>
+<div class="box">用 <b>Q6 Residual + ΔQ6</b><br>与前文各位置的 <b>K3 Residual</b> 打分。</div>
+<div class="arrow">↓</div>
+<div class="box">本路单独做因果 Softmax，加权读取 <b>同一份 V3</b>。</div>
+</div>
+</div>
+<div class="arrow">↓</div>
+<div class="box band"><b>每头混合两路读出</b>　(1−γ) × 完整路 + γ × 细节路<br>拼接 16 个头 → 一个 W<sub>O</sub> 写回 → 加层输入 → A0 前馈</div>
+<p class="note">Q、K 在点积前经过逐头归一化与 RoPE。细节 Q 另外乘当前词元的路由门值，改变该路分数的集中程度。γ 是两路输出的混合比例。</p>
+</section>
+<section>
+<h2>ΔQ6 从哪里来</h2>
+<div class="steps">
+<div class="track"><b>SAE 看哪个向量</b>　拼接当前词元 16 个头的 Q Residual，得到 2,048 维。编码器直接升到 <b>4,096 维</b>，保留 Top-32。</div>
+<div class="track"><b>怎么选专家</b>　4,096 个坐标分四组，比较激活平方和。每个词元在这一层选 <b>一次</b>，所有头共享这个选择。</div>
+<div class="track"><b>专家接收什么</b>　选中的专家接收原层输入 x，输出 2,048 维 ΔQ。扣除 Q Common 方向后切成 16 份，第 6 份就是上图的 ΔQ6。</div>
+</div>
+<div class="legend"><b>SAE 解码器的去向</b>　重建 Q Residual，提供训练损失。细节路接收的是专家输出的 ΔQ。</div>
+</section>
+<section>
+<h2>这个图对应哪一版</h2>
+<p><b>1B 分叉候选</b>　L0–L3 原生 A0；L4–L7 每层保留 16 个 Q 头、8 组 K/V。W<sub>O</sub> 用秩 592 的两个因子，腾出的参数给 Q 专家与 RankOne 槽位。SAE 参数单列。γ 在切换点为 0，随后计划升到 0.1。这是待定版的设计。</p>
+<details><summary>已停训版有什么不同</summary><p>已训练过的版本在 L2–L5 加双路，SAE 同样是 2,048 → 4,096、Top-32，融合 γ 是逐层学习的标量。此前严格全参原型的 112 维线性瓶颈属于另一个方案。</p></details>
+</section>
+</main>
+</html>

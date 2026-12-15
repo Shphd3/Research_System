@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一份名册，哪些条件有用？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19364b;background:#f4f7f9;font:16px/1.6 "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1170px;margin:auto;padding:24px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(23px,3.1vw,32px)}h2{font-size:19px}small,footer,.soft{color:#48657c;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1.07fr;gap:18px;align-items:start}section{padding:20px;background:white;border:1px solid #dee8ef;border-radius:16px;margin:0 0 15px}
+nav,header{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px;align-items:center}header{justify-content:space-between}
+button,select{font:inherit;font-size:14px;color:inherit;padding:7px 10px;background:white;border:1px solid #bfd1dd;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#097365}button[aria-pressed=true]{background:#105347;color:white;border-color:#105347}
+blockquote{border-left:4px solid #19766a;background:#edf8f5;border-radius:5px;padding:12px;font-size:18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:4px 2px;border-bottom:1px solid #e2ebf0;white-space:nowrap}th{color:#506d84;font-size:14px;background:#f4f7fa}
+tr.correct td:first-child{background:#105347;color:white}td.hit,th.hit{background:#ffebc8;color:#7a4201;font-weight:700}td.note{text-decoration:underline;text-decoration-color:#7495ad;text-underline-offset:4px}
+tr.correct{outline:2px solid #117665;outline-offset:-2px;background:#d8f3ec;font-weight:700}tr.correct td.hit{background:transparent;color:#105347}
+#decision{background:#f4f7fa;padding:12px;border-radius:9px}#answer{font-weight:700;color:#105347}#boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 12px}
+#boxes span{text-align:center;color:#60788b;border:1px solid #d9e4eb;background:#f6f9fb;padding:6px 1px;border-radius:6px}
+#boxes .on{color:#0d584b;background:#d9f0e9;border-color:#89c3b5;font-weight:700}summary{cursor:pointer}footer{padding:0 3px}
+@media(max-width:840px){.grid{display:block}main{padding:14px}section{padding:13px}td,th{font-size:14px}button{font-size:13px}h1{margin:0}header{gap:0}}
+</style>
+<main>
+<header><div><small>问题 11　/　E01 审核样例　·　合成数据　·　未训练</small>
+<h1>同一份名册，哪些条件有用？</h1></div>
+<label>切换名册　<select id="board"></select></label></header>
+<div class="grid"><div>
+<section><h2>1　先换条件，看看人选怎么变</h2>
+<p class="soft">先看第一题，再点第二题。四条线索都还在，只有它们的用途变了。</p>
+<nav id="tasks"></nav><details><summary>单独练习一项能力</summary><nav id="singles"></nav></details>
+<blockquote id="prompt"></blockquote>
+<nav id="views"></nav>
+<div id="sets"></div><div id="answer" aria-live="polite"></div>
+</section>
+<section><h2>2　同一道题，交给谁来算？</h2>
+<nav id="modes"></nav><div id="boxes"></div><p id="decision" aria-live="polite"></p>
+<small>色块表示选中的专家。专家根据完整题面给每一行打分。选中了谁，仍不能确定模型最后选中哪一行。</small></section>
+</div><section><h2>3　核对名册中的候选人</h2>
+<p class="soft">橙色标出符合条件的值，下划线标出符合备注的值。绿框是标准答案。切换分发方式，标准答案保持不变。</p>
+<table><thead id="head"></thead><tbody id="rows"></tbody></table>
+</section></div>
+<footer>6 张独立名册，每张 4 道单项题和 6 道组合题。每题另有改写和换行序两个版本，共 180 条。这里为审核展示了答案，训练输入只含原问句与名册。</footer>
+</main>
+<script>
+const [fields,data]=@PAYLOAD@;
+const el=id=>document.getElementById(id);
+let n=0, view="original", task="01", mode="oracle";
+const methods={oracle:"理想",random:"随机",learned:"学习",dense:"Dense"};
+const labels={original:"原句",reword:"换个问法",reorder:"换行序"};
+const names=key=>[...key].map(id=>fields[id]).join(" + ");
+function tabs(id, keys, name, current, change) {
+ const box=el(id); box.replaceChildren();
+ keys.forEach(key=>{const b=document.createElement("button");b.textContent=name(key);
+ b.dataset.key=key; b.setAttribute("aria-pressed",key===current);
+ b.onclick=()=>{change(key);show();box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+ box.append(b)});
+}
+function show(){
+ const g=data[n][view], x=g.items[task], s=x.oracle;
+ tabs("tasks",["01","12","02","03","13","23"],names,task,v=>task=v);
+ tabs("singles",["0","1","2","3"],names,task,v=>task=v);
+ tabs("views",Object.keys(labels),v=>labels[v],view,v=>view=v);
+ tabs("modes",Object.keys(methods),v=>methods[v],mode,v=>mode=v);
+ el("prompt").textContent=x.text;
+ el("sets").innerHTML=s.map(k=>fields[k]+"匹配第 "+g.items[k].answers.join("、")+" 行").join("<br>");
+ el("answer").textContent=(s.length===2?"同时符合两项的是第 ":"单项标准答案为第 ")+x.answers.join("、")+" 行";
+ const picked=s.length===1?s:mode==="learned"?[]:mode==="dense"?[0,1,2,3]:x[mode];
+ el("boxes").innerHTML=fields.map((f,k)=>'<span class="'+(picked.includes(k)?"on":"")+'">'+f+(s.length===2&&mode==="learned"?" ?":"")+"</span>").join("");
+ const desc={oracle:"生成器告诉路由器需要哪两项。路由器只收到字段名，看不到答案行号。",
+ random:"提前随机分配两个专家。同一题换说法或调换行序，分配不变。这次"+(names(x.random)===names(s)?"恰好选对两项。":"与理想选择不同。"),
+ learned:"门控只读问句，自己选两个专家。用答案纠错。还没有训练，不能预测它会选谁。",
+ dense:"四个专家都参与组合题打分和更新。模型可以从题面学会降低备注的影响。"};
+ el("decision").textContent=s.length===1?"单项训练统一指定对应的专家。四种分发只在组合题上比较。":desc[mode];
+ el("head").innerHTML="<tr><th>行号</th>"+fields.map((f,k)=>'<th class="'+(s.includes(k)?"hit":"")+'">'+f+"</th>").join("")+"</tr>";
+ el("rows").innerHTML=g.rows.map((row,i)=>'<tr class="'+(x.answers.includes(i+1)?"correct":"")+'"><td>'+(i+1)+'</td>'+row.map((v,k)=>'<td class="'+(x.text.includes(v)?(s.includes(k)?"hit":"note"):"")+'">'+v+"</td>").join("")+"</tr>").join("");
+}
+el("board").innerHTML=data.map((_,i)=>'<option value="'+i+'">第 '+(i+1)+' 张</option>').join("");
+el("board").onchange=e=>{n=Number(e.target.value);show()};show();
+</script>
+</html>

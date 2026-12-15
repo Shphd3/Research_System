@@ -86,7 +86,7 @@ Projects/academic_writing/**/*.zip
 Projects/academic_writing/**/*.pdf
 Projects/academic_writing/**/~$*
 
-# The imported working-tree snapshot and original meeting attachments live on shared storage.
+# Keep only the snapshot receipt here. Historical payloads live in the execution-side archive.
 /research/small-model-moe/history/2026-11-28_from-attention-to-search/*
 !/research/small-model-moe/history/2026-11-28_from-attention-to-search/copy_verification.json
 /research/small-model-moe/sources/meetings/*
@@ -103,6 +103,7 @@ Projects/academic_writing/**/~$*
 /daily_research_reports/**/*.npz
 /daily_research_reports/**/*.npy
 /daily_research_reports/**/*.html
+!/daily_research_reports/1129/meeting_report/narrow896_shared_fine.html
 /daily_research_reports/**/tables/**/*.json
 /daily_research_reports/**/figures/**/*.json
 /daily_research_reports/**/results/**/*.json

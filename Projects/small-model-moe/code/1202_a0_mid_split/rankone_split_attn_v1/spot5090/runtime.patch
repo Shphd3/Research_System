@@ -1,0 +1,52 @@
+--- a0_formal.py
++++ a0_formal.py
+@@ -65,7 +65,7 @@
+         self.config, self.ce_fn = native.config, type(native)._ce
+         self.options = Qwen3Config(**cfg["model"])
+         self.eval_step = 0
+-        self.recompute_layers = set(cfg["training"]["recompute_split_layers"])
++        self.recompute_layers = set(range(self.options.num_hidden_layers))  # 32 GiB Spot device: replay all blocks
+         targets = set(self.options.split_attention["target_layers"])
+         for i in sorted(targets):
+             b = self.layers[i]
+@@ -222,8 +222,8 @@
+     if world>1:
+         devices=[None]*world
+         dist.all_gather_object(devices,torch.cuda.get_device_name(device))
+-        if any("H100" not in d or "MIG" in d for d in devices):
+-            raise ValueError(f"expected four full H100 devices, saw {devices}")
++        if any("5090" not in d or "MIG" in d for d in devices):
++            raise ValueError(f"expected four full RTX 5090 devices, saw {devices}")
+     out=Path(args.out_dir or cfg["run"]["out_dir"]).resolve()
+     log=out/"history.jsonl"
+     if rank==0:
+@@ -241,7 +241,7 @@
+     torch.backends.cudnn.allow_tf32=False
+     seed=cfg["run"]["seed"];torch.manual_seed(seed);np.random.seed(seed);random.seed(seed)
+     native=native_cls(base["model"])
+-    ck=torch.load(initial,map_location="cpu",mmap=True)
++    ck=torch.load(initial,map_location="cpu",mmap=True,weights_only=False)
+     assert ck["model_config"]==base["model"] and ck["seed"]==seed
+     native.load_state_dict(ck["model"],strict=True)
+     del ck
+@@ -249,7 +249,7 @@
+     del native
+     start=tokens=0; restored=None
+     if args.resume:
+-        restored=torch.load(args.resume,map_location="cpu",mmap=True)
++        restored=torch.load(args.resume,map_location="cpu",mmap=True,weights_only=False)
+         if restored["config_digest"]!=identity: raise ValueError("resume config digest mismatch")
+         prepare_rank_shapes(model,restored["ranks"])
+         model.load_state_dict(restored["model"],strict=True)
+@@ -303,6 +303,11 @@
+         rate=cfg["optimizer"]["lr"]*min(1.,idx/cfg["optimizer"]["warmup_steps"])
+         for group in regular.param_groups:group["lr"]=rate
+         geometry.defaults["lr"]=rate;model.zero_grad(set_to_none=True)
++        if step in (6, exp["hard_after_steps"]+1):
++            from hard_top1_probe import measure
++            px,py=batches[0]
++            evidence=measure(model,px.to(device),py.to(device),exp["hard_after_steps"],step)
++            if rank==0: emit(log,evidence)
+         for b in model.layers:b.moe.begin_load_step()
+         stats=torch.zeros(4,dtype=torch.float64,device=device)
+         groups=audited_parameters(model) if idx==0 else {}

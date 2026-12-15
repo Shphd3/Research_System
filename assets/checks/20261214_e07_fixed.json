@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-13T19:59:37.049355+00:00",
+  "context": {
+    "host": "app-110ebd7841a6480ebe272362b5d54844-6cd8b84d9b-hlts2",
+    "real_uid": 0,
+    "effective_uid": 0
+  },
+  "check_scope": "stat, one-byte file read, directory traversal/list and registered probes; no deserialization, full hashing, GPU, network or download",
+  "catalog": "/data/250010109/Research_System/assets/catalog.json",
+  "projects": [
+    {
+      "id": "small-model-moe",
+      "title_cn": "小模型长尾学习与专家分工",
+      "category": "project",
+      "projects": [],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PROJECT_ENTRYPOINTS",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/Projects/small-model-moe",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "project_root",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/README.md",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 2011,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/code",
+              "expected": "directory",
+              "status": "LISTABLE_DIRECTORY",
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ],
+      "required_for_selection": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "checkpoint_e07_fixed_v5_20261214",
+      "title_cn": "E07 固定字段读法的检索头",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/assets/checkpoint_e07_fixed_v5_20261214.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 13479,
+          "ok": true,
+          "role": "assets/checkpoint_e07_fixed_v5_20261214.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/assets/checkpoint_e07_fixed_v5_20261214.csv",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 33375,
+          "ok": true,
+          "role": "assets/checkpoint_e07_fixed_v5_20261214.csv",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17221/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17221/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17221/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17221/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17221/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17221/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17221/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17221/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17222/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17222/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17222/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17222/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17222/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17222/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17222/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17222/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17223/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17223/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17223/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17223/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17223/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17223/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17223/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17223/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17224/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17224/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17224/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17224/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17224/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17224/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17224/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17224/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17225/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17225/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17225/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17225/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17225/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17225/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17225/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17225/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17226/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17226/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17226/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17226/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17226/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17226/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17226/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17226/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17227/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17227/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17227/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17227/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17227/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17227/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17227/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17227/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17228/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960582,
+          "ok": true,
+          "role": "wordsFixed1/17228/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17228/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960660,
+          "ok": true,
+          "role": "wordsFixed1/17228/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17228/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17228/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/17228/step4000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960795,
+          "ok": true,
+          "role": "wordsFixed1/17228/step4000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_QK/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960518,
+          "ok": true,
+          "role": "wordsFixed1/dev_QK/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_QK/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960596,
+          "ok": true,
+          "role": "wordsFixed1/dev_QK/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_QK/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960731,
+          "ok": true,
+          "role": "wordsFixed1/dev_QK/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_V/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960518,
+          "ok": true,
+          "role": "wordsFixed1/dev_V/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_V/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960596,
+          "ok": true,
+          "role": "wordsFixed1/dev_V/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_V/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960731,
+          "ok": true,
+          "role": "wordsFixed1/dev_V/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_all/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960518,
+          "ok": true,
+          "role": "wordsFixed1/dev_all/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_all/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960596,
+          "ok": true,
+          "role": "wordsFixed1/dev_all/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_all/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960731,
+          "ok": true,
+          "role": "wordsFixed1/dev_all/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_reweight/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960518,
+          "ok": true,
+          "role": "wordsFixed1/dev_reweight/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_reweight/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960596,
+          "ok": true,
+          "role": "wordsFixed1/dev_reweight/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_reweight/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960731,
+          "ok": true,
+          "role": "wordsFixed1/dev_reweight/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_shared/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960518,
+          "ok": true,
+          "role": "wordsFixed1/dev_shared/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_shared/step100.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960596,
+          "ok": true,
+          "role": "wordsFixed1/dev_shared/step100.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/dev_shared/step1000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 960731,
+          "ok": true,
+          "role": "wordsFixed1/dev_shared/step1000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/done.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 90,
+          "ok": true,
+          "role": "wordsFixed1/done.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/selected.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1667,
+          "ok": true,
+          "role": "wordsFixed1/selected.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/smoke/check.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 534470,
+          "ok": true,
+          "role": "wordsFixed1/smoke/check.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/wordsFixed1/smoke/verify.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 196,
+          "ok": true,
+          "role": "wordsFixed1/smoke/verify.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    }
+  ],
+  "selected_required_failures": []
+}

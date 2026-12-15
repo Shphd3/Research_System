@@ -1,0 +1,51 @@
+{
+  "status": "PASS_LOCAL_ARCHITECTURE_AUDIT",
+  "layers": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "a0_total": 507988992,
+  "candidate_total": 507988992,
+  "a0_prediction_active": 281496576,
+  "prediction_active_initial": 280652800,
+  "prediction_active_all_slots": 280955904,
+  "tied_embedding_and_output": true,
+  "same_front_block_parameter_objects": true,
+  "same_mlp_parameter_objects": true,
+  "front_four_parameters": 176202752,
+  "back_four_parameters": 176202752,
+  "per_layer": {
+    "a0_attention": 6291712,
+    "late_attention_with_router": 6291712,
+    "head_group_budget": 786432,
+    "sae_encoder_and_tied_decoder": 530432,
+    "q_leaf_each": 45056,
+    "q_leaves_total": 180224,
+    "q_common_slots": 45056,
+    "k_common_slots": 30720
+  },
+  "features": 2944,
+  "common_slots_per_projection": 16,
+  "detail_mix": 0.1,
+  "reconstruction_weight": 0.01,
+  "load_balance_loss_weight": 0,
+  "local_checks": {
+    "causal_prefix": true,
+    "explicit_causal_mask": true,
+    "fixed_count_at_extraction": true,
+    "preserved_effective_weight": true,
+    "gradient_through_selected_gate": 1.889081358909607,
+    "top1_unchosen_gradient_zero": true,
+    "finite_loss": 15.19441032409668,
+    "h100_bfloat16_finite_forward_backward": true,
+    "checkpoint_state_dict_restores_rank": true
+  },
+  "scope": {
+    "full_model_parameter_count": "native A0 meta instantiation",
+    "numeric_checks": "one actual-width attention block",
+    "formal_training": false,
+    "training_scheduler_and_ddp_qualified": false
+  }
+}

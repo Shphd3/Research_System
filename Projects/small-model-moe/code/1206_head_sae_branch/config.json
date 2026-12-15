@@ -1,0 +1,28 @@
+{
+  "a0_root": "/data/250010109/MoE_Router/experiments/20261031_dense_order_aligned_moe_baseline",
+  "a0_1b_staged": "/data/250010109/MoE_Router/experiments/1206_head_sae_branch/input_a0_1b",
+  "a0_contract_sha256": "29cf85c2348b2b7d5575952e00a93b56852a3d34f20b940767b0135d1d365752",
+  "source_state_sha256": "fe8dd63750fe12b1ec7f7edb8cf8d058e1e5d961e4afac7b57a8942c2bd22b8a",
+  "source_step": 3816,
+  "source_tokens": 1000000000,
+  "fade_updates": 200,
+  "detail_warmup_updates": 400,
+  "gamma_end": 0.1,
+  "sae_reconstruction_weight": 0.01,
+  "load_balance_weight": 0,
+  "sae_chunk_tokens": 1024,
+  "post_extraction_residual_lr_multiplier": 2.0,
+  "rankone": {
+    "strategy": "direction_stability",
+    "direction_stability": {
+      "interval_steps": 191,
+      "phase_offset_steps": 190,
+      "score_threshold": 0.99,
+      "required_consecutive_windows": 3,
+      "min_spectral_gap_ratio": 0
+    }
+  },
+  "first_frozen_eval_detail_updates": 5,
+  "frozen_eval_tokens": [3000000000, 5000000000, 10000000000, 50000000000],
+  "frozen_eval_root": "/data/250010109/MoE_Router/experiments/20261109_teacher_routing_signal_concentration/data"
+}

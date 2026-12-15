@@ -1,0 +1,25 @@
+{
+  "source": "/data/250010109/MoE_Router/experiments/1204_attention_cluster_hypothesis",
+  "method": "token_ppmi",
+  "overlap_and_frequency": {
+    "group_pairs": 1048,
+    "group_frequencies": 80,
+    "count_checks": "Marginals, co-hits, Jaccard, expected co-hits, sum of marginals and held-out fit gaps checked"
+  },
+  "token_dimensions": [
+    {
+      "model": "qwen3",
+      "same_sampling_as_original_conditional_pca": true,
+      "tokens": 32768,
+      "max_relative_squared_norm_reconstruction_error": 7.993605777301127e-15,
+      "direct_svd_check_passed": true
+    },
+    {
+      "model": "qwen35",
+      "same_sampling_as_original_conditional_pca": true,
+      "tokens": 32768,
+      "max_relative_squared_norm_reconstruction_error": 1.3322676295501878e-15,
+      "direct_svd_check_passed": true
+    }
+  ]
+}

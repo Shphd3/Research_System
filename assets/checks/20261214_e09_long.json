@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-13T20:28:17.640394+00:00",
+  "context": {
+    "host": "app-110ebd7841a6480ebe272362b5d54844-6cd8b84d9b-hlts2",
+    "real_uid": 0,
+    "effective_uid": 0
+  },
+  "check_scope": "stat, one-byte file read, directory traversal/list and registered probes; no deserialization, full hashing, GPU, network or download",
+  "catalog": "/data/250010109/Research_System/assets/catalog.json",
+  "projects": [
+    {
+      "id": "small-model-moe",
+      "title_cn": "小模型长尾学习与专家分工",
+      "category": "project",
+      "projects": [],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PROJECT_ENTRYPOINTS",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/Projects/small-model-moe",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "project_root",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/README.md",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 2011,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/code",
+              "expected": "directory",
+              "status": "LISTABLE_DIRECTORY",
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ],
+      "required_for_selection": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "checkpoint_e09_long_v5_20261214",
+      "title_cn": "E09 同剂量分支及长时间对照",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/assets/checkpoint_e09_long_v5_20261214.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 10088,
+          "ok": true,
+          "role": "assets/checkpoint_e09_long_v5_20261214.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/assets/checkpoint_e09_long_v5_20261214.csv",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 31892,
+          "ok": true,
+          "role": "assets/checkpoint_e09_long_v5_20261214.csv",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longCheck1/native/first.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1051188,
+          "ok": true,
+          "role": "longCheck1/native/first.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longCheck1/selected.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 995,
+          "ok": true,
+          "role": "longCheck1/selected.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longCheck1/smoke/first.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575604,
+          "ok": true,
+          "role": "longCheck1/smoke/first.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/0/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/0/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/0/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/0/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/0/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/0/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19321/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19321/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19321/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19321/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19321/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19321/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19322/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19322/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19322/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19322/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19322/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19322/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19323/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19323/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19323/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19323/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19323/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19323/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19324/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19324/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19324/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19324/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19324/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19324/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19325/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19325/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19325/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19325/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19325/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19325/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19326/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19326/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19326/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19326/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19326/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19326/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19327/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19327/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19327/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19327/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19327/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19327/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19328/final.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575668,
+          "ok": true,
+          "role": "longFit1/19328/final.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19328/step3000.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1576082,
+          "ok": true,
+          "role": "longFit1/19328/step3000.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/19328/step600.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575752,
+          "ok": true,
+          "role": "longFit1/19328/step600.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/done.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 86,
+          "ok": true,
+          "role": "longFit1/done.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/native/first.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1051188,
+          "ok": true,
+          "role": "longFit1/native/first.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/selected.json",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 983,
+          "ok": true,
+          "role": "longFit1/selected.json",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/longFit1/smoke/first.pt",
+          "expected": "file",
+          "status": "READABLE_FILE",
+          "size_bytes": 1575604,
+          "ok": true,
+          "role": "longFit1/smoke/first.pt",
+          "required": true,
+          "probes": [],
+          "qualified_access": true
+        }
+      ]
+    }
+  ],
+  "selected_required_failures": []
+}

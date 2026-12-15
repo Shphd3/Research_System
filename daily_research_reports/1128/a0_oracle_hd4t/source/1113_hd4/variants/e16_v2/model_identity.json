@@ -1,0 +1,110 @@
+{
+  "layers": 8,
+  "native_layers": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "deep_layers": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "hd4_t_lm_parameters": {
+    "total": 507169792,
+    "active": 281463808,
+    "root_width": 1664,
+    "branch_width": 352,
+    "active_swiglu_width": 3072,
+    "total_swiglu_width": 12224,
+    "native_layer_moe_parameters": 37756928,
+    "deep_layer_moe_parameters": 37552128
+  },
+  "hd4_b_lm_parameters": {
+    "total": 507169792,
+    "active": 281463808,
+    "root_width": 1664,
+    "branch_width": 352,
+    "active_swiglu_width": 3072,
+    "total_swiglu_width": 12224,
+    "native_layer_moe_parameters": 37756928,
+    "deep_layer_moe_parameters": 37552128
+  },
+  "hd4_b_additional_trainable_dictionary_parameters": 33570816,
+  "hd4_b_additional_encoder_ema_buffer_elements": 16793600,
+  "a0_lm_parameters": {
+    "shared": 205933568,
+    "experts": 301989888,
+    "router": 65536,
+    "total": 507988992,
+    "active": 281496576
+  },
+  "a0_expert_parameters_per_layer": 37748736,
+  "a0_router_parameters_per_layer": 8192,
+  "a0_lr_reference_config": "/data/250010109/MoE_Router/experiments/20261109_atom_concentration_regularizer/arms/A0_reference.yaml",
+  "a0_lr_schedule": "linear_warmup_then_constant_matching_Dense_actual_engine",
+  "a0_warmup_steps": 1000,
+  "a0_lr_horizon_tokens": 50000000000,
+  "a0_lr_horizon_max_steps_in_reference": 190749,
+  "a0_arm_max_steps": 3815,
+  "hd4_teacher": {
+    "model": "/data/250010109/model_cache/Qwen3-0.6B-Base-official",
+    "sae": "/data/250010109/MoE_Router/experiments/20260903_a15_13_e16_dclm_final_layer_sae/runs/full-20260903T150734Z/sae_full_final.pt",
+    "hook": "layer 27 MLP input",
+    "features": 30000,
+    "topk": 32,
+    "identity": "Qwen3-0.6B BF16 and native FP32 E16 TopK32"
+  },
+  "legacy_ha5_teacher": {
+    "model": "/data/250010109/MoE_Router/experiments/20261031_dense_order_aligned_moe_baseline/runs/formal/milestones/token_033000000000/state.pt",
+    "sae": "/data/250010109/MoE_Router/experiments/20261104_moe_gate_input_sae_33b/runs/formal/sae_full_final.pt",
+    "hook": "block7.norm2 output",
+    "features": 30000,
+    "topk": 32
+  },
+  "teacher_matches_ha5_t": false,
+  "tree_and_vote_coordinates_match_teacher": true,
+  "tree": {
+    "path": "/data/250010109/MoE_Router/experiments/1113_hd4/variants/e16_v2/assets/e16_tree.pt",
+    "vote_weights": "/data/250010109/MoE_Router/experiments/1113_hd4/variants/e16_v2/assets/e16_tree.pt",
+    "teacher": "Qwen3-0.6B BF16 and native FP32 E16 TopK32",
+    "teacher_checkpoint": "/data/250010109/model_cache/Qwen3-0.6B-Base-official",
+    "sae_checkpoint": "/data/250010109/MoE_Router/experiments/20260903_a15_13_e16_dclm_final_layer_sae/runs/full-20260903T150734Z/sae_full_final.pt",
+    "teacher_hook": "layer 27 MLP input",
+    "teacher_precision": "BF16 model and native FP32 SAE encoder",
+    "e16_tree_sha256": "db11467db8cae11d76b1ed888b487adf326f1ed8a320881c6661317a38ac97f4",
+    "e16_tree_manifest_sha256": "0adb77f1909c54bb4566041a85ade186a91bd32e377baa63611488f164f364a8"
+  },
+  "verified_sources": {
+    "hier_model.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_T_engine_aligned/release/hier_model.py",
+      "sha256": "f470fd60be311e532a2af9ad49effe6a65501316274c0b7511c8887a9df2723e"
+    },
+    "side.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_B_engine_aligned/release/side.py",
+      "sha256": "79f3a725db7f5233b604dffaf2f2b190f9c324085e78fa1772aac2ced20a67cd"
+    },
+    "side_tree.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_B_engine_aligned/release/side_tree.py",
+      "sha256": "8a52a29808e84fff24e683f2ce6e5f40127dc67910f9d39607805cdc6496c4d8"
+    },
+    "gate.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_B_engine_aligned/release/gate.py",
+      "sha256": "0b4645b0aa64311260f04c164d71836753e3267beb3e1ee1ca505b231c47b10b"
+    },
+    "tree.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_B_engine_aligned/release/tree.py",
+      "sha256": "c59ce78d489ec310bea5fac5dd9baf37bce56dbdb29bfc7d76ed30905a8a8053"
+    },
+    "lm_step.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_T_engine_aligned/release/lm_step.py",
+      "sha256": "1d2a47de88d3b7a851dc02ed39205af1341daaf7ffa78161e6344fd2eb7cefd3"
+    },
+    "moe_baseline/model.py": {
+      "reference": "/data/250010109/MoE_Router/experiments/20261112_hier_bisection_routing/runs/HA5_T_engine_aligned/release/moe_baseline/model.py",
+      "sha256": "c98c6064a81bb8bc490cdfa65cf097e308bef2766a4a620c87dcba165d3ed677"
+    }
+  }
+}

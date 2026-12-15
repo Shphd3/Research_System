@@ -10,6 +10,16 @@
 
 若组织已经开通 **SSP**，其公开 CLI 提供 `--rdma-name`，配置文件也支持为任务规格填写 `resource_spec.rdma_name`。网络名必须来自该 SSP 队列的可用列表。此处的字段属于 SSP，已验证的 ACP 提交配置见上文。 [SSP 参数参考](https://www.sensecore.cn/help/docs/CLI/SCO_Refrence/SSP/jobs/create-params)
 
+## 双节点作业的 RDMA 预检
+
+2026 年 12 月 4 日，2 节点 × 2 H100 Reserved 作业 `pt-p1rkzhq5` 在第 0 步前退出。四个 rank 的 4 MiB NCCL all-reduce 已通过，两台机器也都有跨节点 GDRDMA 通道。旧检查器只匹配 `via NET/IB…/GDRDMA`，本次实际日志使用 `via NET/NCCL RDMA Plugin v8/…/GDRDMA`，因此报出 `Missing cross-node IB/GDRDMA channel evidence from both workers`。替代作业 `pt-6u2k4dsx` 在相同规格和训练配置下通过修复后的预检并写出了正式训练步。现有记录可以确定两次使用的日志格式，尚未定位到决定插件命名的具体环境差异。 [原作业预检回执](/data/250010109/MoE_Router/experiments/1204_independent_qk/receipts/coord/d1ba8eab8584499c8d9491b2fc239929/rdma-receipt.json) · [替代作业通信回执](/data/250010109/MoE_Router/experiments/1204_independent_qk/receipts/coord_retry01/d06fa830e5534e17a3d79b13ea333b81/rdma-receipt.json) · [实验记录](../research/small-model-moe/main/explore/1204_independent_qk/log.md)
+
+更早的 `1125_sd_moe` 留存 23 份通信回执，全部通过且采用旧检查器可识别的 `NET/IB…/GDRDMA` 格式。此次核对的历史回执中，12 月 4 日是这类日志格式漏判的首个确认案例。 [历史 Reserved 回执](/data/250010109/MoE_Router/experiments/1125_sd_moe/acp_receipts/multinode/reserved-2x2-1125/f1c839cf2a9445ada82fb1c2e11e46b5/nccl-001/rdma-receipt.json)
+
+1. **提交前检查实际发布包。** 使用同时识别 `NET/IB…/GDRDMA` 和 `NET/NCCL RDMA Plugin vN/…/GDRDMA` 的校验实现。部分旧项目仍带自己的 `rdma.py`，应以远端入口实际导入的副本为准。用归档日志回放检查两种格式，并验证 TCP Socket 和仅同节点通道无法通过。 [已验证实现](../Projects/small-model-moe/code/1204_independent_qk/rdma.py) · [正负回放回执](/data/250010109/MoE_Router/experiments/1204_independent_qk/receipts/rdma_replay_retry01.json)
+2. **分配到卡后验收跨机通信。** 查看训练目录下的 `rdma-receipt.json` 和各节点的完整 NCCL 日志。核对 rank 分布、all-reduce 数值，以及两台机器都记录了端点分属不同主机的 GDRDMA 通道。若提示证据缺失，先查原始 `Channel` 行；只有在日志确实显示跨机 GDRDMA 时，才按日志兼容问题处理。 [实际跨机通道样例](/data/250010109/MoE_Router/experiments/1204_independent_qk/receipts/coord_retry01/d06fa830e5534e17a3d79b13ea333b81/rdma-receipt.json)
+3. **用训练步确认起跑。** 通信通过后，等待正式日志落下首个有限训练损失、正确的有效词元数和吞吐。调度状态、通信通过和训练已起跑分别记录。 [首步与后续训练日志](/data/250010109/MoE_Router/experiments/1204_independent_qk/formal/history.jsonl)
+
 ## Reserved 与 Spot 两个 ACP 的会合
 
 同账号、同池的双 Spot 测试此前验证了四个 Worker 上的跨作业 `GDRDMA`。该次 all-reduce 的 4 MB、256 MB 和 1 GB 中位耗时分别为 0.213、8.173 和 31.015 ms。另一份同账号、双 Spot 短训在 30 步内测得 89,063 tokens/s，单 ACP 的 IB 对照为 91,082 tokens/s，双作业 Socket 对照为 52,012 tokens/s。各臂物理宿主机存在差异，结果适用于这组短测。 [all-reduce 回执](/data/250010109/MoE_Router/experiments/1115_acp_independent_jobs/h100_dual_node_single_gpu_pair/compare-740043cdabb0/pair-1/summary.json) · [短训对照](/data/250010109/MoE_Router/experiments/1115_acp_independent_jobs/hd4g_cross_job_ib_training/compare-03d83c23cac4/pair-3/comparison.json)

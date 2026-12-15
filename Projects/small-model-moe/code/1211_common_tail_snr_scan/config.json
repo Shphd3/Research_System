@@ -1,0 +1,14 @@
+{
+  "shared_A": -0.01594,
+  "shared_kappa": [0.0, 0.65],
+  "batch_sizes": [64, 256, 1024, 4096, null],
+  "optimizers": ["SGD", "Adam"],
+  "multipliers": [1, 2, 4, 8, 16, 32],
+  "max_steps": 20000,
+  "stability_window": 128,
+  "divergence_risk": 1000000.0,
+  "adam": {"beta1": 0.9, "beta2": 0.999, "eps": 1e-8},
+  "snr_empirical_batches": 8192,
+  "snr_empirical_seed": 2203,
+  "snr_risk_levels": [0.1, 0.03]
+}

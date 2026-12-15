@@ -1,0 +1,10 @@
+{
+  "date_recorded_utc": "2026-12-03", "label": "Main A; frozen before first numerical run",
+  "blocks": [1,3,4,4,4,4,4,4,4,4], "conditional_variances": [4,1,1,1,1,1,1,1,1,1], "specialist_coverage": 0.9, "zipf_exponent": 1, "batch": 128, "cap": 180,
+  "tune_seeds": [6200,6201,6202,6203,6204], "confirm_seeds": [7200,7201,7202,7203,7204,7205,7206,7207,7208,7209,7210,7211,7212,7213,7214,7215],
+  "scalar_grid": [0.0625,0.125,0.1875,0.25,0.3125,0.375,0.40625,0.421875,0.4375,0.4453125,0.453125,0.4609375,0.46875,0.4765625,0.484375,0.4921875,0.5,0.53125,0.5625,0.625],
+  "full_preconditioned_scale_grid": [0.25,0.5,0.75,0.875,1,1.125,1.25,1.375,1.5],
+  "selection": "min missed then min median first-hit step then min mean then smaller candidate; cap+1 on miss",
+  "threshold": 0.05, "quality": "first step at which all three ratios to initial <= threshold: exact population weighted input-direction MSE, conditional tail-input perturbation MSE uniformly over last four specialists, and common-input perturbation MSE",
+  "timing_repeats": 9, "timing_order_seed": 8061, "arithmetic": "float64, NumPy CPU, single BLAS thread; cache full IID input batches, targets and oracle IDs for all arms; per-method duration includes parameter initialization, forward, residual, grad, update and dispatch/mask/precondition operation; excludes data/labels generation, output materialization to evaluate, diagnostics, BLAS warmup and hyperparameter search"
+}

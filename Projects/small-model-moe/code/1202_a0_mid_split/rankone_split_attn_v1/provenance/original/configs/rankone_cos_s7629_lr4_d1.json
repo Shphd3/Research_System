@@ -1,0 +1,436 @@
+{
+  "run": {
+    "setting": "rankone_cos_s7629_lr4_d1",
+    "out_dir": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_direction_gbs4_no_gap_20261108/runs/rankone_cos_s7629_lr4_d1",
+    "seed": 7,
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "resume": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_direction_gbs4_lr_20261106/checkpoints/checkpoint_gbs4_from_s7629.pt",
+    "log_every": 3,
+    "eval_every": 125,
+    "checkpoint_every": 1000000000,
+    "initial_state": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_peak_lr_10b/initialization/model.pt",
+    "keep_last_checkpoints": 0,
+    "audit_first_batch": true,
+    "end_step": 93036,
+    "pause_at_end": true,
+    "checkpoint_steps": [
+      1,
+      954,
+      1908,
+      2862,
+      3815,
+      4769,
+      5723,
+      6676,
+      7630,
+      8584,
+      9537,
+      10491,
+      11445,
+      12398,
+      13352,
+      14306,
+      15259,
+      16213,
+      17167,
+      18120,
+      19074,
+      20028,
+      20981,
+      21935,
+      22889,
+      23842,
+      24796,
+      25750,
+      26703,
+      27657,
+      28611,
+      29565,
+      30518,
+      31472,
+      32426,
+      33379,
+      34333,
+      35287,
+      36240,
+      37194,
+      38148,
+      39101,
+      40055,
+      41009,
+      41962,
+      42916,
+      43870,
+      44823,
+      45777,
+      46731,
+      47684,
+      48638,
+      49592,
+      50545,
+      51499,
+      52453,
+      53406,
+      54360,
+      55314,
+      56267,
+      57221,
+      58175,
+      59128,
+      60082,
+      61036,
+      61989,
+      62943,
+      63897,
+      64850,
+      65804,
+      66758,
+      67711,
+      68665,
+      69619,
+      70572,
+      71526,
+      72480,
+      73434,
+      74387,
+      75341,
+      76295,
+      77248,
+      78202,
+      79156,
+      80109,
+      81063,
+      82017,
+      82970,
+      83924,
+      84878,
+      85831,
+      86785,
+      87739,
+      88692,
+      89646,
+      90600,
+      91553,
+      92507,
+      93036
+    ],
+    "allow_new_resume_dir": true
+  },
+  "distributed": {
+    "nodes": 8,
+    "gpus_per_node": 8,
+    "world_size": 32
+  },
+  "model": {
+    "vocab_size": 151936,
+    "max_seq_len": 2048,
+    "hidden_size": 1024,
+    "intermediate_size": 3072,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "rms_norm_eps": 1e-06,
+    "rope_theta": 1000000.0,
+    "initializer_range": 0.02,
+    "attention_dropout": 0.0,
+    "head_type": "cosine",
+    "cosine_eps": 1e-08,
+    "alpha_init": 32.0
+  },
+  "data": {
+    "manifest": "/mnt/workspace/odt/feature-space/qwen3_feature_space/data/fineweb_qwen3_100b/manifest.json",
+    "sampler": "sequential"
+  },
+  "optimizer": {
+    "name": "adamw",
+    "lr": 0.00025,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 2000,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "schedule_steps": 381470
+  },
+  "training": {
+    "max_steps": 381470,
+    "micro_batch_size": 4,
+    "grad_accum_steps": 4,
+    "fail_on_nonfinite": true
+  },
+  "evaluation": {
+    "batches": 8,
+    "micro_batch_size": 1,
+    "steps": [
+      1,
+      954,
+      1908,
+      2862,
+      3815,
+      4769,
+      5723,
+      6676,
+      7630,
+      8584,
+      9537,
+      10491,
+      11445,
+      12398,
+      13352,
+      14306,
+      15259,
+      16213,
+      17167,
+      18120,
+      19074,
+      20028,
+      20981,
+      21935,
+      22889,
+      23842,
+      24796,
+      25750,
+      26703,
+      27657,
+      28611,
+      29565,
+      30518,
+      31472,
+      32426,
+      33379,
+      34333,
+      35287,
+      36240,
+      37194,
+      38148,
+      39101,
+      40055,
+      41009,
+      41962,
+      42916,
+      43870,
+      44823,
+      45777,
+      46731,
+      47684,
+      48638,
+      49592,
+      50545,
+      51499,
+      52453,
+      53406,
+      54360,
+      55314,
+      56267,
+      57221,
+      58175,
+      59128,
+      60082,
+      61036,
+      61989,
+      62943,
+      63897,
+      64850,
+      65804,
+      66758,
+      67711,
+      68665,
+      69619,
+      70572,
+      71526,
+      72480,
+      73434,
+      74387,
+      75341,
+      76295,
+      77248,
+      78202,
+      79156,
+      80109,
+      81063,
+      82017,
+      82970,
+      83924,
+      84878,
+      85831,
+      86785,
+      87739,
+      88692,
+      89646,
+      90600,
+      91553,
+      92507,
+      93036
+    ],
+    "final_holdout": true
+  },
+  "rankone": {
+    "enabled": true,
+    "scope": "decoder_q_k_v_o_gate_up_down",
+    "include_lm_head": false,
+    "include_embedding": false,
+    "amplitude_mode": "fixed_one_after_per_matrix_spectral_normalization",
+    "threshold_normalized": 4.0,
+    "threshold_tolerance": 1e-06,
+    "step0_check": false,
+    "extraction_interval_optimizer_steps": 25,
+    "strategy": "direction_stability",
+    "family_stage_intervals": {
+      "up_proj": [
+        {
+          "until_step": null,
+          "interval": 25
+        }
+      ],
+      "gate_proj": [
+        {
+          "until_step": 500,
+          "interval": 25
+        },
+        {
+          "until_step": null,
+          "interval": 50
+        }
+      ],
+      "down_proj": [
+        {
+          "until_step": 500,
+          "interval": 25
+        },
+        {
+          "until_step": null,
+          "interval": 50
+        }
+      ],
+      "q_proj": [
+        {
+          "until_step": 500,
+          "interval": 25
+        },
+        {
+          "until_step": null,
+          "interval": 50
+        }
+      ],
+      "o_proj": [
+        {
+          "until_step": 500,
+          "interval": 25
+        },
+        {
+          "until_step": null,
+          "interval": 50
+        }
+      ],
+      "k_proj": [
+        {
+          "until_step": 500,
+          "interval": 25
+        },
+        {
+          "until_step": 1200,
+          "interval": 50
+        },
+        {
+          "until_step": null,
+          "interval": 75
+        }
+      ],
+      "v_proj": [
+        {
+          "until_step": 500,
+          "interval": 25
+        },
+        {
+          "until_step": 1200,
+          "interval": 50
+        },
+        {
+          "until_step": null,
+          "interval": 75
+        }
+      ]
+    },
+    "force_completion": false,
+    "learnable_expert_scale": false,
+    "train_directions": true,
+    "residual_double_complement": true,
+    "dynamic_rank_strategy": "rank0_broadcast_parameter_expansion",
+    "probe_q": 8,
+    "probe_niter": 8,
+    "probe_trigger_ratio": 0.99,
+    "prediction_safety": 0.5,
+    "audit_interval": 100,
+    "exact_extraction_mode": "batch",
+    "family_probe_trigger_ratios": {
+      "gate_proj": 0.975,
+      "up_proj": 0.975,
+      "down_proj": 0.975
+    },
+    "forward_mode": "materialized",
+    "geometry_step_mode": "grouped",
+    "residual_lr": {
+      "multiplier": 4.0,
+      "start_step": 0,
+      "ramp_steps": 16
+    },
+    "direction_lr": {
+      "multiplier": 1.0,
+      "start_step": 0,
+      "ramp_steps": 16
+    },
+    "expert_mutual_orthogonality": false,
+    "expert_scale_mode": "fixed_at_extraction",
+    "extraction_threshold_multiplier": 1.0,
+    "target_suffixes": [
+      "self_attn.q_proj",
+      "self_attn.k_proj",
+      "self_attn.v_proj",
+      "self_attn.o_proj",
+      "mlp.gate_proj",
+      "mlp.up_proj",
+      "mlp.down_proj"
+    ],
+    "direction_stability": {
+      "interval_steps": 125,
+      "phase_offset_steps": 93,
+      "score_threshold": 0.99,
+      "required_consecutive_windows": 3,
+      "min_spectral_gap_ratio": 0.0
+    },
+    "find_unused_parameters": true
+  },
+  "spectral_normalization": {
+    "enabled": true,
+    "target": 1.0,
+    "scope": "decoder_q_k_v_o_gate_up_down"
+  },
+  "control": {
+    "stop_file": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_direction_gbs4_no_gap_20261108/runs/rankone_cos_s7629_lr4_d1/STOP"
+  },
+  "provenance": {
+    "purpose": "GBS4 spectral-gap ablation; gap gate disabled with zero threshold",
+    "source_checkpoint": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_direction_stability_s099_lr_20261104/runs/rankone_cos/checkpoint_paused_00007629.pt",
+    "migrated_checkpoint": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_direction_gbs4_lr_20261106/checkpoints/checkpoint_gbs4_from_s7629.pt",
+    "source_step": 7629,
+    "source_tokens_per_optimizer_step": 262144,
+    "tokens_per_optimizer_step": 1048576,
+    "global_batch_sequences": 512,
+    "optimizer_state_preserved": true,
+    "scheduler_state_preserved": true,
+    "rng_state_preserved": true,
+    "residual_lr_multiplier": 4.0,
+    "direction_lr_multiplier": 1.0,
+    "matched_control": "/mnt/workspace/odt/qwen3_rankone/experiments/0p6b_direction_gbs4_lr_20261106/runs/rankone_cos_s7629_lr4_d1"
+  },
+  "token_continuation": {
+    "enabled": true,
+    "training_token_offset": 1999896576,
+    "train_sequence_offset": 976512,
+    "reference_step_offset": 7629,
+    "reference_step_scale": 4
+  }
+}

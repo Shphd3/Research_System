@@ -1,14 +1,11 @@
-# 从 from-attention-to-search 继承的研究记录
+# 旧研究从哪里查
 
-以下副本目录位于共享盘。系统 Git 保存校验摘要；仅有 Git 检出时可读[旧项目已提交的研究记录](../../from-attention-to-search/main)。
+日常查结论，从[原项目的研究记录](../../from-attention-to-search/main)或[本项目对旧结果的梳理](../main/research_notes/1128_prior_work.md)进入。要恢复 **2026 年 11 月 28 日当时的内容**，打开[共享盘工作树快照](/data/250010109/MoE_Router/research_record_archives/20261128_small_model_inheritance)。其中也保留了当时尚未提交的研究记录。
 
-2026 年 11 月 28 日工作树快照。旧项目的 main 入口指向系统内的 research/from-attention-to-search/main。本次复制了其实际内容，包括 Git 未跟踪的本地研究记录。旧项目仍是历史结论的原始出处，新的实验解释追加到本项目 main/explore。
-
-| 历史阅读入口 | 包含内容 |
+| 要追溯什么 | 当时的原件 |
 |---|---|
-| [旧研究主目录](2026-11-28_from-attention-to-search/main) · [中文路线图](2026-11-28_from-attention-to-search/main/roadmap_cn.md) | 全部 11,563 个普通文件和 8 个原符号链接，包括探索日志、Anchor、Protocol、实验结果、图表、研究笔记、故事、地图和迁移记录。 |
-| [分支资料](2026-11-28_from-attention-to-search/XingyuD/docs) · [原始研究材料](2026-11-28_from-attention-to-search/XingyuD/research_sources) · [项目文档](2026-11-28_from-attention-to-search/docs) | 整目录复制，包括研究材料自带的脚本。 |
-| [注意力与检索实验记录](2026-11-28_from-attention-to-search/XingyuD/Attention_Search_Experiments) · [MoE 路由实验记录](2026-11-28_from-attention-to-search/XingyuD/MoE_Routing_Experiments) | 执行目录附带的研究说明、运行记录、配置、CSV 与 Parquet 结果表、成图、统计拟合、重抽样、轨迹和输入清单。训练数据本体、独立模型权重、原始激活缓存和运行环境由执行侧保存。 |
-| [5 月的研究图备份](2026-11-28_from-attention-to-search/.side/pre_pull_20260523_145032/graph.yaml) | 早期长上下文和稀疏检索问题的图与当时的文档指针。 |
+| 研究路线、Anchor、实验设计与结果 | [中文路线图](/data/250010109/MoE_Router/research_record_archives/20261128_small_model_inheritance/main/roadmap_cn.md) · [研究主目录](/data/250010109/MoE_Router/research_record_archives/20261128_small_model_inheritance/main) |
+| 作者材料、注意力与 MoE 的历史执行记录 | [分支与实验资料](/data/250010109/MoE_Router/research_record_archives/20261128_small_model_inheritance/XingyuD) · [项目文档](/data/250010109/MoE_Router/research_record_archives/20261128_small_model_inheritance/docs) |
+| 早期研究图 | [5 月备份](/data/250010109/MoE_Router/research_record_archives/20261128_small_model_inheritance/.side/pre_pull_20260523_145032/graph.yaml) |
 
-此次共复制 **18,270 个普通文件与 8 个符号链接**。逐一比较源和副本的 SHA-256，符号链接核对原目标文本。旧正文中的绝对引用仍可能通向原项目或执行工作区。新的项目内部导航集中在[当前项目入口](../README.md)。[分目录计数、字节数与校验摘要](2026-11-28_from-attention-to-search/copy_verification.json) · [旧项目原始入口](../../../Projects/from-attention-to-search/README.md)
+快照取自旧项目分支提交 `afb8b7ccfb56` 所在的工作树，包含研究记录及随附材料。11 月 29 日移至执行盘后重算八个范围的摘要，18,270 个普通文件、5,568,273,408 字节、8 个符号链接均与原清单吻合，链接目标均可访问。系统 Git 保留[原校验清单](2026-11-28_from-attention-to-search/copy_verification.json)和[路径映射](../../../docs/research_locations.json)。有旧快照路径时，可在系统根目录运行 `python tools/research_paths.py <旧路径>` 定位当前文件。

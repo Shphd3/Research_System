@@ -1,0 +1,48 @@
+{
+  "model": "/mnt/bucket/109_cache_dir/model_cache/Qwen/Qwen3.5-2B-Base",
+  "device": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+  "torch": "2.8.0+cu128",
+  "transformers": "5.3.0",
+  "layers": [
+    3,
+    11,
+    23
+  ],
+  "sites": [
+    "attention_out",
+    "mlp_in"
+  ],
+  "pack_documents": 4,
+  "batch": 24,
+  "seed": 120812,
+  "documents": {
+    "sae_fit": 12288,
+    "sae_dev": 4096,
+    "build": 16384,
+    "fresh": 16384,
+    "replicate": 4096
+  },
+  "fit_tokens": 2097152,
+  "test_tokens": 1310720,
+  "per_split_types_by_frequency": {
+    "fresh": [
+      5529,
+      15447,
+      19059,
+      8222,
+      1987,
+      158
+    ],
+    "replicate": [
+      1683,
+      6129,
+      11797,
+      7839,
+      1987,
+      158
+    ]
+  },
+  "seconds": 268.5800557578914,
+  "manifest_sha256": "b791d7159a7c91472bd30b4b5d5dc34e91c910467c5846afabbbc611bf8a0a02",
+  "spectrum": "FP32 Gram products (TF32 off), accumulated and diagonalized in FP64"
+}

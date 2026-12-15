@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>注意力更新怎样影响长尾学习 · 实测、推导与中文验证</title>
+<!-- KaTeX generated math and fonts
+{{FONTRIGHTS}}
+-->
+<style>{{STYLE_MATH}}</style>
+<style>
+:root{--ink:#112e3a;--muted:#47616b;--green:#006e68;--blue:#294f85;--cream:#fffefb;--line:#d4dedf;--pale:#d9f2ea;--shadow:0 12px 48px #1839431a}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eeed;color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--green)}
+button,select{border:1px solid transparent;border-radius:7px;padding:.46em .77em;background:transparent;touch-action:manipulation}
+select,.solid{background:var(--cream);border:1px solid #becdca}
+a{color:var(--green);text-underline-offset:.23em}
+button:hover:not(:disabled),button:focus-visible,select:focus-visible{background:#d5e7e2}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #168a9e;outline-offset:2px}
+.top,.bottom{min-height:3.45rem;padding:6px max(14px,2.3vw);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.top{border-bottom:1px solid #d0dcd9;background:#f9fbfa}
+.top strong{font-size:16px;letter-spacing:.035em}
+.brand{border-left:4px solid var(--green);padding-left:12px;white-space:nowrap}
+.spacer{flex:1 0 5px}
+.pill{padding:3px;display:flex;gap:1px;border-radius:8px;background:#e7eeec}
+.pill button{padding:5px 13px}
+.pill button[aria-pressed=true],.strong{background:var(--green);color:white;border-color:var(--green)}
+.pill button[aria-pressed=true]:hover,.strong:hover:not(:disabled){background:#035b58;color:white}
+.deck{min-height:100svh;display:flex;flex-direction:column}
+#stage{margin:auto;display:flex;align-items:center;width:min(calc((100svh - 132px)*1.64102564),97vw,1770px);min-width:300px;container-type:inline-size}
+.sheet{width:100%;background:var(--cream);box-shadow:var(--shadow);border-radius:3px;overflow:hidden;display:none}
+.sheet.selected{display:block}
+.sheet header{height:4.0625cqw;background:#163743;color:#f7faf7;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7em;font-size:1.33cqw;padding:0 3.125cqw;letter-spacing:.05em}
+.sheet header span:first-child{font-weight:600;color:#acf2dd}
+.sheet header span:last-child{text-align:right}
+.sheet header i{display:inline-block;width:.58em;height:.58em;border-radius:50%;background:#8bdfc6;margin-right:.45em}
+.picture{width:100%;height:50cqw}
+.picture svg{display:block;width:100%;height:auto}
+.sheet footer{height:6.875cqw;padding:0 3.125cqw;display:flex;align-items:center;gap:1.7cqw;background:#e3f4ee;font-size:1.635cqw;line-height:1.38;font-weight:570}
+.sheet footer b{font-size:1.4cqw;white-space:nowrap;color:var(--green);padding-right:1.7cqw;border-right:1.5px solid #92cbbc}
+.bottom{justify-content:center;gap:12px}
+#pathStat{min-width:6em;text-align:center;color:var(--muted);font-size:14px}
+#meter{width:122px;height:4px;border-radius:4px;background:#c6d5d2;overflow:hidden}
+#meter i{display:block;height:100%;background:var(--green)}
+.bottom .muted{font-size:13px}
+.muted{color:var(--muted)}
+.memo{height:50cqw;padding:2.15cqw 3.125cqw 1.1cqw;display:flex;flex-direction:column}
+.memo h2{margin:0;font-size:2.65cqw;line-height:1.27}
+.memo .lead{color:var(--muted);font-size:1.64cqw;margin:.85cqw 0 .7cqw}
+.paperRows{display:grid;flex:1;grid-template-rows:repeat(3,1fr)}
+.paperRow{display:grid;align-items:center;grid-template-columns:13.3cqw 1fr;border-top:1.4px solid var(--line);line-height:1.42}
+.paperRow>b{color:var(--green);font-size:1.61cqw}
+.paperRow h3{margin:0;font-size:1.93cqw;font-weight:650}
+.paperRow p{font-size:1.49cqw;line-height:1.55;margin:.5cqw 0 0;color:var(--muted)}
+.paperRow .katex{font-size:1.17em}
+.remark{font-size:1.36cqw;border-top:1px solid var(--line);color:var(--muted);margin:0;padding:.93cqw 0 0}
+.onlySmall,#phone{display:none}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--cream);box-shadow:0 20px 90px #12394141;color:inherit;padding:0;max-width:96vw;width:700px;max-height:92svh;overscroll-behavior:contain}
+dialog::backdrop{background:#0e242e91}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.5em;padding:10px 18px;background:var(--cream);border-bottom:1px solid var(--line)}
+.bar h2{margin:0;font-size:18px;flex-grow:1}
+.bar .close{background:#e9f0ee;padding:5px 11px}
+.pad{padding:14px 25px 25px}
+#toc{width:650px}
+#toc .pad{display:flex;flex-direction:column;gap:3px}
+.entry{display:grid;align-items:center;grid-template-columns:2em 1fr 7.3em;gap:10px;padding:9px 14px;text-align:left}
+.entry i{font-style:normal;color:var(--green);font-family:Arial,sans-serif}
+.entry small{text-align:right;color:var(--muted)}
+.entry.now{background:var(--pale);font-weight:650}
+#note .pad{font-size:20px;line-height:1.86}
+#noteMsg{margin-top:.45em}
+#note button{font-size:16px}
+#zoom{max-width:99vw;width:fit-content;max-height:97svh;border-radius:4px}
+#zoomFig{max-width:98vw;overflow:auto;background:var(--cream)}
+#zoomFig svg{width:max(1130px,93vw);height:auto;display:block}
+#article{width:1130px;scroll-padding-top:90px}
+#article .bar select{min-width:0;max-width:66%;font-size:15px;flex:1}
+#read{max-width:1024px;margin:0 auto;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.89;padding:12px 4% 50px;overflow-wrap:break-word}
+#read h1{font-size:1.9em;line-height:1.34}
+#read h2{margin:2em 0 .7em;font-size:1.44em;line-height:1.45;border-top:2px solid var(--green);padding-top:1em}
+#read h3{color:var(--green);font-size:1.2em}
+#read ul,#read ol{padding-left:1.7em}
+#read li{margin:.4em 0}
+#read blockquote{border-left:3px solid var(--green);background:#f0f7f4;padding:2px 1.3em;margin:1.5em 0}
+#read blockquote p{margin:.5em 0}
+#read .katex{font-size:1.12em}
+#read .katex-display{display:block;overflow-x:auto;overflow-y:hidden;padding:12px 8px;margin:4px 0}
+#read .katex-display>.katex{text-align:left;width:max-content;margin:auto}
+#read .wideTable,.tableView{overflow-x:auto}
+table{border-collapse:collapse;font-size:.93em;margin:1em 0;width:100%;font-variant-numeric:tabular-nums}
+tr{border-bottom:1px solid var(--line)}
+tr:last-child{border-bottom:1.4px solid #b9c9c6}
+td,th{padding:.6em .65em;line-height:1.55;text-align:right}
+th{color:var(--green);background:#edf6f2;white-space:nowrap;font-weight:650}
+td:first-child,th:first-child{text-align:left}
+#read figure{margin:1.4em 0;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#read figure svg{display:block;width:100%;height:auto;min-width:780px}
+#lab{width:770px}
+#lab .pad{padding:18px 26px 24px}
+#lab .pill{flex-wrap:wrap}
+#lab .pill button{flex:1;white-space:nowrap}
+#lab #lc{margin:1.3em 0 .9em}
+#lab #lc label{display:inline-flex;align-items:center;gap:8px;margin-right:12px;margin-bottom:6px}
+#lab select{padding:.37em}
+input[type=range]{width:100%;margin:13px 0}
+#lc output{font-weight:660;color:var(--green);font-size:1.12em}
+#lab p{font-size:.95em;color:var(--muted);line-height:1.8;margin:.5em 0}
+#lab tr.big td{color:var(--green);background:#f1f8f4;font-weight:660}
+#lab table{font-size:1em}
+#lab .flag{margin:.7em 0 .2em;color:var(--ink);font-weight:650}
+#lab .src{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+#lab .src a{font-size:.9em;text-underline-offset:4px}
+@media screen and (max-width:1050px){
+ .top,.bottom{font-size:14px;padding:6px 11px;gap:6px}.wide{display:none}
+}
+@media screen and (max-width:800px){
+ .top strong{font-size:14px}.desktop{display:none}
+ .top .pill{flex:1}.pill button{flex:auto;padding-inline:8px}
+ .bottom{justify-content:space-between}.bottom button{padding:.5em .65em}
+ #meter{display:none}
+}
+@media screen and (max-width:800px) and (orientation:portrait){
+ .deck{display:block}.top{margin:0 0 13px}.bottom{background:#f9fbfa;padding:12px;position:sticky;bottom:0}
+ #stage{width:98vw;margin:0 auto}.sheet{border-radius:4px}.onlySmall{display:inline}
+ #phone{display:block;margin:16px 13px 22px;padding:15px 16px;background:var(--cream);border:1px solid var(--line);border-radius:8px;line-height:1.68}
+ #phone h2{font-size:1.15em;margin:0 0 .7em}
+ #phone p{font-size:15px;color:var(--muted);margin:.4em 0 .8em}
+ #phone button{font-size:14px}.picture{cursor:zoom-in}.top .spacer{display:none}
+ .brand{width:100%;margin:4px}
+ #read{font-size:16px;padding:10px 15px 44px}
+ .bar{padding:8px 10px}.bar h2{font-size:16px}
+ #read h1{font-size:1.45em}#read h2{font-size:1.29em}
+ #article .bar select{max-width:64%}.pad,#lab .pad{padding:12px 14px 20px}
+ #lab .pill button{font-size:14px}
+ .entry{grid-template-columns:1.8em 1fr;gap:6px;font-size:15px;padding:8px}
+ .entry small{display:none}#note .pad{font-size:17px}
+}
+@media screen and (max-height:540px) and (orientation:landscape){
+ #stage{width:min(calc((100svh - 72px)*1.64102564),98vw)}
+ .top,.bottom{min-height:30px;font-size:12px;padding:1px 8px}.brand{display:none}
+ .top button,.bottom button{padding:2px 5px}.top .pill{flex-grow:0}.top{justify-content:center}
+}
+@media print{
+ @page{size:1280px 780px;margin:0}
+ html,body{width:1280px;background:#fff}
+ .deck{display:block}.top,.bottom,dialog,#phone{display:none!important}
+ #stage{display:block;width:1280px;min-width:0;margin:0;container-type:inline-size}
+ .sheet{display:block!important;width:1280px;height:780px;overflow:hidden;break-inside:avoid;break-after:page;box-shadow:none;border-radius:0}
+ .sheet:last-child{break-after:auto}
+ .sheet header{height:52px}.sheet .picture{height:640px}.sheet footer{height:88px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+<nav class="top" aria-label="演示路径">
+<strong class="brand">长尾学习<span class="wide">　/　注意力更新</span></strong>
+<span class="spacer"></span>
+<div id="routes" class="pill"><button data-route="short">1 分钟</button><button data-route="normal">5 分钟</button><button data-route="all">全部</button></div>
+<button id="list" class="solid" title="目录 G">目录</button>
+<button id="fs" class="solid desktop" title="全屏 F">全屏</button>
+</nav>
+<main id="stage" aria-live="polite">{{PRINT_BODY}}</main>
+<div id="phone"><h2></h2><strong></strong><p></p><button class="solid" id="focus">放大图表</button></div>
+<nav class="bottom" aria-label="翻页与证据">
+<button class="solid" id="prev" aria-label="上一页">← <span class="desktop">上一页</span></button>
+<span id="pathStat">1 / 33</span><div id="meter"><i></i></div>
+<button class="strong" id="next" aria-label="下一页"><span class="desktop">下一页 </span>→</button>
+<span class="spacer desktop"></span>
+<span class="muted wide">方向键翻页　N 讲稿　G 目录</span>
+<button class="solid desktop" id="openNote">讲稿</button>
+<button class="solid" id="openRead">推导</button>
+<button class="solid" id="openLab">换门槛</button>
+</nav>
+</div>
+<dialog id="toc"><div class="bar"><h2>按页查看</h2><button class="close">关闭</button></div><div class="pad">{{GUIDE}}</div></dialog>
+<dialog id="note"><div class="bar"><h2 id="noteTitle">讲稿</h2><button class="close">关闭</button></div><div class="pad"><p id="noteMsg"></p><button class="solid" id="goRead">看本页推导</button> <button class="solid" id="savePic">保存本页 SVG</button></div></dialog>
+<dialog id="zoom"><div class="bar"><h2>放大后可左右滑动</h2><button class="close">关闭</button></div><div id="zoomFig"></div></dialog>
+<dialog id="article"><div class="bar"><h2>推导实录</h2><select id="jump" aria-label="选择章节"><option value="0">从头阅读</option>{{CHAPTERS}}</select><button class="close">关闭</button></div><article id="read">{{ARTICLE}}</article></dialog>
+<dialog id="lab"><div class="bar"><h2>同一批结果，换一种要求</h2><button class="close">关闭</button></div>
+<div class="pad">
+<div class="pill" id="tabs"><button data-tab="mix">重叠效应</button><button data-tab="v1">旧误差</button><button data-tab="v5">V5 精度</button><button data-tab="qa">真实问答</button><button data-tab="guard">公共退步</button></div>
+<div id="lc"></div>
+<div id="output" aria-live="polite"></div>
+<div class="src"><a id="dataSave" href="#download">下载本表数据</a><button class="solid" id="resetTab">恢复初始条件</button></div>
+</div></dialog>
+<script type="application/json" id="measurements">{{EXPS}}</script>
+<script type="application/json" id="archive">{{PACK}}</script>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+const items={{METAS}}
+const data=JSON.parse($('#measurements').textContent)
+const oneMinute={
+ 1:'我们想知道，注意力共享到底拖慢多少长尾学习。用热门问答做参照，按关系先平均梯度，原来的 65% 能复现。改成逐题累计是 18%。同一页改做直接复制，是 4.39%。',
+ 13:'把 4.39% 代入 V5，固定其他条件，只消除重叠是 1.045 倍。整套分离有 11.66 倍，主要变化来自分组步长。真实问答里全分能降损，但完整答案没有稳定多答对。',
+ 22:'在中文检索里，让共享模型先小步再大步，只分 QK 的优势缩到 1.11 倍。下一步应固定能容忍几道公共题退步，再用独立新事实决定要不要分。'
+}
+const pages=$$('.sheet')
+const routes={short:[1,13,22],normal:[1,2,3,4,5,6,8,9,11,12,13,14,16,17,19,22,24,25,26],all:items.map((_,i)=>i+1)}
+let current=1,route='all'
+function modal(id){
+ const d=$(id)
+ if(!d.open)d.showModal()
+}
+function render(p){
+ if(!routes[route].includes(p))route='all'
+ current=p
+ const meta=items[p-1],idx=routes[route].indexOf(p),n=routes[route].length
+ pages.forEach((el,i)=>el.classList.toggle('selected',i===p-1))
+ $$('[data-route]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.route===route))
+ $$('[data-page]').forEach(el=>el.classList.toggle('now',+el.dataset.page===p))
+ $('#prev').disabled=idx===0
+ $('#next').disabled=idx===n-1
+ $('#pathStat').textContent=(idx+1)+' / '+n
+ $('#meter i').style.width=100*(idx+1)/n+'%'
+ $('#noteTitle').textContent=p+'　'+meta.name
+ $('#noteMsg').textContent=route==='short'?oneMinute[p]:meta.note
+ $('#phone h2').textContent=p+'　'+meta.name
+ $('#phone strong').textContent=$('.selected footer span').textContent
+ $('#phone p').textContent=$('#noteMsg').textContent
+ $('#focus').hidden=$('#savePic').hidden=!meta.fig
+ history.replaceState(null,'','#p'+p)
+}
+function move(n){let arr=routes[route],to=arr[arr.indexOf(current)+n];if(to)render(to)}
+$('#prev').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+$('#list').onclick=()=>{modal('#toc');$('#toc .now').scrollIntoView({block:'center'})}
+$('#openNote').onclick=()=>modal('#note')
+$('#fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('#fs').textContent='浏览器全屏'}}
+document.addEventListener('fullscreenchange',()=>$('#fs').textContent=document.fullscreenElement?'退出全屏':'全屏')
+$('#focus').onclick=()=>{
+ if(!items[current-1].fig)return
+ $('#zoomFig').innerHTML=$('.selected .picture').innerHTML.replaceAll('id="v','id="z').replaceAll('aria-labelledby="v','aria-labelledby="z').replace(/a v([a-z0-9-]+)b"/,'a z$1b"')
+ modal('#zoom')
+}
+$('#stage').onclick=e=>{if(e.target.closest('svg'))$('#focus').click()}
+$$('[data-page]').forEach(b=>b.onclick=()=>{$('#toc').close();render(+b.dataset.page)})
+$$('[data-route]').forEach(b=>b.onclick=()=>{route=b.dataset.route;render(1)})
+$$('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{
+ if(e.target!==d)return
+ const rect=d.getBoundingClientRect()
+ if(e.clientX<rect.x||e.clientX>rect.right||e.clientY<rect.y||e.clientY>rect.bottom)d.close()
+}))
+function jump(n){
+ $('#jump').value=n
+ if(+n===0){$('#article').scrollTop=0;return}
+ const d=$('#article')
+ d.scrollTop+= $('#sec'+n).getBoundingClientRect().top-d.getBoundingClientRect().top-60
+}
+$('#jump').onchange=e=>jump(e.target.value)
+$('#openRead').onclick=()=>{modal('#article');jump(items[current-1].sec)}
+$('#goRead').onclick=()=>{$('#note').close();$('#openRead').click()}
+document.addEventListener('keydown',e=>{
+ if($('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowLeft'||e.key==='PageUp')move(-1)
+ else if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target===document.body))move(1)
+ else if(e.key==='Home')render(1)
+ else if(e.key==='End')render(routes[route].at(-1))
+ else if(e.key.toLowerCase()==='n')$('#openNote').click()
+ else if(e.key.toLowerCase()==='g')$('#list').click()
+ else if(e.key.toLowerCase()==='f')$('#fs').click()
+ else return
+ e.preventDefault()
+})
+let start
+$('#stage').addEventListener('touchstart',e=>{if(e.touches.length===1)start=[e.touches[0].clientX,e.touches[0].clientY];else start=null},{passive:true})
+$('#stage').addEventListener('touchend',e=>{
+ if(!start)return
+ let dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1]
+ if(Math.abs(dx)>75&&Math.abs(dy)<45)move(dx<0?1:-1)
+ start=null
+},{passive:true})
+
+function deliver(name,blob){
+ const url=URL.createObjectURL(blob)
+ const el=document.createElement('a')
+ el.href=url;el.download=name
+ document.body.append(el);el.click();el.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),15000)
+}
+$('#savePic').onclick=()=>{const txt=$('.selected .picture').innerHTML.trim()
+ deliver(items[current-1].fig+'.svg',new Blob([txt],{type:'image/svg+xml;charset=utf-8'}))
+}
+let packed
+async function getFile(name){
+ if(!packed)packed=JSON.parse($('#archive').textContent)
+ const bytes=Uint8Array.from(atob(packed[name]),s=>s.charCodeAt(0)),raw=new Blob([bytes],{type:'application/gzip'})
+ if(typeof DecompressionStream==='undefined'){deliver(name+'.gz',raw);return}
+ const file=await new Response(raw.stream().pipeThrough(new DecompressionStream('gzip'))).blob()
+ deliver(name,file)
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[data-dl]')
+ if(link){e.preventDefault();getFile(link.dataset.dl)}
+})
+const initial=()=>({v1:1,v5:data.v5.findIndex(z=>+z.eps===.01),step:.75,accuracy:.8,w:3,guard:3})
+let cfg=initial(),tab='qa'
+const opt=(k,n,choices)=>'<label>'+n+'<select data-key="'+k+'" id="pick'+k+'">'+choices.map(([v,label])=>'<option value="'+v+'" '+(v===cfg[k]?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'
+const fmt=(x,d=2)=>Number(x).toFixed(d)
+const tbl=(fields,rows)=>'<div class="tableView"><table><thead><tr>'+fields.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((entry,i)=>'<tr class="'+(entry.at(-1)===true?'big':'')+'">'+entry.slice(0,fields.length).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+function buildTab(which){
+ tab=which
+ $$('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',which===x.dataset.tab))
+ const s=$('#lc')
+ $('#dataSave').dataset.dl={v1:'v1.csv',mix:'v5-kappa-contrast.csv',v5:'v5-thresholds.csv',qa:'qa3-sensitivity.csv',guard:'qa3-public-limit.csv'}[which]
+ let controls=''
+ if(which==='qa'){
+   controls=opt('step','要求完成开发改善量',[[.5,'50%'],[.75,'75%'],[1,'100%']])+opt('accuracy','整答率下限',[[0,'不检查'],[.7,'70%'],[.8,'80%'],[.9,'90%']])+opt('w','连续检查',[[1,'一次'],[3,'三次']])
+ }else if(which==='v5'||which==='mix'){
+   controls=opt('v5','每簇超额交叉熵上限',data.v5.map((r,j)=>[j,r.eps+' nat']))
+ }else if(which==='v1'){
+   controls=opt('v1','相对均方误差上限',data.v1.map((r,j)=>[j,r.rel_MSE_percent+'%']))
+ }else{
+   controls='<label for="harm">66 道公共题中，最多允许明显退步的题数</label><output id="allowed"></output><input id="harm" type="range" min="0" max="66" value="'+cfg.guard+'" data-key="guard">'
+ }
+ s.innerHTML=controls
+ $$('[data-key]').forEach(el=>el.oninput=()=>{cfg[el.dataset.key]=+el.value;showTab()})
+ showTab()
+}
+function showTab(){
+ let s=''
+ if(tab==='mix'){
+   const eps=data.v5[cfg.v5].eps
+   const k=data.extra.filter(r=>+r.eps===+eps)
+   const names=[['D','文档 65%'],['mean_joint','关系平均 64.77%'],['D_event','逐题热门 18.23%'],['copy_joint','逐题复制 4.39%'],['mean_blocks','分块 · 关系平均'],['event_blocks','分块 · 逐题热门'],['copy_blocks','分块 · 逐题复制'],['D_proxy','分块 · 候选分差'],['isolate','重叠归零']]
+   const cell=r=>+r.both===32?fmt(r.ratio,3)+'×':r.both+'/32 共同通过'
+   s='<p>分子为本行重叠下的共享达标步数。第一种分母只去掉公共重叠，第二种分母采用完整分离方案。都是 V5 连续百步的窗口起点。</p>'
+   s+=tbl(['共享端代入','只消除重叠','完整分离'],names.map(([name,title])=>{
+     const pair=k.filter(z=>z.baseline===name)
+     return [title,cell(pair.find(z=>z.treatment==='isolate')),cell(pair.find(z=>z.treatment==='M')),name==='copy_joint']
+   }))
+   s+='<p>32 对同流比较，先逐对相除再取中位数。真实模型只提供代理系数。倍率来自数值递推。</p>'
+ }else if(tab==='v5'){
+   const r=data.v5[cfg.v5]
+   const rate=(a,n)=>+r[n]===32&&r[a]!==''?fmt(r[a])+'×':r[n]+'/32 通过'
+   const own=p=>rate(p+'_ratio',p+'_pass_n')
+   const points=p=>+r[p+'_pass_n']===32?Number(r[p+'_ta']).toLocaleString('en-US')+' / '+Number(r[p+'_tb']).toLocaleString('en-US'):'未齐'
+   s='<p>32 对训练流。两个模型都在相同超额交叉熵上限下比较。先逐对算步数比，再取中位数。未全过时只报通过数。</p>'
+   s+=tbl(['方案','文档持续','复算结果','共享 / 分离步数中位数'],[
+    ['首次达标','—',own('first'),points('first')],
+    ['连续 100 步',rate('doc_M','doc_M_n'),own('all'),points('all'),true],
+    ['分离后 V 减半',rate('doc_Vhalf','doc_Vhalf_n'),own('Vhalf'),points('Vhalf')]])
+   const bound=data.bounds.find(x=>+x.eps===+r.eps)
+   s+='<p class="flag">在 V5 的两种内容情形中，模型预测跟随证据的概率至少为 '+fmt(+bound.p_lower*100)+'%。</p>'
+   s+='<p>这里按窗口起点计。门槛 '+r.eps+' nat，原数来自'+r.source+'。复算沿用生成分布与判据，随机数实现会影响具体倍数。</p>'
+ } else if(tab==='v1'){
+   const r=data.v1[cfg.v1]
+   s='<p>固定 A = −0.01594、κ = 0.65。单位目标能量时，相对均方误差 '+r.rel_MSE_percent+'% 对应半均方误差 '+r.half_risk+'。</p>'
+   s+=tbl(['相对均方误差','半均方误差','共享步数','分离步数','倍率'],data.v1.map(x=>[x.rel_MSE_percent+'%',x.half_risk,x.shared,x.split,fmt(x.speed)+'×',r===x]))
+   s+='<p>旧式 25.85 倍对应表中的 2%。本页没有模拟 V5 的随机标签与持续 100 步条件。</p>'
+ } else if(tab==='qa'){
+   const x=data.qa.filter(q=>+q.strict===cfg.accuracy&&+q.w===cfg.w&&+q.fraction===cfg.step)
+   const a=['shared','QK','V','all','weighted','tail_only']
+   s='<p>首词元损失不超过 '+fmt(x[0].cutoff,4)+' nat。'+(cfg.accuracy?'80 条事实至少 '+Math.round(cfg.accuracy*80)+' 条，每关系至少 '+Math.round((cfg.accuracy-.1)*20)+'/20。':'此处不检查证据互换。')+'每隔 20 步检查。公共预算不变。</p>'
+   const names=['共享','分 QK','分 V','分 QKV','共享重加权','公共梯度置零']
+   s+=tbl(['更新','通过','全程公共合格','确认步中位数'],a.map((t,j)=>{
+     const z=x.find(r=>r.tag===t)
+     return [names[j],z.passed+'/8',z.guarded+'/8',z.confirm?+z.confirm:'未齐',j===3]}))
+   s+='<p>八条抽样流，共用 80 条留出事实。前四项同为 0.0016。共享重加权按开发集选步长。末行所有题只走长尾分支。</p>'
+ } else {
+   const x=data.protected.filter(q=>+q.allowed===cfg.guard)
+   $('#allowed').textContent=cfg.guard+' 题  /  '+fmt(cfg.guard/66*100,1)+'%'
+   s='<p>每个检查点，损失比初始增加超过 0.1 nat，算作明显退步。原先的 5% 允许至多 3/66 题。按已保存的结果重算。</p>'
+   const a=k=>x.find(v=>v.tag===k).passed+'/8'
+   s+=tbl(['服务方式','通过原要求','通过当前要求'],[['分 QKV，保留公共分支','7/8',a('all'),true],['全部走长尾分支','0/8',a('tail_only')]])
+   s+='<p>两种方式逐步得到完全相同的问答预测。复制题的平均损失均下降。允许 8/66 题明显退步时，两者通过数首次相同。</p>'
+ }
+ $('#output').innerHTML=s
+}
+$$('[data-tab]').forEach(el=>el.onclick=()=>buildTab(el.dataset.tab))
+$('#openLab').onclick=()=>{buildTab([1,12,13,14,31,32].includes(current)?'mix':current===15?'v1':current===9?'guard':current>=10&&current<=18?'v5':'qa');modal('#lab')}
+$('#resetTab').onclick=()=>{cfg=initial();buildTab(tab)}
+const startPage=+location.hash.slice(2)
+render(startPage>=1&&startPage<=pages.length&&Number.isInteger(startPage)?startPage:1)
+</script>
+</body>
+</html>

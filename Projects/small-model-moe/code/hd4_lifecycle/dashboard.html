@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoE 训练轨迹监测</title>
+<style>
+:root { color-scheme:light; --ink:#1c2c42; --line:#dbe4ed; --muted:#52657c; }
+* { box-sizing:border-box }
+body { margin:0; background:#f0f4f7; color:var(--ink); font:15px/1.55 system-ui,sans-serif }
+header { background:#142b42; color:white; padding:38px max(5%,calc((100% - 1120px)/2)); }
+h1 { font-size:clamp(27px,5vw,44px); margin:0 0 8px; letter-spacing:-.04em }
+header p { margin:0;color:#cbdae8 }
+main { max-width:1160px; padding:22px 20px 60px; margin:auto }
+nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px }
+button,select { border:1px solid var(--line); border-radius:7px; color:var(--ink); background:#fff;
+  padding:9px 12px; font:inherit; cursor:pointer; max-width:100% }
+button[aria-pressed=true] { background:#1d5676; border-color:#1d5676; color:white }
+section { background:white; border:1px solid var(--line); border-radius:12px; margin-bottom:14px;padding:18px 20px }
+.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:end }
+label { display:grid; gap:4px; font-size:13px; color:var(--muted) }
+.filters label[hidden] { display:none }
+h2 { margin:0; font-size:20px }
+#definition { color:var(--muted); font-size:13px; margin:3px 0 14px; min-height:20px }
+svg { width:100%; height:auto; min-height:180px; display:block; overflow:visible }
+.legend { display:flex; gap:15px; flex-wrap:wrap; color:var(--muted); font-size:13px }
+.key::before { content:''; background:var(--color); border-radius:8px; display:inline-block;width:10px;height:10px;margin-right:6px }
+.table-scroll { overflow:auto; margin-top:10px }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; white-space:nowrap }
+th,td { padding:8px 9px; text-align:left; border-bottom:1px solid var(--line) }
+th { color:var(--muted); font-size:13px }
+a { color:#1d5676 }
+.paired { font-size:13px;color:var(--muted); margin:6px 0 0 }
+</style>
+<header><h1>MoE 训练轨迹监测</h1><p>HD4-Oracle · 共同留出 NLL、专家内部测量与冻结 SAE 读出</p></header>
+<main>
+<nav aria-label="测量类别">
+<button data-kind="nll" aria-pressed="true">留出 NLL</button>
+<button data-kind="internal" aria-pressed="false">深层内部</button>
+<button data-kind="sae" aria-pressed="false">SAE 分工</button>
+</nav>
+<section class="filters" aria-label="图表筛选">
+  <label>指标<select id="metric"></select></label>
+  <label>切片<select id="slice"></select></label>
+  <label>层<select id="layer"></select></label>
+  <label>专家 / 对照<select id="part"></select></label>
+</section>
+<section><h2 id="title"></h2><p id="definition"></p><svg id="plot" viewBox="0 0 950 330" role="img" aria-labelledby="title"></svg>
+<div class="legend" id="legend"></div></section>
+<section><h2>逐检查点读数</h2><p class="paired">区间来自 1,000 次序列级 bootstrap。非线性指标的绝对水平均使用中心化区间。早期训练和邻近预算检查点单独标明。</p>
+<div class="table-scroll"><table><thead><tr><th>模型</th><th>训练 tokens</th><th>估计</th><th>95% 区间</th><th>面板 / 对照</th></tr></thead><tbody id="table"></tbody></table></div>
+<p id="downloads"></p></section>
+</main>
+<script>
+const data = __TRAJECTORY_DATA__;
+const colors = __COLORS__;
+const files={nll:'lifecycle_nll_slices.csv',internal:'internal_pathologies_traj.csv',sae:'sae_microscope_traj.csv'};
+const label={delta_vs_A0:'相对 A0 的 NLL (nat)',nll:'真实下一词 NLL (nat)',loss_of_advantage:'500M→3B 优势回吐 (nat)',
+  training_delta_vs_A0:'平滑训练 NLL 相对 A0 (nat)',fraction_shrunk:'500M→3B 优势回吐比例',
+  difference_of_decay:'切片间回吐差 (nat)',overall_decay_contribution:'切片对总体回吐的贡献 (nat)',
+  cancellation_ratio:'专家抵消比',cos_rc:'稀有 / 常见梯度余弦',
+  cos_low_high_SAE:'低频 / 高频 SAE 梯度余弦',effect_rank_over_d:'有效秩 / 残差维数',
+  root_contribution_energy_share:'根输出贡献能量份额',high_frequency_input_energy:'高频 DEV 子空间能量份额',
+  within_leaf_nll:'叶内频率五分位 NLL',within_leaf_delta_vs_A0:'叶内频率五分位 NLL 差',C_f:'主要专家归属 C_f',L_f:'最大局部富集 L_f',
+  N_eff:'有效分散专家数',weighted_jaccard:'专家画像 Weighted Jaccard',
+  path_probe_accuracy:'Oracle 叶路径线性读出',path_probe_balanced_accuracy:'Oracle 叶路径平衡准确率',
+  path_majority_reference:'DEV 多数类准确率',native_path_agreement:'Oracle 原生路径一致度',
+  native:'原生',same_load_shuffle:'同负载乱配',native_minus_shuffle:'原生减乱配',
+  reliable_tail_native:'可靠长尾 · 原生',reliable_tail_shuffle:'可靠长尾 · 乱配',
+  reliable_tail_minus_shuffle:'可靠长尾 · 原生减乱配',
+  fixed_zero_bias_target:'固定教师路径（零负载偏置）'};
+const help={delta_vs_A0:'负值表示低于共同位置上的 A0。空心点为相邻预算或历史训练读数。',
+  cancellation_ratio:'活跃分支平方范数之和 ÷ 合并输出平方范数。大于 1 表示净交叉项为负。',
+  cos_rc:'真实 CE 梯度在各 L7 专家 down-projection 的固定 64 列上读出。',
+  high_frequency_input_energy:'500M 冻结高频 DEV 样本拟合的 16 维子空间，在同架构上跨时间复用。',
+  weighted_jaccard:'按 P(SAE 特征 | 专家) 计算专家画像，同负载对照在每条序列内乱配。',
+  L_f:'按每个 token 单位路由质量统计最大特征富集，汇报固定观测特征集合的中位数。',
+  path_probe_accuracy:'仅在 DEV 训练线性读出。在同一 EVAL 探针上预测原生 Oracle 叶路径。'};
+const field=Object.fromEntries(['metric','slice','layer','part'].map(k=>[k,document.querySelector('#'+k)]));
+const uniq=x=>[...new Set(x.filter(q=>q!==undefined&&q!==null&&q!==''))];
+const pretty=k=>label[k]??String(k).replaceAll('_',' ');
+const number=x=>x===null||x===undefined?'—':x.toFixed(4);
+const budget=x=>x>=1e9?(x/1e9).toFixed(x%1e9?3:0)+'B':(x/1e6).toFixed(x%1e6?1:0)+'M';
+let kind='nll';
+function opts(control,values,pref) {
+  const old=control.value;
+  control.replaceChildren(...values.map(v=>new Option(pretty(v),v)));
+  control.parentElement.hidden=values.length<1;
+  if(values.map(String).includes(old))control.value=old;
+  else if(values.includes(pref))control.value=String(pref);
+}
+function refresh() {
+  let rows=data[kind].filter(r=>kind==='nll'||!r.comparison);
+  const requested={nll:'delta_vs_A0',internal:'cancellation_ratio',sae:'L_f'};
+  opts(field.metric,uniq(rows.map(r=>r.metric)),requested[kind]);
+  rows=rows.filter(r=>r.metric===field.metric.value);
+  opts(field.slice,uniq(rows.map(r=>r.slice||r.quintile)),'overall');
+  opts(field.layer,uniq(rows.map(r=>r.layer)).sort(),7);
+  if(field.slice.value)rows=rows.filter(r=>String(r.slice||r.quintile)===field.slice.value);
+  if(field.layer.value)rows=rows.filter(r=>String(r.layer)===field.layer.value);
+  const parts=uniq(rows.map(r=>r.arm||r.expert));
+  opts(field.part,parts,kind==='sae'?'native':'pooled');
+  if(field.part.value)rows=rows.filter(r=>(r.arm||r.expert)===field.part.value);
+  document.querySelector('#title').textContent=pretty(field.metric.value)+' · '+(
+    field.slice.value?pretty(field.slice.value):field.layer.value?'L'+field.layer.value:'');
+  document.querySelector('#definition').textContent=help[field.metric.value]??'按原生检查点与共同冻结测量位置汇总。';
+  document.querySelector('#downloads').replaceChildren(Object.assign(document.createElement('a'),{
+    href:files[kind],textContent:'下载当前类别的完整 CSV',download:files[kind]}));
+  plot(rows.filter(r=>r.point!==null));
+}
+function plot(rows) {
+  const box=document.querySelector('#plot');
+  const legend=document.querySelector('#legend');
+  const body=document.querySelector('#table');
+  box.replaceChildren(); legend.replaceChildren(); body.replaceChildren();
+  const make=(tag,attrs,txt)=>{
+    const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+    if(txt)e.textContent=txt;
+    box.append(e);return e;
+  };
+  const nums=rows.flatMap(r=>[r.ci_lo??r.point,r.ci_hi??r.point]);
+  if(!nums.length){make('text',{x:65,y:70,fill:'#52657c'},'当前切片没有可用读数');return;}
+  let lo=Math.min(...nums),hi=Math.max(...nums);
+  const pad=Math.max((hi-lo)*.12,.00001);
+  lo-=pad;hi+=pad;
+  if(field.metric.value==='delta_vs_A0'){lo=Math.min(lo,0);hi=Math.max(hi,0);}
+  const tx=t=>76+(Math.log(t)-Math.log(50e6))/(Math.log(3200e6)-Math.log(50e6))*820;
+  const ty=v=>267-(v-lo)/(hi-lo)*240;
+  for(let i=0;i<5;i++){
+    const v=lo+i*(hi-lo)/4, y=ty(v);
+    make('line',{x1:76,x2:897,y1:y,y2:y,stroke:'#e0e7ee'});
+    make('text',{x:67,y:y+4,'text-anchor':'end',fill:'#52657c','font-size':12},number(v));
+  }
+  for(const t of [60e6,250e6,500e6,1e9,3e9]){
+    make('text',{x:tx(t),y:294,'text-anchor':'middle',fill:'#52657c','font-size':13},budget(t));
+  }
+  if(lo<0&&hi>0)make('line',{x1:76,x2:897,y1:ty(0),y2:ty(0),stroke:'#8b9aac','stroke-dasharray':'3 3'});
+  for(const model of uniq(rows.map(r=>r.model))){
+    const color=colors[model]??'#344863';
+    const rr=rows.filter(r=>r.model===model).sort((a,b)=>a.tokens-b.tokens);
+    const exact=rr.filter(r=>r.alignment!=='nearby budget'&&r.panel!=='historical smoothed train');
+    if(exact.length>1)make('polyline',{points:exact.map(r=>[tx(r.tokens),ty(r.point)].join(',')).join(' '),
+      fill:'none',stroke:color,'stroke-width':2});
+    for(const r of rr){
+      const x=tx(r.tokens), y=ty(r.point);
+      if(r.ci_lo!==null)make('line',{x1:x,x2:x,y1:ty(r.ci_lo),y2:ty(r.ci_hi),stroke:color,'stroke-width':1.5});
+      make('circle',{cx:x,cy:y,r:4.5,fill:exact.includes(r)?color:'white',stroke:color,'stroke-width':2});
+    }
+    const key=document.createElement('span');
+    key.className='key';key.style.setProperty('--color',color);key.textContent=model;legend.append(key);
+  }
+  body.replaceChildren(...rows.sort((a,b)=>a.tokens-b.tokens).map(r=>{
+    const tr=document.createElement('tr');
+    [r.model,budget(r.tokens),number(r.point),r.ci_lo===null?'—':number(r.ci_lo)+' / '+number(r.ci_hi),
+      [r.panel,r.alignment,r.arm].filter(Boolean).join(' · ')||'固定探针'].forEach(item=>{
+        const td=tr.insertCell();td.textContent=item;
+      });
+    return tr;
+  }));
+}
+document.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>{
+  kind=button.dataset.kind;
+  document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b===button));
+  refresh();
+}));
+Object.values(field).forEach(node=>node.addEventListener('change',refresh));
+refresh();
+</script>
+</html>

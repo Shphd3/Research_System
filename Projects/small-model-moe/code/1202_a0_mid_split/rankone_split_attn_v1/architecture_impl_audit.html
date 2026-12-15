@@ -1,0 +1,680 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双路注意力与层级 Q/O 专家 · 实现审查</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:#142c33;background:#f4f5f0;font:15px/1.65 "Microsoft YaHei","Segoe UI",sans-serif}a{color:#136b60;text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4.7vw,61px);letter-spacing:-.045em;line-height:1.15;font-weight:650}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;line-height:1.3}h3{font-size:18px}pre,code,.mono{font-family:Consolas,"Cascadia Mono",monospace}code{font-size:.92em}header{background:#123e40;color:#f7f7ef;padding:30px max(5vw,calc((100% - 1240px)/2)) 38px;border-bottom:6px solid #a6d6a3}header .cap{font:13px/1.5 Consolas,monospace;letter-spacing:.14em;color:#b6dbce;margin-bottom:24px}header p{color:#d7ebe1;max-width:900px;margin-top:18px}main,nav{max-width:1240px;margin:auto;padding:0 26px}nav{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:20px;padding-bottom:18px;border-bottom:1px solid #cbd5c9}nav a{font-size:14px;text-decoration:none;font-weight:650}section{margin:42px 0}section>p{margin:9px 0 18px;max-width:95ch;color:#42595c}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card,.canvas,details,.table-wrap{background:#fff;border:1px solid #ccd6ce;border-radius:10px}.card,details{padding:17px}.card small,.muted{color:#536769}.card strong{display:block}.card code{overflow-wrap:anywhere}.canvas{padding:15px;margin:15px 0}.scroll,.table-wrap{overflow-x:auto}svg.diagram{min-width:740px;width:100%;display:block}svg text{font-family:"Microsoft YaHei","Segoe UI",sans-serif}svg g.node{cursor:pointer}svg g.node:focus rect,svg g.node:hover rect{stroke:#142d34;stroke-width:2.5}button,.upload{border:1px solid #b6c5bc;background:#fff;border-radius:7px;padding:9px 14px;font:inherit;cursor:pointer;color:inherit}button[aria-pressed=true]{background:#174f4b;color:#fff;border-color:#174f4b}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.note{background:#e9f1e9;border-left:4px solid #45806d;padding:12px 15px;margin:12px 0}.status{font-size:13px;color:#805218;background:#fff1d4;border:1px solid #dfc28c;border-radius:4px;padding:3px 8px;white-space:nowrap}summary{cursor:pointer;font-weight:620}details{margin:10px 0}details[open]>summary{margin-bottom:10px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px 13px;border-bottom:1px solid #dce3da;text-align:left;vertical-align:top}th{background:#eaf0ea;color:#344e50;white-space:nowrap}tr:last-child td{border-bottom:0}.keyfact{margin-top:12px;font-size:14px;color:#3e595b}.codebody{overflow:auto;background:#152e35;color:#daece8;border-radius:6px;padding:14px;line-height:1.6;font-size:13px;max-height:365px;margin:8px 0}.formula{font:600 16px/1.7 Consolas,"Microsoft YaHei",monospace;color:#164f59}.code-ref{font-size:12px;color:#42736d}.table-wrap td code{overflow-wrap:anywhere}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#4b6161;font-size:13px}.dot{display:inline-block;border-radius:3px;width:11px;height:11px;vertical-align:middle;margin-right:5px}.rowwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.receiptout{background:#f4f7f3;color:#163d41;padding:12px;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}.upload{display:inline-block}.chartgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.chartgrid svg{width:100%}.rowname{font:12px Consolas,monospace}.foot{padding-bottom:40px;color:#657574}button:focus-visible,label:focus-within,summary:focus-visible{outline:3px solid #bf8033}.sr-only{position:absolute;opacity:0;width:1px;height:1px}.nojs{padding:20px;background:#ffefcf}@media(max-width:700px){main,nav{padding-left:14px;padding-right:14px}.grid2{grid-template-columns:1fr}.canvas{padding:6px}header{padding:24px 15px 28px}section{margin:28px 0}th,td{padding:8px}.tabs button{padding:7px 9px;font-size:13px}}@media print{nav,.upload{display:none}body{background:white}section{break-inside:auto}.canvas,details{break-inside:avoid}}</style></head><body><header><div class="cap">QWEN3 &nbsp; / &nbsp; 架构实现审查 &nbsp; / &nbsp; 2026.12.02</div><h1>双路注意力与层级 Q/O 专家</h1><p>从同一个 Rank-One 矩阵拆出两套路由检索，再让残差查询和写回拥有可选的叶专家。下图可以沿张量一路点到实际 Python 实现。</p></header><nav aria-label="文档目录"><a href="#map">文件与来源</a><a href="#flow">张量数据流</a><a href="#math">公式与代码</a><a href="#config">配置与成本</a><a href="#checks">验收与边界</a></nav><main><section id="map"><h2>文件与来源</h2><p>本地目录完整复制后，从同一 PPU 实验只读补齐 26 个源码、脚本、测试和配置文件，并逐个对照远端 SHA-256。原版保存在副本的 <code>provenance/original/</code>。Research_System 已更新到 <code>c24e6822</code>。</p><div class="grid2"><div class="card"><small>原始本地目录</small><strong><code>C:/Users/SHD_dxy/Downloads/qwen3_rankone_0p6b_direction_gbs4_no_gap_20261108</code></strong></div><div class="card"><small>独立实现副本</small><strong><code>C:/Users/SHD_dxy/Downloads/rankone_split_attn_v1</code></strong></div></div><div class="canvas scroll"><svg class="diagram" viewBox="0 0 960 135" role="img" aria-label="配置、建模、前向、更新抽取和保存的调用关系"><defs><marker id="ca" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8" fill="#538177"/></marker></defs><g><rect x="10" y="28" width="155" height="69" rx="8" fill="#f0f5ed" stroke="#8cac9d"/><text x="87" y="56" text-anchor="middle" font-size="14">train.main</text><text x="87" y="80" text-anchor="middle" font-size="13" fill="#426068">读取 JSON</text></g><path d="M167 62 h32" stroke="#538177" marker-end="url(#ca)"/><g><rect x="205" y="28" width="155" height="69" rx="8" fill="#f0f5ed" stroke="#8cac9d"/><text x="282" y="56" text-anchor="middle" font-size="14">Qwen3LM</text><text x="282" y="80" text-anchor="middle" font-size="13" fill="#426068">装配层与投影</text></g><path d="M362 62 h32" stroke="#538177" marker-end="url(#ca)"/><g><rect x="400" y="28" width="155" height="69" rx="8" fill="#dceee1" stroke="#8cac9d"/><text x="477" y="56" text-anchor="middle" font-size="14">attention.forward</text><text x="477" y="80" text-anchor="middle" font-size="13" fill="#426068">双路 / 共享 KV / 叶</text></g><path d="M557 62 h32" stroke="#538177" marker-end="url(#ca)"/><g><rect x="595" y="28" width="155" height="69" rx="8" fill="#f0f5ed" stroke="#8cac9d"/><text x="672" y="56" text-anchor="middle" font-size="14">GeometryAdamW</text><text x="672" y="80" text-anchor="middle" font-size="13" fill="#426068">更新、抽取、扩列</text></g><path d="M752 62 h32" stroke="#538177" marker-end="url(#ca)"/><g><rect x="790" y="28" width="155" height="69" rx="8" fill="#f0f5ed" stroke="#8cac9d"/><text x="867" y="56" text-anchor="middle" font-size="14">save_checkpoint</text><text x="867" y="80" text-anchor="middle" font-size="13" fill="#426068">含形状与状态</text></g></svg></div><div class="table-wrap"><table><thead><tr><th>相对路径</th><th>类型</th><th>职责</th><th>副本行号</th></tr></thead><tbody><tr><td><code>model.py</code></td><td>修改</td><td>保留上游 GQA，接入 Q/K/V 拆分、共享池、Q/O 叶和读出对照。</td><td><span class="rowname">*6–7, +12–13, +33–37, +46–59, +123–322, *338, *340–344, *346–347, +364–386, *396–418, +421–422, *426–428, *443–466</span></td></tr><tr><td><code>rankone.py</code></td><td>修改</td><td>按层选择投影，增加无物化 forward_split。</td><td><span class="rowname">+27–41, +48, +51–53, *62, +227–250, *332–347, *349, +351–358, *362</span></td></tr><tr><td><code>train.py</code></td><td>修改</td><td>接入权重迁移、训练损失、检查点和谱监控。</td><td><span class="rowname">+15, +26, +85–249, +260, *262, +264–266, *268–275, *278, +281–284, +286–287, *290–292, *357–358, *363, *365–366, *369, +408–412, +490–495, *512–519, *521–525, -527, *528, +545–548, *550, +559–566, *575–584, -613, +625–628, +635–636, *691–692, *695–698, +718–719, +782–786, *793–794, +798–799, *822–823, *841, +876–877, *879, *881–901, +906–907, +925–927, +951–959, *987–988, *1045–1046, *1059–1060, *1066, +1107–1108</span></td></tr><tr><td><code>split_experts.py</code></td><td>新增</td><td>定义叶增量、路由、正交代价与位置诊断。</td><td><span class="rowname">1–217</span></td></tr><tr><td><code>a0_moe.py</code></td><td>新增</td><td>复现协议中的 8 专家 Top-2 SwiGLU 前馈层。</td><td><span class="rowname">1–59</span></td></tr><tr><td><code>architecture_metrics.py</code></td><td>新增</td><td>跨进程汇总有效 token 与各项损失，写 TensorBoard。</td><td><span class="rowname">1–60</span></td></tr><tr><td><code>verify_architecture.py</code></td><td>新增</td><td>七项设备端验收与原始回执输出。</td><td><span class="rowname">1–679</span></td></tr><tr><td><code>configs/a0_8l_d1024_baseline.json</code></td><td>新增</td><td>独立的结构与训练入口配置。</td><td><span class="rowname">1–72</span></td></tr><tr><td><code>configs/a0_8l_dual_softmax_rankone.json</code></td><td>新增</td><td>独立的结构与训练入口配置。</td><td><span class="rowname">1–116</span></td></tr><tr><td><code>configs/a0_8l_yoco_hier_qo_experts.json</code></td><td>新增</td><td>独立的结构与训练入口配置。</td><td><span class="rowname">1–141</span></td></tr><tr><td><code>configs/qwen06b_mid_split_experts.json</code></td><td>新增</td><td>独立的结构与训练入口配置。</td><td><span class="rowname">1–140</span></td></tr></tbody></table></div><p class="keyfact">行号以本次文件为准。* 表示替换，+ 表示插入，− 标出删除发生的位置。上游 tests、辅助脚本与四套旧配置按原样保留。学长的旧集群路径仍在历史副本内，本次四个新模板单独列于下文。</p><details><summary>原始文件与 SHA-256</summary><div class="table-wrap"><table><thead><tr><th>来源文件</th><th>字节</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>loss-rankone-vs-dense.png</code></td><td>346264</td><td><code>B675B6894DC09A9C6C02565099C54B90C50544BF1072FC515EC0C7F99748FC33</code></td></tr><tr><td><code>rankone-common-residual.html</code></td><td>36664</td><td><code>2927CCCB4BE84397239557AD971CEBEEEA31125EBB78C87811FCF1AABD734A82</code></td></tr><tr><td><code>rankone.py</code></td><td>55399</td><td><code>7A01874C02CEF8EC5A99C9F09E7C052E20D654716244E6606792D1A6CD205EB0</code></td></tr><tr><td><code>train.py</code></td><td>49438</td><td><code>9EE523D7D9D53FF684C24BD43FC42B520C12C1C2285A02372EB2F9236760021F</code></td></tr></tbody></table></div><p>远端实验根目录</p><code>/inspire/wulan-hdda1/project/ultra-low-precision/public/odt/qwen3_rankone/experiments/0p6b_direction_gbs4_no_gap_20261108</code><div class="table-wrap"><table><thead><tr><th>来源文件</th><th>字节</th><th>SHA-256</th></tr></thead><tbody><tr><td><code>src/continuation.py</code></td><td>4639</td><td><code>bca315742a65795bd2a7f3a29fb5ec7796124012be1f037cac0c1ae87a1f6fc4</code></td></tr><tr><td><code>src/tests/test_nonorthogonal_experts.py</code></td><td>2342</td><td><code>ff246c9992d83924903022df945513488276b1cc7e6db396868afc12c00ab318</code></td></tr><tr><td><code>src/tests/test_rankone_four_settings.py</code></td><td>5812</td><td><code>f6e5fcacc98273d335a5f1c6ac3d03beb91a206a9218f15f9b73d576f1189500</code></td></tr><tr><td><code>src/spectral_mechanism.py</code></td><td>10372</td><td><code>5d0a9adad6819ff7443fbd9f91396a4032d259b923f578b1253f174e583d8b4c</code></td></tr><tr><td><code>src/profile_micro_batch.py</code></td><td>3779</td><td><code>4cebf84dd8e161944225fe16da6fbca543cd613dafcd95093ed2b70b1cca1892</code></td></tr><tr><td><code>src/model.py</code></td><td>7184</td><td><code>720e362bfd95545c90565321815357f712899eeff5e436bec4d89d260cba7a15</code></td></tr><tr><td><code>src/status_06b_direction_gbs4_lr.py</code></td><td>2151</td><td><code>ef5effc25aebe127162a2a5aa53f3e6ce0d6764cb489c18ad7e7f1033188bcb1</code></td></tr><tr><td><code>src/update_diagnostics.py</code></td><td>2653</td><td><code>aa62c3c24e56373b3540341307fcef36d2e9cc1bc6a8425c053cb23d5f665061</code></td></tr><tr><td><code>src/rankone.py</code></td><td>55399</td><td><code>7a01874c02cef8ec5a99c9f09e7c052e20d654716244e6606792d1a6cd205eb0</code></td></tr><tr><td><code>src/data.py</code></td><td>4216</td><td><code>44eb2a743947902a457f0f475428e4e85dfa8067aa6c772ebd37a0179cd35a37</code></td></tr><tr><td><code>src/run_06b_8node_8gpu.sh</code></td><td>919</td><td><code>f34f36322bfbf1b61d556358a83873288597726d02b11ee21cd02d68c769b2c2</code></td></tr><tr><td><code>src/group_lr.py</code></td><td>2342</td><td><code>f9b9c1c05dcd48053f9a12be15f16a788e9dbd2ae6b6c1e8d2e271fadded0b8f</code></td></tr><tr><td><code>src/dense_lr.py</code></td><td>3046</td><td><code>dc5279081c0de1699053fa8d06c4e2f896eb16fa7577c60b4e33df1e689394b0</code></td></tr><tr><td><code>src/subspace_extraction.py</code></td><td>8541</td><td><code>44ece46e23f19197270b1c72b879f116314d56374705c435eb8ceb90570ce4b9</code></td></tr><tr><td><code>src/dense_dynamics.py</code></td><td>3578</td><td><code>6d3ef95c851fc8e887de1794564670274c9a297108ef71138e650b5f5af070ff</code></td></tr><tr><td><code>src/growth_scheduler.py</code></td><td>9734</td><td><code>339ec7e9163f56905e6b0d5049d2ca34006267bec1bd0bd7fa21333f5d63d064</code></td></tr><tr><td><code>src/train.py</code></td><td>49438</td><td><code>9ee523d7d9d53ff684c24bd43fc42b520c12c1c2285a02372eb2f9236760021f</code></td></tr><tr><td><code>src/run_06b_4node_8gpu.sh</code></td><td>507</td><td><code>189034e6d585e216b54f5710ac3631ed50646c136761603528161e51cc32256b</code></td></tr><tr><td><code>src/direction_replay.py</code></td><td>8414</td><td><code>ed1558e390c596b291048851d886f3bdc849012a1926b2dfcccc2672a3b56077</code></td></tr><tr><td><code>src/scripts/smoke_four_rankone_settings_ppu.py</code></td><td>5743</td><td><code>d4f09d73d02191ca62c4e3d73fe058315825beeaf6130241bdc9c845eaf630a1</code></td></tr><tr><td><code>src/audit_06b_direction_gbs4_lr.py</code></td><td>4632</td><td><code>c285a5812551514cfb5eff6bb73da2e1ae63bf67d76b724c6b3727baeb67fe7a</code></td></tr><tr><td><code>src/multiblock.py</code></td><td>27090</td><td><code>5df51b765e4a45235bec96658e876fc07fc17b1aec88596cd4db046742139ff1</code></td></tr><tr><td><code>configs/rankone_cos_s7629_lr4_d1.json</code></td><td>8911</td><td><code>b1e46ef70c6238b418245bc1b9a55e5631b6537898bc7d320e5f70066ca2f042</code></td></tr><tr><td><code>configs/rankone_cos_s7629_lr2_d1.json</code></td><td>8911</td><td><code>250663124f10557ffc40d62e34d5175e81c8af34fc7828283363c37d45ecf91a</code></td></tr><tr><td><code>configs/rankone_cos_s7629_lr1p5_d1.json</code></td><td>8919</td><td><code>296c3b9e477967f73a6c104ebc7e8c565ade4b0f9499254631843bd177a74fae</code></td></tr><tr><td><code>configs/rankone_cos_s7629_lr1_d1.json</code></td><td>8911</td><td><code>e8e59f5f9e4e53716fc4a6b3856df2235a1e794eab8906eacf403e7d860d5ed1</code></td></tr></tbody></table></div></details><details><summary>本版核心源码与四套配置指纹</summary><div class="table-wrap"><table><thead><tr><th>相对路径</th><th>SHA-256</th></tr></thead><tbody><tr><td>model.py</td><td><code>f25076d3a8323a69e635fdfa75844f0d304740f80ee11e7867ed8fa0c5e8252d</code></td></tr><tr><td>rankone.py</td><td><code>0358383a58112a4d4df4713e57266874e7a7e491a6c2b508c43e97906ba28c25</code></td></tr><tr><td>train.py</td><td><code>3f180a56769eed60bc8f6c58f630e6136e12ceaf47b283acc2b917f2f3ae121f</code></td></tr><tr><td>split_experts.py</td><td><code>7d9df68d6ab2eb58b3b30b5c4a7fe2a1f2074982611d4f47c1184b386f7a07c0</code></td></tr><tr><td>a0_moe.py</td><td><code>8124035c9f2f781104a9786a076fcc376ec4a2db82fd252dbf4e1b91f4955cac</code></td></tr><tr><td>architecture_metrics.py</td><td><code>5b7d57c0d83c432cfe2ca81191bb7b2b12a16319b6e1e4e654d1c1ba7c53f43e</code></td></tr><tr><td>verify_architecture.py</td><td><code>56c00bb6ed05215978ade2b1cd5346c6eb5a2a3c97eaa9a8e57c309d4f4ddc01</code></td></tr><tr><td>configs/a0_8l_d1024_baseline.json</td><td><code>d66b6682438ae6bee202ca6c9b175db3e010e9917dd3f57becadf1dc4884a34d</code></td></tr><tr><td>configs/a0_8l_dual_softmax_rankone.json</td><td><code>76db7399f50e60d8c340222befe2958f4890337ccafde529fb558e0c645aa0dd</code></td></tr><tr><td>configs/a0_8l_yoco_hier_qo_experts.json</td><td><code>431e466890df339ab97b3044601c7d3b4d8e703ddf520d492364e3e553603d80</code></td></tr><tr><td>configs/qwen06b_mid_split_experts.json</td><td><code>73986f0d65ea3968537b920f7ca091765fa61be76e3c656a3eb0013bf6436ca3</code></td></tr></tbody></table></div></details></section><section id="flow"><h2>张量怎样穿过一个解码块</h2><p>B 表示批大小，S 表示序列长度。A0 的隐藏宽为 1024，16 个 Q 头、8 个 KV 头，各宽 128，所以 Q 投影输出为 2048。点击模式可切换数据流，点击节点可读对应实现。</p><div id="modes" class="tabs"></div><p id="modeDesc"></p><div class="legend"><span><i class="dot" style="background:#a9d3b6"></i>Common</span><span><i class="dot" style="background:#a8d0dd"></i>Residual</span><span><i class="dot" style="background:#e7c792"></i>Q/O 叶与路由</span></div><div class="canvas scroll"><svg id="diagram" class="diagram" role="group" aria-label="可选择的架构节点"></svg></div><div class="card"><h3 id="selectedTitle"></h3><p id="selectedDetail"></p><details><summary id="selectedRef"></summary><pre id="selectedCode" class="codebody"></pre></details></div></section><section id="math"><h2>六个运算如何落到代码</h2><p>代码摘自本次副本，左侧方程沿用矩阵的列向量记号；投影函数实际接受批量行向量。</p><div class="table-wrap"><table><thead><tr><th>计算与约束</th><th>实际源码摘行</th></tr></thead><tbody><tr><td><strong>01 · 不物化有效矩阵</strong><div class="formula">Yc = (XV ⊙ s) Uᵀ； Yr = X Rprojᵀ + b</div><p>秩为 0 时只计算一次线性映射。列相互正交时用小矩阵展开左右投影；no-gap 的非互正交模式直接使用优化器维护的 R。</p></td><td><span class="code-ref">rankone.py · RankOneLinear.forward_split · L227–249</span><pre class="codebody">230  residual = F.linear(x, self.residual, self.bias)
+232  xv = x @ self.v
+233  common = (xv * self.scales()) @ self.u.T
+236  residual = F.linear(x, self.residual)
+245  residual = F.linear(x, self.residual) - (x @ rt_u) @ self.u.T
+246  residual = residual - xv @ rv.T + (xv @ core.T) @ self.u.T
+248  residual = residual + self.bias
+249  return common, residual</pre></td></tr><tr><td><strong>02 · 分开检索与秩零回退</strong><div class="formula">Zb = softmax(causal(Q̂b K̂bᵀ / √128)) Vb，b ∈ {c,r}</div><p>每支的 Q/K 分别正规化、旋转，再做 GQA。在 Vc 尚未抽取时 common 的输出恒为零。若仅 Vc 有秩而 Qc/Kc 为零，则可见前缀上的权重均匀。</p></td><td><span class="code-ref">model.py · Qwen3Attention.forward · L223–304</span><pre class="codebody">252  no_rank = not (self.q_proj.rank or kv[&quot;has_rank&quot;])
+265  zr = self.attend(query_delta(self.scale_input(qr)), kv[&quot;residual&quot;], cos, sin, trace, &quot;residual&quot;)
+268  if kv[&quot;common&quot;] is not None:
+269  zc = self.attend(qc, kv[&quot;common&quot;], cos, sin, trace, &quot;common&quot;)
+282  z = self.attend(query_delta(self.q_proj(x)), kv[&quot;base&quot;], cos, sin, trace, &quot;original&quot;)
+289  trace[&quot;common_active&quot;] = self.split and kv[&quot;common&quot;] is not None
+296  if self.split and kv[&quot;common&quot;] is not None:</pre></td></tr><tr><td><strong>03 · 平滑接管与缩放</strong><div class="formula">Z = Zorig + γ (Zc + α Zr − Zorig)</div><p>A 模式 γ=0。相同骨干与相同 KV 来源是零漂移的前提。逐头 γ 可选，α 控制残差输出。输入均衡因子另作用于 Residual 投影输出。</p></td><td><span class="code-ref">model.py · Qwen3Attention.forward · L223–304</span><pre class="codebody">266  zsplit = zr if unit_alpha else self.alpha_res * zr
+270  zsplit = zc + zsplit
+273  gamma = self.gamma.reshape(1, -1, 1, 1).to(z.dtype)
+278  z = original + gamma * (zsplit - original)</pre></td></tr><tr><td><strong>04 · 共享根与叶增量</strong><div class="formula">Q′r = Qr + Σ gₑ Bqₑ Aqₑ X； Y = O(Z) + Σ gₑ Boₑ Aoₑ Zleaf</div><p>Q 叶改变残差支的检索，O 叶改变其写回。低秩 B 初始化为零。当前实现混合 Q 后计算一张残差注意力图。每个叶单独 Softmax 会是另一种架构。</p></td><td><span class="code-ref">model.py · Qwen3Attention.forward · L223–304</span><pre class="codebody">246  return q + self.experts.mix(x, self.experts.q_leaves, *routing)
+267  leaf_input = zsplit
+280  leaf_input = gamma * leaf_input
+283  leaf_input = z
+284  out = self.o_proj(self.merge_heads(z))
+286  out = out + self.experts.mix(self.merge_heads(leaf_input), self.experts.o_leaves, *routing)</pre></td></tr><tr><td><strong>05 · 两两左子空间重合</strong><div class="formula">Lorth = ΣQ,O Σᵢ≠ⱼ ‖Ûᵢᵀ Ûⱼ‖²F</div><p>用 QR 获得非零增量的左空间基。空子空间跳过，满秩对照只探测一小组方向。该惩罚直接约束权重输出空间；语义是否分化需在数据上检验。</p></td><td><span class="code-ref">split_experts.py · HierQOExperts.geometry · L161–175</span><pre class="codebody">167  bases = [leaf.left_basis(self.full_probe_rank) for leaf in leaves]
+172  cross = ((u.T @ v) ** 2).sum()
+173  penalty = penalty + 2 * cross
+174  normalized.append(cross.detach() / dim)</pre></td></tr><tr><td><strong>06 · 8 维因果路由与退火</strong><div class="formula">p = softmax(W₂ tanh(W₁ h) / T)； T 从 2 降到 0.5</div><p>第 0 个位置的门控输入置零，其余位置只读当前的因果状态。退火后只派发到入选叶，用直通梯度更新门控。后续 token 的隐藏状态仍可包含前层传播的 BOS 信息。</p></td><td><span class="code-ref">split_experts.py · TokenRouter.forward · L81–122</span><pre class="codebody">102  features = torch.cat((torch.zeros_like(x[:, :1]), x[:, 1:]), dim=1)
+104  temperature = self.t_start * (self.t_end / self.t_start) ** frac
+106  probabilities = (logits / temperature).softmax(-1)
+115  if step &lt; self.hard_after:
+121  weights = hard.detach() + (probabilities - probabilities.detach()) * selected</pre></td></tr></tbody></table></div><details><summary>一次参数更新后，何时改变列数？</summary><p>方向稳定性调度器在设定的更新步上比较残差的首对左右奇异向量。连续三次比较的绝对余弦乘积均达到 0.99 才提取一列。固定 s 作为缓冲区，u、v 继续更新。在本版模板中每列独立归一化，随后使用更新后的两个列空间投影 R。上游还支持互正交列的 Stiefel 回缩分支。</p><p>触发后 GeometryAdamW 保留已有列的矩与年龄，为新增列补零；DDP 重新包装。恢复时先准备原有列形状，再装载权重、状态和调度器。相同有效 W 可产生不同双路注意力，因此新模式的审计也覆盖分支因子和配置。</p><details><summary>rankone.py · ExtractionScheduler._run_direction_stability · L714–799</summary><pre class="codebody">    def _run_direction_stability(self, model: nn.Module, step: int) -&gt; ExtractionResult:
+        if (self.stability_interval &lt;= 0 or step &lt; self.stability_phase_offset
+                or (step - self.stability_phase_offset) % self.stability_interval):
+            return ExtractionResult(False, [], {}, [])
+        distributed = dist.is_available() and dist.is_initialized()
+        rank = dist.get_rank() if distributed else 0
+        events: list[dict[str, Any]] = []
+        checks: list[dict[str, Any]] = []
+        replacements: dict[str, tuple[nn.Parameter, nn.Parameter]] = {}
+        for name, module in rankone_modules(model):
+            if module.rank &gt;= module.max_rank:
+                continue
+            if module.expert_scale_mode != &quot;fixed_at_extraction&quot;:
+                raise ValueError(&quot;direction_stability requires fixed_at_extraction expert scales&quot;)
+            started = time.perf_counter()
+            if rank == 0:
+                residual = module.projected_residual().float()
+                left_all, values, vh_all = torch.linalg.svd(residual, full_matrices=False)
+                left, right = left_all[:, 0].contiguous(), vh_all[0, :].contiguous()
+                sigma = float(values[0])
+                second = float(values[1]) if values.numel() &gt; 1 else 0.0
+                if not torch.isfinite(module.tau):
+                    module.tau.copy_(values[0])
+                previous = self.stability_previous.get(name)
+                if previous is None:
+                    left_cosine = right_cosine = score = 0.0
+                else:
+                    left_cosine = float(torch.dot(previous[0].to(left), left).abs())
+                    right_cosine = float(torch.dot(previous[1].to(right), right).abs())
+                    score = left_cosine * right_cosine
+                gap_ratio = sigma / max(second, 1e-30)
+                stable = previous is not None and score &gt;= self.stability_score_threshold \
+                    and gap_ratio &gt;= self.stability_min_gap_ratio
+                self.stability_streak[name] = self.stability_streak[name] + 1 if stable else 0
+                take = self.stability_streak[name] &gt;= self.stability_required_windows
+                self.stability_previous[name] = (left.detach().cpu(), right.detach().cpu())
+                header = torch.tensor(
+                    [sigma, second, left_cosine, right_cosine, score, gap_ratio,
+                     float(self.stability_streak[name]), float(take)],
+                    device=residual.device, dtype=torch.float32,
+                )
+            else:
+                header = torch.empty(8, device=module.residual.device, dtype=torch.float32)
+                left = torch.empty(module.out_features, device=module.residual.device)
+                right = torch.empty(module.in_features, device=module.residual.device)
+            if distributed:
+                dist.broadcast(header, 0)
+                dist.broadcast(module.tau, 0)
+            take = bool(header[7].item())
+            relative_change = None
+            if take:
+                if distributed:
+                    dist.broadcast(left, 0)
+                    dist.broadcast(right, 0)
+                before = module.effective_weight().clone() if rank == 0 else None
+                old_u, old_v = module.append(left, right, header[0])
+                replacements[f&quot;{name}.u&quot;] = (old_u, module.u)
+                replacements[f&quot;{name}.v&quot;] = (old_v, module.v)
+                after = module.effective_weight() if rank == 0 else None
+                relative_change = 0.0 if rank != 0 else float(
+                    (after - before).norm() / before.norm().clamp_min(1e-30)
+                )
+                self.stability_previous.pop(name, None)
+                self.stability_streak[name] = 0
+                events.append({
+                    &quot;event&quot;: &quot;rankone_extraction&quot;, &quot;step&quot;: step, &quot;module&quot;: name,
+                    &quot;expert_index&quot;: module.rank - 1, &quot;sigma_before&quot;: float(header[0]),
+                    &quot;tau&quot;: float(module.tau), &quot;sigma_over_tau&quot;: float(header[0] / module.tau),
+                    &quot;reason&quot;: &quot;direction_stability&quot;, &quot;direction_stability_score&quot;: float(header[4]),
+                    &quot;direction_stability_windows&quot;: self.stability_required_windows,
+                    &quot;spectral_gap_ratio&quot;: float(header[5]),
+                    &quot;effective_weight_relative_fro_change&quot;: relative_change,
+                    **module.diagnostics(),
+                })
+            checks.append({
+                &quot;event&quot;: &quot;direction_stability_check&quot;, &quot;step&quot;: step, &quot;module&quot;: name,
+                &quot;family&quot;: module_family(name), &quot;sigma&quot;: float(header[0]),
+                &quot;second_sigma&quot;: float(header[1]), &quot;left_cosine&quot;: float(header[2]),
+                &quot;right_cosine&quot;: float(header[3]), &quot;stability_score&quot;: float(header[4]),
+                &quot;spectral_gap_ratio&quot;: float(header[5]), &quot;stable_streak&quot;: int(header[6]),
+                &quot;required_consecutive_windows&quot;: self.stability_required_windows,
+                &quot;score_threshold&quot;: self.stability_score_threshold,
+                &quot;min_spectral_gap_ratio&quot;: self.stability_min_gap_ratio,
+                &quot;extracted&quot;: take, &quot;check_seconds&quot;: time.perf_counter() - started,
+            })
+        return ExtractionResult(bool(events), events, replacements, checks)</pre></details><details><summary>rankone.py · GeometryAdamW.on_extraction · L1059–1072</summary><pre class="codebody">    def on_extraction(self, replacements: dict[str, tuple[nn.Parameter, nn.Parameter]]) -&gt; None:
+        for name, (old, new) in replacements.items():
+            state = self.state.get(name)
+            if state is None:
+                continue
+            extra_shape = list(new.shape)
+            axis = 1 if self._kind(name) in {&quot;u&quot;, &quot;v&quot;} else 0
+            extra_shape[axis] -= old.shape[axis]
+            zeros = torch.zeros(extra_shape, device=new.device, dtype=torch.float32)
+            state[&quot;exp_avg&quot;] = torch.cat((state[&quot;exp_avg&quot;], zeros), dim=axis)
+            state[&quot;exp_avg_sq&quot;] = torch.cat((state[&quot;exp_avg_sq&quot;], zeros.clone()), dim=axis)
+            added = extra_shape[axis]
+            state[&quot;age&quot;] = torch.cat((state[&quot;age&quot;], torch.zeros(
+                added, device=new.device, dtype=torch.int64)))</pre></details><details><summary>train.py · prepare_rank_shapes · L446–463</summary><pre class="codebody">def prepare_rank_shapes(model: Qwen3LM, ranks: dict[str, int], blocks=None) -&gt; None:
+    for name, module in rankone_modules(model):
+        if hasattr(module,'allocate'):
+            module.allocate((blocks or {}).get(name,[]))
+            continue
+        q = int(ranks.get(name, 0))
+        module.u = torch.nn.Parameter(torch.empty(module.out_features, q, device=module.residual.device))
+        module.v = torch.nn.Parameter(torch.empty(module.in_features, q, device=module.residual.device))
+        if hasattr(module, &quot;expert_scales&quot;) and module.expert_scale_mode != &quot;fixed_tau&quot;:
+            values = torch.empty(q, device=module.residual.device)
+            if module.expert_scale_mode == &quot;learnable&quot;:
+                module.expert_scales = torch.nn.Parameter(values)
+            else:
+                module.expert_scales = values
+        if hasattr(module, &quot;core&quot;):
+            module.core = torch.nn.Parameter(torch.empty(q, q, device=module.residual.device))
+        if hasattr(module, &quot;fixed_spectrum&quot;):
+            module.fixed_spectrum = torch.empty(q, device=module.residual.device)</pre></details><details><summary>train.py · effective_hash · L261–293</summary><pre class="codebody">def effective_hash(model: Qwen3LM) -&gt; str:
+    logical = {}
+    rank_prefixes = set()
+    switches = {name: getattr(getattr(model, &quot;cfg&quot;, None), name, {})
+                for name in (*ARCHITECTURE_SWITCHES, &quot;a0_moe&quot;)}
+    track_branches = any(value and value.get(&quot;enabled&quot;) for value in switches.values())
+    for name, module in rankone_modules(model):
+        logical[f&quot;{name}.weight&quot;] = module
+        if track_branches:
+            # Two decompositions can have equal W yet produce different attention maps.
+            for role in (&quot;u&quot;, &quot;v&quot;, &quot;residual&quot;):
+                logical[f&quot;{name}.{role}&quot;] = getattr(module, role).detach()
+            logical[f&quot;{name}.active_scales&quot;] = module.scales().detach()
+            if module.bias is not None:
+                logical[f&quot;{name}.bias&quot;] = module.bias.detach()
+        rank_prefixes.add(name)
+    for name, parameter in model.named_parameters():
+        if (name == &quot;log_alpha&quot; and not track_branches) or any(name.startswith(prefix + &quot;.&quot;) for prefix in rank_prefixes):
+            continue
+        logical[name] = parameter.detach()
+    if track_branches:
+        for name, value in model.named_buffers():
+            if name.endswith(&quot;.load_bias&quot;):
+                logical[name] = value.detach()
+    digest = hashlib.sha256()
+    if track_branches:
+        digest.update(json.dumps(switches, sort_keys=True).encode())
+    for name, tensor in sorted(logical.items()):
+        digest.update(name.encode())
+        if isinstance(tensor, torch.nn.Module):
+            tensor = tensor.effective_weight()
+        digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+    return digest.hexdigest()</pre></details></details></section><section id="config"><h2>配置与每个 token 的参数成本</h2><p>下表按 JSON 的维度和源码逐项推算初始 rank=0 的可训练参数。第四项配置沿用 PPU 0.6B 的 28 层、宽 3072 的普通 SwiGLU 和余弦输出头。设备端的第六项验收将独立枚举模型参数。</p><div class="table-wrap"><table><thead><tr><th>模板</th><th>改动层</th><th>总参数 · 推算</th><th>软路由激活</th><th>硬路由激活</th><th>Attention 占比</th><th>新增叶与门控</th></tr></thead><tbody><tr><td><code>a0_8l_d1024_baseline</code></td><td>原始 A0</td><td>507,988,992</td><td>281,496,576</td><td>281,496,576</td><td>9.908%</td><td>0<br>0.000%</td></tr><tr><td><code>a0_8l_dual_softmax_rankone</code></td><td>L2–L5</td><td>507,988,996</td><td>281,496,580</td><td>281,496,580</td><td>9.908%</td><td>4<br>0.000%</td></tr><tr><td><code>a0_8l_yoco_hier_qo_experts</code></td><td>L3 产 KV；L4–L7 读取</td><td>500,419,216</td><td>273,926,800</td><td>273,336,976</td><td>8.546%</td><td>819,344<br>0.164%</td></tr><tr><td><code>qwen06b_mid_split_experts</code></td><td>L12–L17</td><td>597,278,943</td><td>597,278,943</td><td>596,394,207</td><td>29.701%</td><td>1,229,022<br>0.206%</td></tr></tbody></table></div><div class="note"><b>如何读账本</b>　一个 full-logit token 使用整张绑权词表，计一次；A0 的 FFN 仅计入两个已选专家。A0 每少激活六个叶，八层合计扣除 226,492,416 个参数。B 移除了四套 Consumer 的 K/V 和 K-norm，同时增加四套 Q/O 叶及门控。激活参数口径不能直接换算为注意力 FLOPs、吞吐或显存。</div><div class="table-wrap"><table><thead><tr><th>配置项</th><th>模板取值 / 缺省值</th><th>实现含义与审查点</th></tr></thead><tbody><tr><td>split_attention.target_layers / fusion</td><td>A L2–5 · smooth_gate；B L4–7 · direct；0.6B L12–17 · smooth_gate</td><td>层号从 0 起；direct 改变函数更直接。</td></tr><tr><td>gamma_init / per_head_gate</td><td>0 / false</td><td>平滑融合从原输出接管。两路相同时门梯度为零；有已抽取的方向后再检查可学习性。</td></tr><tr><td>alpha_res / learnable_alpha_res</td><td>1 / false</td><td>残差支输出幅度。值过大可使 residual 主导融合。</td></tr><tr><td>residual_input_scale / learnable_input_scale</td><td>1 / false</td><td>可选正数缩放（可训练时采用 log 参数）；Q/K 的 RMSNorm 会消去大部分正数缩放，V 仍会随之改变。</td></tr><tr><td>producer_last_layer</td><td>B 为 3</td><td>L3 的注意力输入生成共享池。不同消费者的梯度都会回传至同一生产者。</td></tr><tr><td>num_experts / rank / full_probe_rank</td><td>4 / 8 / 4</td><td>每个 Q/O 叶的低秩宽度。rank 设为 full 时改为完整矩阵；正交监控使用小维度探针。</td></tr><tr><td>router_mode / top_k</td><td>annealed_gate / 1</td><td>oracle 读外部前缀可知 family_id；random_fixed 按 token 固定映射；readout_only 冻结原注意力，将同形增量移至末层读出。</td></tr><tr><td>temperature_start / end / anneal_steps / hard_after_steps</td><td>2 / 0.5 / 1000 / 1000</td><td>训练步决定温度和硬派发边界。推理调用也必须指定要观测的 step。</td></tr><tr><td>ortho_loss_weight / load_balance_weight</td><td>0.0001 / 0.01</td><td>各层等权；任务梯度隔离应在关闭辅助损失时检验。权重过高会让约束盖过语言损失。</td></tr><tr><td>random_seed</td><td>1729</td><td>random_fixed 对照的固定映射种子。</td></tr><tr><td>rankone 配置</td><td>factorized；grouped；fixed_at_extraction；非互正交</td><td>新实验只转换目标层注意力；共享池补入 L3 的 K/V。动态提取后活跃参数会变化。</td></tr><tr><td>direction_stability</td><td>每 125 步，偏移 93；连续 3 次 ≥ 0.99；gap 下限 0</td><td>模板的短步数不会自然覆盖完整等待期。验收脚本另有一次受控抽取。</td></tr><tr><td>spectral_monitor.interval</td><td>100 个更新</td><td>采样首条序列至多 32 个 key 位置。erank 用奇异值归一化熵的指数，Top-1 能量占比使用奇异值平方。</td></tr><tr><td>a0_moe</td><td>8 个宽 1536 的专家，Top-2，bias_update_rate=0.001</td><td>选择按概率加偏置，混合按原概率重归一。负载偏置在每次完整更新后按各进程合并的命中数更新。</td></tr><tr><td>run.backbone_checkpoint / backbone_config</td><td>模板留空</td><td>0.6B 后训练需填写来源权重和配置或精确 resume；A0 原生历史权重若使用另一种参数命名，须显式映射并验证。</td></tr><tr><td>data.manifest / training.max_steps</td><td>设备本地 inputs/…/manifest.json / 20</td><td>训练入口期望指定格式的 token 清单。四套模板是架构草案；设备、初始化、数据、正式预算由后续提交决定。</td></tr></tbody></table></div><details><summary>展开四套完整 JSON</summary><h3>a0_8l_d1024_baseline</h3><pre class="codebody">{
+  &quot;run&quot;: {
+    &quot;setting&quot;: &quot;a0_8l_d1024_baseline&quot;,
+    &quot;out_dir&quot;: &quot;runs/a0_8l_d1024_baseline&quot;,
+    &quot;device&quot;: &quot;cuda&quot;,
+    &quot;dtype&quot;: &quot;bfloat16&quot;,
+    &quot;seed&quot;: 17,
+    &quot;backbone_checkpoint&quot;: null,
+    &quot;backbone_config&quot;: null,
+    &quot;log_every&quot;: 1,
+    &quot;eval_every&quot;: 20,
+    &quot;checkpoint_every&quot;: 20
+  },
+  &quot;model&quot;: {
+    &quot;vocab_size&quot;: 151936,
+    &quot;max_seq_len&quot;: 2048,
+    &quot;hidden_size&quot;: 1024,
+    &quot;intermediate_size&quot;: 1536,
+    &quot;num_hidden_layers&quot;: 8,
+    &quot;num_attention_heads&quot;: 16,
+    &quot;num_key_value_heads&quot;: 8,
+    &quot;head_dim&quot;: 128,
+    &quot;rms_norm_eps&quot;: 0.000001,
+    &quot;rope_theta&quot;: 1000000,
+    &quot;initializer_range&quot;: 0.02,
+    &quot;attention_dropout&quot;: 0,
+    &quot;head_type&quot;: &quot;dot&quot;,
+    &quot;a0_moe&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;num_experts&quot;: 8,
+      &quot;top_k&quot;: 2,
+      &quot;bias_update_rate&quot;: 0.001
+    }
+  },
+  &quot;rankone&quot;: {
+    &quot;enabled&quot;: false,
+    &quot;find_unused_parameters&quot;: true
+  },
+  &quot;spectral_normalization&quot;: {
+    &quot;enabled&quot;: false
+  },
+  &quot;distributed&quot;: {
+    &quot;world_size&quot;: 4
+  },
+  &quot;data&quot;: {
+    &quot;manifest&quot;: &quot;inputs/dclm_pair_v1/manifest.json&quot;,
+    &quot;sampler&quot;: &quot;sequential&quot;
+  },
+  &quot;training&quot;: {
+    &quot;max_steps&quot;: 20,
+    &quot;micro_batch_size&quot;: 16,
+    &quot;grad_accum_steps&quot;: 2,
+    &quot;fail_on_nonfinite&quot;: true,
+    &quot;architecture_metrics&quot;: true
+  },
+  &quot;optimizer&quot;: {
+    &quot;name&quot;: &quot;adamw&quot;,
+    &quot;lr&quot;: 0.0003,
+    &quot;min_lr_ratio&quot;: 1,
+    &quot;warmup_steps&quot;: 1000,
+    &quot;schedule_steps&quot;: 2000,
+    &quot;weight_decay&quot;: 0.1,
+    &quot;beta1&quot;: 0.9,
+    &quot;beta2&quot;: 0.95,
+    &quot;eps&quot;: 1e-8,
+    &quot;grad_clip&quot;: 1
+  },
+  &quot;evaluation&quot;: {
+    &quot;batches&quot;: 2,
+    &quot;micro_batch_size&quot;: 1
+  }
+}</pre><h3>a0_8l_dual_softmax_rankone</h3><pre class="codebody">{
+  &quot;run&quot;: {
+    &quot;setting&quot;: &quot;a0_8l_dual_softmax_rankone&quot;,
+    &quot;out_dir&quot;: &quot;runs/a0_8l_dual_softmax_rankone&quot;,
+    &quot;device&quot;: &quot;cuda&quot;,
+    &quot;dtype&quot;: &quot;bfloat16&quot;,
+    &quot;seed&quot;: 17,
+    &quot;backbone_checkpoint&quot;: null,
+    &quot;backbone_config&quot;: null,
+    &quot;log_every&quot;: 1,
+    &quot;eval_every&quot;: 20,
+    &quot;checkpoint_every&quot;: 20
+  },
+  &quot;model&quot;: {
+    &quot;vocab_size&quot;: 151936,
+    &quot;max_seq_len&quot;: 2048,
+    &quot;hidden_size&quot;: 1024,
+    &quot;intermediate_size&quot;: 1536,
+    &quot;num_hidden_layers&quot;: 8,
+    &quot;num_attention_heads&quot;: 16,
+    &quot;num_key_value_heads&quot;: 8,
+    &quot;head_dim&quot;: 128,
+    &quot;rms_norm_eps&quot;: 0.000001,
+    &quot;rope_theta&quot;: 1000000,
+    &quot;initializer_range&quot;: 0.02,
+    &quot;attention_dropout&quot;: 0,
+    &quot;head_type&quot;: &quot;dot&quot;,
+    &quot;a0_moe&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;num_experts&quot;: 8,
+      &quot;top_k&quot;: 2,
+      &quot;bias_update_rate&quot;: 0.001
+    },
+    &quot;split_attention&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;target_layers&quot;: [
+        2,
+        3,
+        4,
+        5
+      ],
+      &quot;fusion&quot;: &quot;smooth_gate&quot;,
+      &quot;gamma_init&quot;: 0,
+      &quot;per_head_gate&quot;: false,
+      &quot;alpha_res&quot;: 1,
+      &quot;learnable_alpha_res&quot;: false
+    }
+  },
+  &quot;rankone&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;target_layers&quot;: [
+      2,
+      3,
+      4,
+      5
+    ],
+    &quot;target_suffixes&quot;: [
+      &quot;self_attn.q_proj&quot;,
+      &quot;self_attn.k_proj&quot;,
+      &quot;self_attn.v_proj&quot;,
+      &quot;self_attn.o_proj&quot;
+    ],
+    &quot;forward_mode&quot;: &quot;factorized&quot;,
+    &quot;geometry_step_mode&quot;: &quot;grouped&quot;,
+    &quot;expert_mutual_orthogonality&quot;: false,
+    &quot;expert_scale_mode&quot;: &quot;fixed_at_extraction&quot;,
+    &quot;strategy&quot;: &quot;direction_stability&quot;,
+    &quot;direction_stability&quot;: {
+      &quot;interval_steps&quot;: 125,
+      &quot;phase_offset_steps&quot;: 93,
+      &quot;score_threshold&quot;: 0.99,
+      &quot;required_consecutive_windows&quot;: 3,
+      &quot;min_spectral_gap_ratio&quot;: 0
+    },
+    &quot;step0_check&quot;: false,
+    &quot;threshold_tolerance&quot;: 0.000001,
+    &quot;find_unused_parameters&quot;: true
+  },
+  &quot;spectral_normalization&quot;: {
+    &quot;enabled&quot;: false
+  },
+  &quot;distributed&quot;: {
+    &quot;world_size&quot;: 4
+  },
+  &quot;data&quot;: {
+    &quot;manifest&quot;: &quot;inputs/dclm_pair_v1/manifest.json&quot;,
+    &quot;sampler&quot;: &quot;sequential&quot;
+  },
+  &quot;training&quot;: {
+    &quot;max_steps&quot;: 20,
+    &quot;micro_batch_size&quot;: 16,
+    &quot;grad_accum_steps&quot;: 2,
+    &quot;fail_on_nonfinite&quot;: true,
+    &quot;architecture_metrics&quot;: true
+  },
+  &quot;optimizer&quot;: {
+    &quot;name&quot;: &quot;adamw&quot;,
+    &quot;lr&quot;: 0.0003,
+    &quot;min_lr_ratio&quot;: 1,
+    &quot;warmup_steps&quot;: 1000,
+    &quot;schedule_steps&quot;: 2000,
+    &quot;weight_decay&quot;: 0.1,
+    &quot;beta1&quot;: 0.9,
+    &quot;beta2&quot;: 0.95,
+    &quot;eps&quot;: 1e-8,
+    &quot;grad_clip&quot;: 1
+  },
+  &quot;evaluation&quot;: {
+    &quot;batches&quot;: 2,
+    &quot;micro_batch_size&quot;: 1
+  },
+  &quot;spectral_monitor&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;interval&quot;: 100
+  }
+}</pre><h3>a0_8l_yoco_hier_qo_experts</h3><pre class="codebody">{
+  &quot;run&quot;: {
+    &quot;setting&quot;: &quot;a0_8l_yoco_hier_qo_experts&quot;,
+    &quot;out_dir&quot;: &quot;runs/a0_8l_yoco_hier_qo_experts&quot;,
+    &quot;device&quot;: &quot;cuda&quot;,
+    &quot;dtype&quot;: &quot;bfloat16&quot;,
+    &quot;seed&quot;: 17,
+    &quot;backbone_checkpoint&quot;: null,
+    &quot;backbone_config&quot;: null,
+    &quot;log_every&quot;: 1,
+    &quot;eval_every&quot;: 20,
+    &quot;checkpoint_every&quot;: 20
+  },
+  &quot;model&quot;: {
+    &quot;vocab_size&quot;: 151936,
+    &quot;max_seq_len&quot;: 2048,
+    &quot;hidden_size&quot;: 1024,
+    &quot;intermediate_size&quot;: 1536,
+    &quot;num_hidden_layers&quot;: 8,
+    &quot;num_attention_heads&quot;: 16,
+    &quot;num_key_value_heads&quot;: 8,
+    &quot;head_dim&quot;: 128,
+    &quot;rms_norm_eps&quot;: 0.000001,
+    &quot;rope_theta&quot;: 1000000,
+    &quot;initializer_range&quot;: 0.02,
+    &quot;attention_dropout&quot;: 0,
+    &quot;head_type&quot;: &quot;dot&quot;,
+    &quot;a0_moe&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;num_experts&quot;: 8,
+      &quot;top_k&quot;: 2,
+      &quot;bias_update_rate&quot;: 0.001
+    },
+    &quot;split_attention&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;target_layers&quot;: [
+        4,
+        5,
+        6,
+        7
+      ],
+      &quot;fusion&quot;: &quot;direct&quot;,
+      &quot;gamma_init&quot;: 0,
+      &quot;per_head_gate&quot;: false,
+      &quot;alpha_res&quot;: 1,
+      &quot;learnable_alpha_res&quot;: false
+    },
+    &quot;shared_kv_pool&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;producer_last_layer&quot;: 3
+    },
+    &quot;hier_qo_experts&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;target_layers&quot;: [
+        4,
+        5,
+        6,
+        7
+      ],
+      &quot;num_experts&quot;: 4,
+      &quot;rank&quot;: 8,
+      &quot;router_mode&quot;: &quot;annealed_gate&quot;,
+      &quot;top_k&quot;: 1,
+      &quot;temperature_start&quot;: 2,
+      &quot;temperature_end&quot;: 0.5,
+      &quot;anneal_steps&quot;: 1000,
+      &quot;hard_after_steps&quot;: 1000,
+      &quot;ortho_loss_weight&quot;: 0.0001,
+      &quot;load_balance_weight&quot;: 0.01,
+      &quot;full_probe_rank&quot;: 4,
+      &quot;random_seed&quot;: 1729
+    }
+  },
+  &quot;rankone&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;target_layers&quot;: [
+      4,
+      5,
+      6,
+      7
+    ],
+    &quot;target_suffixes&quot;: [
+      &quot;self_attn.q_proj&quot;,
+      &quot;self_attn.k_proj&quot;,
+      &quot;self_attn.v_proj&quot;,
+      &quot;self_attn.o_proj&quot;
+    ],
+    &quot;forward_mode&quot;: &quot;factorized&quot;,
+    &quot;geometry_step_mode&quot;: &quot;grouped&quot;,
+    &quot;expert_mutual_orthogonality&quot;: false,
+    &quot;expert_scale_mode&quot;: &quot;fixed_at_extraction&quot;,
+    &quot;strategy&quot;: &quot;direction_stability&quot;,
+    &quot;direction_stability&quot;: {
+      &quot;interval_steps&quot;: 125,
+      &quot;phase_offset_steps&quot;: 93,
+      &quot;score_threshold&quot;: 0.99,
+      &quot;required_consecutive_windows&quot;: 3,
+      &quot;min_spectral_gap_ratio&quot;: 0
+    },
+    &quot;step0_check&quot;: false,
+    &quot;threshold_tolerance&quot;: 0.000001,
+    &quot;find_unused_parameters&quot;: true
+  },
+  &quot;spectral_normalization&quot;: {
+    &quot;enabled&quot;: false
+  },
+  &quot;distributed&quot;: {
+    &quot;world_size&quot;: 4
+  },
+  &quot;data&quot;: {
+    &quot;manifest&quot;: &quot;inputs/dclm_pair_v1/manifest.json&quot;,
+    &quot;sampler&quot;: &quot;sequential&quot;
+  },
+  &quot;training&quot;: {
+    &quot;max_steps&quot;: 20,
+    &quot;micro_batch_size&quot;: 16,
+    &quot;grad_accum_steps&quot;: 2,
+    &quot;fail_on_nonfinite&quot;: true,
+    &quot;architecture_metrics&quot;: true
+  },
+  &quot;optimizer&quot;: {
+    &quot;name&quot;: &quot;adamw&quot;,
+    &quot;lr&quot;: 0.0003,
+    &quot;min_lr_ratio&quot;: 1,
+    &quot;warmup_steps&quot;: 1000,
+    &quot;schedule_steps&quot;: 2000,
+    &quot;weight_decay&quot;: 0.1,
+    &quot;beta1&quot;: 0.9,
+    &quot;beta2&quot;: 0.95,
+    &quot;eps&quot;: 1e-8,
+    &quot;grad_clip&quot;: 1
+  },
+  &quot;evaluation&quot;: {
+    &quot;batches&quot;: 2,
+    &quot;micro_batch_size&quot;: 1
+  },
+  &quot;spectral_monitor&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;interval&quot;: 100
+  }
+}</pre><h3>qwen06b_mid_split_experts</h3><pre class="codebody">{
+  &quot;run&quot;: {
+    &quot;setting&quot;: &quot;qwen06b_mid_split_experts&quot;,
+    &quot;out_dir&quot;: &quot;runs/qwen06b_mid_split_experts&quot;,
+    &quot;device&quot;: &quot;cuda&quot;,
+    &quot;dtype&quot;: &quot;bfloat16&quot;,
+    &quot;seed&quot;: 7,
+    &quot;backbone_checkpoint&quot;: null,
+    &quot;backbone_config&quot;: null,
+    &quot;log_every&quot;: 1,
+    &quot;eval_every&quot;: 20,
+    &quot;checkpoint_every&quot;: 20,
+    &quot;require_backbone_checkpoint&quot;: true
+  },
+  &quot;model&quot;: {
+    &quot;vocab_size&quot;: 151936,
+    &quot;max_seq_len&quot;: 2048,
+    &quot;hidden_size&quot;: 1024,
+    &quot;intermediate_size&quot;: 3072,
+    &quot;num_hidden_layers&quot;: 28,
+    &quot;num_attention_heads&quot;: 16,
+    &quot;num_key_value_heads&quot;: 8,
+    &quot;head_dim&quot;: 128,
+    &quot;rms_norm_eps&quot;: 0.000001,
+    &quot;rope_theta&quot;: 1000000,
+    &quot;initializer_range&quot;: 0.02,
+    &quot;attention_dropout&quot;: 0,
+    &quot;head_type&quot;: &quot;cosine&quot;,
+    &quot;cosine_eps&quot;: 1e-8,
+    &quot;alpha_init&quot;: 32,
+    &quot;split_attention&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;target_layers&quot;: [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      &quot;fusion&quot;: &quot;smooth_gate&quot;,
+      &quot;gamma_init&quot;: 0,
+      &quot;per_head_gate&quot;: false,
+      &quot;alpha_res&quot;: 1,
+      &quot;learnable_alpha_res&quot;: false
+    },
+    &quot;hier_qo_experts&quot;: {
+      &quot;enabled&quot;: true,
+      &quot;target_layers&quot;: [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      &quot;num_experts&quot;: 4,
+      &quot;rank&quot;: 8,
+      &quot;router_mode&quot;: &quot;annealed_gate&quot;,
+      &quot;top_k&quot;: 1,
+      &quot;temperature_start&quot;: 2,
+      &quot;temperature_end&quot;: 0.5,
+      &quot;anneal_steps&quot;: 1000,
+      &quot;hard_after_steps&quot;: 1000,
+      &quot;ortho_loss_weight&quot;: 0.0001,
+      &quot;load_balance_weight&quot;: 0.01,
+      &quot;full_probe_rank&quot;: 4,
+      &quot;random_seed&quot;: 1729
+    }
+  },
+  &quot;rankone&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;target_layers&quot;: [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    &quot;target_suffixes&quot;: [
+      &quot;self_attn.q_proj&quot;,
+      &quot;self_attn.k_proj&quot;,
+      &quot;self_attn.v_proj&quot;,
+      &quot;self_attn.o_proj&quot;
+    ],
+    &quot;forward_mode&quot;: &quot;factorized&quot;,
+    &quot;geometry_step_mode&quot;: &quot;grouped&quot;,
+    &quot;expert_mutual_orthogonality&quot;: false,
+    &quot;expert_scale_mode&quot;: &quot;fixed_at_extraction&quot;,
+    &quot;strategy&quot;: &quot;direction_stability&quot;,
+    &quot;direction_stability&quot;: {
+      &quot;interval_steps&quot;: 125,
+      &quot;phase_offset_steps&quot;: 93,
+      &quot;score_threshold&quot;: 0.99,
+      &quot;required_consecutive_windows&quot;: 3,
+      &quot;min_spectral_gap_ratio&quot;: 0
+    },
+    &quot;step0_check&quot;: false,
+    &quot;threshold_tolerance&quot;: 0.000001,
+    &quot;find_unused_parameters&quot;: true
+  },
+  &quot;spectral_normalization&quot;: {
+    &quot;enabled&quot;: false
+  },
+  &quot;distributed&quot;: {
+    &quot;world_size&quot;: 4
+  },
+  &quot;data&quot;: {
+    &quot;manifest&quot;: &quot;inputs/fineweb_qwen3/manifest.json&quot;,
+    &quot;sampler&quot;: &quot;sequential&quot;
+  },
+  &quot;training&quot;: {
+    &quot;max_steps&quot;: 20,
+    &quot;micro_batch_size&quot;: 1,
+    &quot;grad_accum_steps&quot;: 1,
+    &quot;fail_on_nonfinite&quot;: true,
+    &quot;architecture_metrics&quot;: true
+  },
+  &quot;optimizer&quot;: {
+    &quot;name&quot;: &quot;adamw&quot;,
+    &quot;lr&quot;: 0.00025,
+    &quot;min_lr_ratio&quot;: 0.1,
+    &quot;warmup_steps&quot;: 2000,
+    &quot;schedule_steps&quot;: 381470,
+    &quot;weight_decay&quot;: 0.1,
+    &quot;beta1&quot;: 0.9,
+    &quot;beta2&quot;: 0.95,
+    &quot;eps&quot;: 1e-8,
+    &quot;grad_clip&quot;: 1
+  },
+  &quot;evaluation&quot;: {
+    &quot;batches&quot;: 2,
+    &quot;micro_batch_size&quot;: 1
+  },
+  &quot;spectral_monitor&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;interval&quot;: 100
+  }
+}</pre></details></section><section id="checks"><h2>七项验收与设备端回执</h2><p>本版按要求只写代码。本机未执行模型、单元测试或冒烟训练。可在后续设备生成结果后选择 JSON 与日志，本页会读取文件并更新表格和曲线。</p><div class="table-wrap"><table><thead><tr><th>验收项</th><th>判据</th><th>回执</th></tr></thead><tbody><tr><td>向后兼容与拆分等价</td><td>FP32 各拆分模式最大绝对误差及相对 L2 均 &lt; 1e−5；关闭开关逐项比对上游；γ=0 比对整模型 logits。</td><td><span class="status" id="st1">待运行</span></td></tr><tr><td>动态抽取与 DDP 重建</td><td>小模型 rank 0 → 1 → 4，重接 Adam 状态，检查有限梯度、双边泄漏 &lt; 1e−5、两进程有效权重哈希。</td><td><span class="status" id="st2">待运行</span></td></tr><tr><td>因果掩码与共享 KV</td><td>修改未来 token，检查已经给定的前缀 logits 误差 &lt; 1e−6；分别覆盖共享池、层级叶与路由对照。</td><td><span class="status" id="st3">待运行</span></td></tr><tr><td>梯度隔离与正交代价</td><td>Top-1 任务损失下，未选叶梯度为零；在有信号的非零叶和门控状态检查各支梯度，再单独测量正交代价能否降低重合度。</td><td><span class="status" id="st4">待运行</span></td></tr><tr><td>检查点与一步续训</td><td>从已有 rank 恢复模型、优化器、调度器与随机数状态；比较 logits、下一次更新后的参数以及有效哈希。</td><td><span class="status" id="st5">待运行</span></td></tr><tr><td>四配置参数账本</td><td>完整维度的 meta 模型枚举参数。核对 tied head 去重、FFN Top-2、Q/O 软/硬路由、共享 KV 的参数差。</td><td><span class="status" id="st6">待运行</span></td></tr><tr><td>两套 A0 各 20 步 BF16</td><td>保留八层、1024 宽、完整词表与所有专家，在固定短随机 token 批次上训练；第 5 步做受控抽取并记录 loss、erank、重合度、显存和同步耗时。</td><td><span class="status" id="st7">待运行</span></td></tr></tbody></table></div><div class="canvas"><h3>在目标设备生成回执</h3><p>在副本根目录，使用已安装 PyTorch、NumPy、TensorBoard 的环境。第 2 项需要 Gloo，第 7 项需要支持 BF16 且能容纳完整 A0 优化器状态的 CUDA 设备。该命令仅运行七项验收，写入一个新目录。</p><pre class="codebody">python verify_architecture.py --out audit/receipt</pre><div class="rowwrap"><label class="upload">选择 audit_results.json<input id="receipt" type="file" accept=".json,application/json" class="sr-only"></label><label class="upload">选择 audit.log<input id="logfile" type="file" accept=".log,.txt" class="sr-only"></label><span class="muted" id="receiptMsg" role="status">当前没有设备端回执。</span></div><div id="charts"><p class="keyfact">loss、K 有效秩、叶重合度与显存 / 步耗时均待实测。没有叶的模式不会生成叶重合度。</p></div><details><summary>第 6 项设备端账本</summary><div class="table-wrap"><table><thead><tr><th>模板</th><th>总参</th><th>软路由</th><th>硬路由</th><th>Attention</th><th>新增</th></tr></thead><tbody id="realLedger"></tbody></table></div></details><details><summary>完整误差、用时与日志</summary><pre class="receiptout" id="raw">尚无 audit_results.json</pre><pre class="receiptout" id="rawLog">尚无 audit.log</pre></details></div><h3>判断合理性时要区分的三个作用</h3><div class="table-wrap"><table><thead><tr><th>设计判断</th><th>需要观察什么</th></tr></thead><tbody><tr><td>两个 Softmax 是否值得额外计算？</td><td>在同一骨干、相同目标层与相同权重初始化下比较单路与双路，记录有效 token 对齐的验证 NLL 和实际步耗时。矩阵分解的代数等价只保证投影相加。</td></tr><tr><td>共享 KV 是否限制残差检索？</td><td>拆开对照共享池与层级叶。K 的谱由数据决定，记录 erank、Top-1 能量和首位置吸收的注意力质量，再对照任务损失。当前共享只覆盖同一前向内的层间张量。</td></tr><tr><td>叶是否学到可复用的分工？</td><td>在相同参数预算下比较学习路由、固定随机、oracle 和仅末层读出；监控负载熵与重合度。正交度只能说明参数几何。γ=0 且 B=0 时部分任务梯度可暂时为零，运行回执需区分初始与已学习状态。</td></tr></tbody></table></div><p class="keyfact">Research_System 的 11 月 28 日记录将合学问题定位在跨文本的预测是否受益，此处实现双路与专家仅提供可检验的候选。复用依据为 11 月 11 日 A0 协议 §2–3、11 月 28 日小模型组会稿，以及本页已核验的 PPU 源码快照。</p></section><p class="foot">离线架构审查 · C:/Users/SHD_dxy/Downloads/rankone_split_attn_v1/architecture_impl_audit.html</p></main><noscript><div class="nojs">启用 JavaScript 可以切换张量图并载入设备回执。</div></noscript><script>const DATA={"graph":[{"label":"原始 Rank-One","desc":"Q、K、V 各自在投影内部合回 common 与 residual。注意力层只对一套分数做因果 Softmax。图中用 A0 头宽展示同一注意力算子，学长的 28 层模型使用普通 SwiGLU。","nodes":[{"x":0,"y":0,"title":"输入与层归一化","dim":"X [B,S,1024]","sym":["model.py","DecoderLayer.forward"],"note":"前置 RMSNorm 后将同一张量交给 Q/K/V。","t":"base"},{"x":1,"y":0,"title":"Q / K / V 有效投影","dim":"Q 2048 · K/V 各 1024","sym":["rankone.py","RankOneLinear.forward"],"note":"每一张投影都返回 common + residual，bias 只加一次。","t":"base"},{"x":2,"y":0,"title":"QK-RMSNorm + RoPE","dim":"Q [B,16,S,128] · K [B,8,S,128]","sym":["model.py","GroupedQueryAttention.forward"],"note":"V 只重排维度。每两组 Q 头共享一个 KV 头。","t":"base"},{"x":2,"y":1,"title":"一张因果 Softmax","dim":"概念权重 [B,16,S,S]","sym":["model.py","GroupedQueryAttention.forward"],"note":"按每个 head、每个 query 跨可见 key 归一化。SDPA 可融合计算，并不要求显式保存 S² 张量。","t":"common"},{"x":1,"y":1,"title":"按权重汇总 V","dim":"Z [B,16,S,128]","sym":["model.py","GroupedQueryAttention.forward"],"note":"一张注意力图决定每个 token 读取的内容。","t":"base"},{"x":0,"y":1,"title":"O 投影 · 残差连接","dim":"[B,S,2048] → [B,S,1024]","sym":["model.py","GroupedQueryAttention.forward"],"note":"所有头拼接再过输出投影，随后加回层输入。","t":"base"},{"x":0,"y":2,"title":"前馈层","dim":"[B,S,1024] → [B,S,1024]","sym":["model.py","DecoderLayer.forward"],"note":"A0 使用独立的 Top-2 MoE。学长的 0.6B 使用 dense SwiGLU。","t":"base"},{"x":1,"y":2,"title":"词表读出","dim":"logits [B,S,151936]","sym":["model.py","Qwen3LM.output_logits"],"note":"经过最后一层归一化，共用输入嵌入权重。A0 点积头，0.6B 本实验配置余弦头。","t":"base"}],"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]},{"label":"A · 双路 Softmax","desc":"A0 的 L2–L5 使用两套检索。每条支路内，Q 与 K 各自做 QK-RMSNorm 和 RoPE。平滑接管还保留原始单路结果，因此激活后一个目标层最多调用三次 SDPA。","nodes":[{"x":1,"y":0,"title":"Q/K/V 每张投影拆成两支","dim":"X [B,S,1024] → Q 2048 · K/V 1024","sym":["rankone.py","RankOneLinear.forward_split"],"note":"common = xV diag(s) Uᵀ，residual 保持上游正交定义。下面两条侧路各自形成一个分布。","t":"base"},{"x":0,"y":1,"title":"Common 方向","dim":"Q [B,16,S,128] · KV [B,8,S,128]","sym":["model.py","Qwen3Attention.make_kv"],"note":"Kc 归一化并旋转，Vc 保留原幅度；Qc 在 attend 内归一化并旋转。","t":"common"},{"x":1,"y":1,"title":"原始 Q / K / V","dim":"Q 16 头 · KV 8 头","sym":["model.py","Qwen3Attention.forward"],"note":"平滑模式保存原单路结果 z_orig，避免将两条新支路相加当成原函数。","t":"base"},{"x":2,"y":1,"title":"Residual 方向","dim":"Q [B,16,S,128] · KV [B,8,S,128]","sym":["model.py","Qwen3Attention.make_kv"],"note":"残差幅度可单独缩放。alpha_res 决定值汇总后的相对权重。","t":"res"},{"x":0,"y":2,"title":"因果 Softmax C","dim":"Zc [B,16,S,128]","sym":["model.py","Qwen3Attention.attend"],"note":"用 Qc 对 Kc 的分数加权 Vc；当 V 的提取秩为零，此支严格无值贡献，跳过。","t":"common"},{"x":1,"y":2,"title":"原始因果 Softmax","dim":"Zorig [B,16,S,128]","sym":["model.py","Qwen3Attention.attend"],"note":"在原支与新支完全等价时复用计算。","t":"base"},{"x":2,"y":2,"title":"因果 Softmax R","dim":"Zr [B,16,S,128]","sym":["model.py","Qwen3Attention.attend"],"note":"与 common 路使用同一个因果边界，各自归一化。","t":"res"},{"x":1,"y":3,"title":"融合与共享 O","dim":"[B,S,2048] → [B,S,1024]","sym":["model.py","Qwen3Attention.forward"],"note":"Zsplit=Zc+αZr。smooth_gate 输出 Zorig+γ(Zsplit−Zorig)，γ 初始 0；direct 直接使用 Zsplit。","t":"base"},{"x":1,"y":4,"title":"进入原 A0 前馈层","dim":"8 个宽 1536 的叶 · 每 token 选 2","sym":["a0_moe.py","A0MoE.forward"],"note":"两个 Softmax 改变检索位置。原生 FFN 的专家和偏置更新保留。","t":"base"}],"edges":[[0,1],[0,2],[0,3],[1,4],[2,5],[3,6],[4,7],[5,7],[6,7],[7,8]]},{"label":"B · 共享 KV 与 Q/O 专家","desc":"L3 从该层注意力输入生产 K/V，L4–L7 复用这一前向过程中的同一份张量。四个 Consumer 仍有各自的 Q、O、路由器和四对 Q/O 叶增量。","nodes":[{"x":0,"y":0,"title":"L0–L3 · Producer","dim":"输入流 [B,S,1024]","sym":["model.py","Qwen3LM.hidden_states"],"note":"L0–L2 保留自己的注意力；L3 同时处理自身注意力并创建下游读取的 KV。","t":"base"},{"x":1,"y":0,"title":"L3 · 共享 K/V 池","dim":"每支 K、V 各 [B,8,S,128]","sym":["model.py","Qwen3Attention.make_kv"],"note":"生产者统一计算 K 的 RMSNorm 与 RoPE。训练时保留对 Producer 的反传。跨层复用与跨自回归解码步缓存是不同接口。","t":"common"},{"x":2,"y":0,"title":"L4–L7 · Consumer","dim":"每层 X [B,S,1024]","sym":["model.py","Qwen3Attention.forward"],"note":"消费者的 Q/O 属于本层。每层的 K/V 来自 L3，不重新施加 RoPE。","t":"base"},{"x":0,"y":1,"title":"Common 读取","dim":"Zc [B,16,S,128]","sym":["model.py","Qwen3Attention.attend"],"note":"本层 Qc 读取共享 Kc/Vc，按因果掩码取值。","t":"common"},{"x":1,"y":1,"title":"共享根 + 已选 Q 叶","dim":"Qr + Σ gₑΔQₑ(X) · [B,S,2048]","sym":["model.py","Qwen3Attention.forward"],"note":"残差查询先加叶增量，再做 Q-RMSNorm、RoPE 与 SDPA。共用一套 Residual Softmax。","t":"res"},{"x":2,"y":1,"title":"本层 8 维路由","dim":"[B,S,1024] → [B,S,8] → [B,S,4]","sym":["split_experts.py","TokenRouter.forward"],"note":"同一个 token 的同一组权重同时控制 Q 叶与 O 叶，训练期从 soft 混合退火为 Top-k。","t":"leaf"},{"x":1,"y":2,"title":"Residual 读取共享池","dim":"Zr [B,16,S,128]","sym":["model.py","Qwen3Attention.attend"],"note":"Qr 读取共享 Kr/Vr。共同访问同一个缓存并不强制其特征有效秩变高。","t":"res"},{"x":2,"y":2,"title":"同一路由的 O 叶写回","dim":"ΔOₑ : 2048 → 8 → 1024","sym":["split_experts.py","HierQOExperts.mix"],"note":"叶 O 只读残差支的融合权重对应输入。直接融合用 αZr，平滑融合另乘 γ。","t":"leaf"},{"x":0,"y":3,"title":"主干 O + 叶 O","dim":"[B,S,1024]","sym":["model.py","Qwen3Attention.forward"],"note":"主干 O 读融合后的头输出，选中的叶 O 额外写入残差流。","t":"base"},{"x":1,"y":3,"title":"原生 Top-2 MLP","dim":"FFN 输出 [B,S,1024]","sym":["a0_moe.py","A0MoE.forward"],"note":"A0 的前馈路由与本页的注意力 Q/O 路由拥有独立参数和选择规则。","t":"base"}],"edges":[[0,1],[1,3],[1,6],[2,5],[2,4],[5,4],[4,6],[5,7],[6,7],[3,8],[6,8],[7,8],[8,9]]}],"sources":{"model.py":{"DecoderLayer.forward":{"start":346,"end":348,"text":"    def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor, ctx=None) -> torch.Tensor:\n        x = x + self.self_attn(self.input_layernorm(x), cos, sin, ctx)\n        return x + self.mlp(self.post_attention_layernorm(x))"},"GroupedQueryAttention.forward":{"start":99,"end":120,"text":"    def forward(self, x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:\n        batch, length, _ = x.shape\n        q = self.q_proj(x).view(batch, length, self.cfg.num_attention_heads, self.cfg.head_dim)\n        k = self.k_proj(x).view(batch, length, self.cfg.num_key_value_heads, self.cfg.head_dim)\n        v = self.v_proj(x).view(batch, length, self.cfg.num_key_value_heads, self.cfg.head_dim)\n        q = self.q_norm(q).transpose(1, 2)\n        k = self.k_norm(k).transpose(1, 2)\n        v = v.transpose(1, 2)\n        cos4, sin4 = cos[None, None], sin[None, None]\n        q = q * cos4 + _rotate_half(q) * sin4\n        k = k * cos4 + _rotate_half(k) * sin4\n        dropout = self.cfg.attention_dropout if self.training else 0.0\n        try:\n            y = F.scaled_dot_product_attention(q, k, v, dropout_p=dropout, is_causal=True, enable_gqa=True)\n        except TypeError:\n            repeats = self.cfg.num_attention_heads // self.cfg.num_key_value_heads\n            y = F.scaled_dot_product_attention(\n                q, k.repeat_interleave(repeats, 1), v.repeat_interleave(repeats, 1),\n                dropout_p=dropout, is_causal=True,\n            )\n        y = y.transpose(1, 2).contiguous().view(batch, length, -1)\n        return self.o_proj(y)"},"Qwen3LM.output_logits":{"start":431,"end":441,"text":"    def output_logits(self, hidden: torch.Tensor) -> torch.Tensor:\n        if self.cfg.head_type == \"dot\":\n            return F.linear(hidden, self.lm_head_weight)\n        h32 = hidden.float()\n        e32 = self.lm_head_weight.float()\n        h_unit = h32 * h32.norm(dim=-1, keepdim=True).clamp_min(self.cfg.cosine_eps).reciprocal()\n        e_unit = e32 * e32.norm(dim=-1, keepdim=True).clamp_min(self.cfg.cosine_eps).reciprocal()\n        # Keep norm gradients, then use the active autocast dtype for the vocabulary GEMM.\n        compute_dtype = hidden.dtype\n        similarity = F.linear(h_unit.to(compute_dtype), e_unit.to(compute_dtype))\n        return similarity * self.log_alpha.float().exp().to(compute_dtype)"},"Qwen3Attention.make_kv":{"start":179,"end":203,"text":"    def make_kv(self, x, cos, sin):\n        \"\"\"Normalize and rotate at the owner layer. Consumers reuse these exact tensors.\"\"\"\n        n = self.cfg.num_key_value_heads\n        def pair(k, v):\n            return self.positioned(k, self.k_norm, n, cos, sin), self.heads(v, n)\n\n        need_split = self.split or self.produce_split\n        need_base = not self.split or self.fusion == \"smooth_gate\" or self.produce_base\n        kv = {\"source\": self.layer_id, \"has_rank\": False, \"common\": None}\n        if need_split:\n            if not all(hasattr(p, \"forward_split\") for p in (self.k_proj, self.v_proj)):\n                raise ValueError(f\"split K/V require RankOneLinear at producer layer {self.layer_id}\")\n            kc, kr = self.k_proj.forward_split(x)\n            vc, vr = self.v_proj.forward_split(x)\n            kv[\"has_rank\"] = bool(self.k_proj.rank or self.v_proj.rank)\n            kv[\"residual\"] = pair(self.scale_input(kr), self.scale_input(vr))\n            if self.v_proj.rank:\n                kv[\"common\"] = pair(kc, vc)\n            if need_base and not kv[\"has_rank\"]:\n                kv[\"base\"] = (kv[\"residual\"] if self.input_scale == 1.0 and not hasattr(self, \"log_input_scale\")\n                              else pair(kr, vr))\n        if need_base and \"base\" not in kv:\n            # Preserve original floating-point operation order for zero-gate takeover.\n            kv[\"base\"] = pair(self.k_proj(x), self.v_proj(x))\n        return kv"},"Qwen3Attention.forward":{"start":223,"end":304,"text":"    def forward(self, x, cos, sin, ctx=None):\n        if ctx is None:\n            if not getattr(self, \"split\", False) and getattr(self, \"experts\", None) is None and not getattr(self, \"consumer\", False):\n                return super().forward(x, cos, sin)\n            if self.consumer:\n                raise ValueError(\"a shared-KV consumer needs the producer context from Qwen3LM.forward\")\n            if self.experts is not None and self.experts.router.mode in {\"oracle\", \"random_fixed\"}:\n                raise ValueError(\"external/token-ID routing needs the context from Qwen3LM.forward\")\n            ctx = Qwen3LM._context(None, 0, None, False, False)\n        observe = ctx[\"monitor\"] and (self.split or self.experts is not None or self.is_producer\n                                     or self.consumer or self.layer_id == self.cfg.num_hidden_layers // 2)\n        if not (self.split or self.experts is not None or self.is_producer or self.consumer or observe):\n            return super().forward(x, cos, sin)\n        kv = ctx[\"pool\"] if self.consumer else self.make_kv(x, cos, sin)\n        if self.is_producer:\n            ctx[\"pool\"] = kv\n        trace = {} if observe else None\n        routing = None\n        if self.experts is not None:\n            routing = route_experts(self.experts, x, ctx, trace)\n        def query_delta(q):\n            if routing is None:\n                return q\n            return q + self.experts.mix(x, self.experts.q_leaves, *routing)\n\n        if self.split:\n            if not hasattr(self.q_proj, \"forward_split\"):\n                raise ValueError(f\"split Q requires RankOneLinear at layer {self.layer_id}\")\n            qc, qr = self.q_proj.forward_split(x)\n            no_rank = not (self.q_proj.rank or kv[\"has_rank\"])\n            native_scale = self.input_scale == 1.0 and not hasattr(self, \"log_input_scale\")\n            unit_alpha = not isinstance(self.alpha_res, nn.Parameter) and self.alpha_res == 1.0\n            same_paths = no_rank and routing is None and native_scale and unit_alpha\n            if self.fusion == \"smooth_gate\" and not same_paths:\n                original_q = qr if self.q_proj.rank == 0 else self.q_proj(x)\n                original = self.attend(original_q, kv[\"base\"], cos, sin, trace, \"original\")\n            # With attention dropout, the extra paths must not advance the legacy\n            # RNG stream beyond the original draw in a zero-gate smooth takeover.\n            isolate_dropout = self.fusion == \"smooth_gate\" and not same_paths and self.training and self.cfg.attention_dropout > 0\n            devices = [x.device.index] if x.device.type == \"cuda\" else []\n            rng = torch.random.fork_rng(devices=devices) if isolate_dropout else nullcontext()\n            with rng:\n                zr = self.attend(query_delta(self.scale_input(qr)), kv[\"residual\"], cos, sin, trace, \"residual\")\n                zsplit = zr if unit_alpha else self.alpha_res * zr\n                leaf_input = zsplit\n                if kv[\"common\"] is not None:\n                    zc = self.attend(qc, kv[\"common\"], cos, sin, trace, \"common\")\n                    zsplit = zc + zsplit\n            z = zsplit\n            if self.fusion == \"smooth_gate\":\n                gamma = self.gamma.reshape(1, -1, 1, 1).to(z.dtype)\n                if same_paths:\n                    # A defined zero derivative at rank zero also participates in DDP.\n                    z = z + gamma * torch.zeros_like(z[:, :, :1, :1])\n                else:\n                    z = original + gamma * (zsplit - original)\n                if routing is not None:\n                    leaf_input = gamma * leaf_input\n        else:\n            z = self.attend(query_delta(self.q_proj(x)), kv[\"base\"], cos, sin, trace, \"original\")\n            leaf_input = z\n        out = self.o_proj(self.merge_heads(z))\n        if routing is not None:\n            out = out + self.experts.mix(self.merge_heads(leaf_input), self.experts.o_leaves, *routing)\n        if observe:\n            trace[\"kv_source_layer\"] = kv[\"source\"]\n            trace[\"common_active\"] = self.split and kv[\"common\"] is not None\n            branch = \"base\" if \"base\" in kv else \"residual\"\n            stats = kv.setdefault(\"sampled_key_stats\", {})\n            if branch not in stats:\n                stats[branch] = cache_metrics(kv[branch][0])\n            trace.update(stats[branch])\n            trace[\"k_cache_branch\"] = branch\n            if self.split and kv[\"common\"] is not None:\n                if \"common\" not in stats:\n                    stats[\"common\"] = cache_metrics(kv[\"common\"][0])\n                trace[\"common_k\"] = stats[\"common\"]\n            if hasattr(self, \"gamma\"):\n                trace[\"gamma\"] = float(self.gamma.detach().mean())\n                trace[\"gamma_values\"] = self.gamma.detach().reshape(-1).tolist()\n            ctx[\"layers\"][str(self.layer_id)] = trace\n        return out"},"Qwen3Attention.attend":{"start":205,"end":217,"text":"    def attend(self, q, kv, cos, sin, trace, branch):\n        n = self.cfg.num_attention_heads\n        q = self.positioned(q, self.q_norm, n, cos, sin)\n        k, v = kv\n        if trace is not None:\n            trace[branch] = position_metrics(q, k)\n        dropout = self.cfg.attention_dropout if self.training else 0.0\n        try:\n            return F.scaled_dot_product_attention(q, k, v, dropout_p=dropout, is_causal=True, enable_gqa=True)\n        except TypeError:\n            repeats = n // self.cfg.num_key_value_heads\n            return F.scaled_dot_product_attention(q, k.repeat_interleave(repeats, 1),\n                v.repeat_interleave(repeats, 1), dropout_p=dropout, is_causal=True)"},"Qwen3LM.hidden_states":{"start":418,"end":429,"text":"    def hidden_states(self, input_ids: torch.Tensor, *, step=0, family_id=None, ctx=None) -> torch.Tensor:\n        if input_ids.shape[1] > self.cfg.max_seq_len:\n            raise ValueError(\"input exceeds max_seq_len\")\n        if ctx is None and self.architecture_enabled:\n            ctx = self._context(input_ids, step, family_id, False, False)\n        x = self.embed_tokens(input_ids)\n        cos, sin = _rope(input_ids.shape[1], self.cfg.head_dim, self.cfg.rope_theta, x.device, x.dtype)\n        for layer in self.layers:\n            x = layer(x, cos, sin, ctx)\n        if self.readout:\n            x = self.adapt_readout(x, ctx)\n        return self.norm(x)"}},"rankone.py":{"RankOneLinear.forward":{"start":199,"end":225,"text":"    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        if self.rank == 0:\n            return F.linear(x, self.residual, self.bias)\n        if not self.expert_mutual_orthogonality:\n            y = F.linear(x, self.residual)\n            y = y + ((x @ self.v) * self.scales()) @ self.u.transpose(0, 1)\n            return y if self.bias is None else y + self.bias\n        if self.forward_mode == \"materialized\":\n            return F.linear(x, self.effective_weight(), self.bias)\n        # Algebraically identical to F.linear(x, effective_weight()). Keeping every\n        # U/V/R dependency in the graph avoids materializing a projected full matrix.\n        xv = x @ self.v\n        rt_u = self.residual.transpose(0, 1) @ self.u\n        rv = self.residual @ self.v\n        core = self.u.transpose(0, 1) @ rv\n        y = F.linear(x, self.residual)\n        if self.forward_mode == \"combined_factorized\":\n            u_coefficients = -(x @ rt_u) + xv @ core.transpose(0, 1) + xv * self.scales()\n            y = y - xv @ rv.transpose(0, 1) + u_coefficients @ self.u.transpose(0, 1)\n            return y if self.bias is None else y + self.bias\n        if self.forward_mode != \"factorized\":\n            raise ValueError(f\"unknown rank-one forward mode: {self.forward_mode}\")\n        y = y - (x @ rt_u) @ self.u.transpose(0, 1)\n        y = y - xv @ rv.transpose(0, 1)\n        y = y + (xv @ core.transpose(0, 1)) @ self.u.transpose(0, 1)\n        y = y + (xv * self.scales()) @ self.u.transpose(0, 1)\n        return y if self.bias is None else y + self.bias"},"RankOneLinear.forward_split":{"start":227,"end":249,"text":"    def forward_split(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:\n        \"\"\"Return common and residual activations. Only the residual owns the bias.\"\"\"\n        if self.rank == 0:\n            residual = F.linear(x, self.residual, self.bias)\n            return residual * 0.0, residual  # zero gradient even for a common-only probe\n        xv = x @ self.v\n        common = (xv * self.scales()) @ self.u.T\n        if not self.expert_mutual_orthogonality:\n            # GeometryAdamW already maintains R outside the two column spans.\n            residual = F.linear(x, self.residual)\n        else:\n            if self.forward_mode not in {\"materialized\", \"factorized\", \"combined_factorized\"}:\n                raise ValueError(f\"unknown rank-one forward mode: {self.forward_mode}\")\n            # x (I - VV') R' (I - UU'), without building either projector or\n            # a dense effective weight. Distribute products as in forward().\n            rt_u = self.residual.T @ self.u\n            rv = self.residual @ self.v\n            core = self.u.T @ rv\n            residual = F.linear(x, self.residual) - (x @ rt_u) @ self.u.T\n            residual = residual - xv @ rv.T + (xv @ core.T) @ self.u.T\n        if self.bias is not None:\n            residual = residual + self.bias\n        return common, residual"}},"a0_moe.py":{"A0MoE.forward":{"start":25,"end":44,"text":"    def forward(self, x):\n        flat = x.reshape(-1, x.size(-1))\n        probs = self.router(flat).float().softmax(dim=-1)\n        chosen = (probs + self.load_bias).topk(self.top_k, dim=-1).indices\n        weights = probs.gather(1, chosen)\n        weights = weights / weights.sum(dim=-1, keepdim=True)\n        if self.training and torch.is_grad_enabled():\n            with torch.no_grad():\n                if self._local_hits is None:\n                    self._local_hits = torch.zeros_like(self.load_bias, dtype=torch.long)\n                ids = chosen.reshape(-1)\n                self._local_hits.scatter_add_(0, ids, torch.ones_like(ids))\n        output = torch.zeros_like(flat)\n        for index, expert in enumerate(self.experts):\n            tokens, slots = torch.where(chosen == index)\n            if tokens.numel():\n                y = expert(flat.index_select(0, tokens))\n                y = y * weights[tokens, slots, None].to(y.dtype)\n                output.index_add_(0, tokens, y.to(output.dtype))\n        return output.view_as(x)"}},"split_experts.py":{"TokenRouter.forward":{"start":81,"end":122,"text":"    def forward(self, x, input_ids, family_id, step):\n        b, s, _ = x.shape\n        if self.mode in {\"oracle\", \"random_fixed\"}:\n            if self.mode == \"oracle\":\n                if family_id is None:\n                    raise ValueError(\"oracle routing requires a causal external family_id [B] or [B,S]\")\n                ids = torch.as_tensor(family_id, device=x.device)\n                if ids.shape == (b,):\n                    ids = ids[:, None].expand(b, s)\n                if ids.shape != (b, s) or ids.is_floating_point():\n                    raise ValueError(\"family_id must contain integer labels of shape [B] or [B,S]\")\n            else:\n                # A deterministic token-to-expert map, shared by all workers.\n                # Hashing works for B=1 and never looks at the suffix.\n                ids = (input_ids.long() ^ self.seed) % 2147483647\n                ids = ((ids ^ (ids >> 16)) * 73244475) % 2147483647\n                ids = ((ids ^ (ids >> 16)) * 73244475) % 2147483647 % self.count\n            weights = F.one_hot(ids.long(), self.count).float()\n            return weights, weights.bool(), weights.new_zeros(())\n\n        # Ignore BOS content explicitly. Each remaining row sees its own causal state.\n        features = torch.cat((torch.zeros_like(x[:, :1]), x[:, 1:]), dim=1)\n        frac = min(max(float(step) / max(1, self.anneal_steps), 0.0), 1.0)\n        temperature = self.t_start * (self.t_end / self.t_start) ** frac\n        logits = self.up(torch.tanh(self.down(features))).float()\n        probabilities = (logits / temperature).softmax(-1)\n        top = probabilities.topk(self.top_k, dim=-1).indices\n        selected = torch.zeros_like(probabilities, dtype=torch.bool).scatter_(-1, top, True)\n        p = probabilities[:, 1:]\n        if p.numel():\n            load = selected[:, 1:].float().mean((0, 1)) / self.top_k\n            balance = self.count * (load.detach() * p.mean((0, 1))).sum()\n        else:\n            balance = probabilities.sum() * 0.0\n        if step \u003c self.hard_after:\n            return probabilities, None, balance\n        selected_prob = probabilities * selected\n        hard = selected_prob / selected_prob.sum(-1, keepdim=True)\n        # Forward: only top-k weights. Backward: selected paths have router\n        # gradients even when k=1 (a normalized singleton is otherwise constant).\n        weights = hard.detach() + (probabilities - probabilities.detach()) * selected\n        return weights, selected, balance"},"HierQOExperts.mix":{"start":138,"end":159,"text":"    def mix(x, leaves, weights, selected):\n        \"\"\"Execute each hard expert on its selected token rows, including empty slices.\"\"\"\n        flat = x.reshape(-1, x.shape[-1])\n        weights = weights.flatten(0, 1)\n        if selected is None:\n            result = None\n            for i, leaf in enumerate(leaves):\n                delta = leaf(flat)\n                term = delta * weights[:, i:i+1].to(delta.dtype)\n                result = term if result is None else result + term\n        else:\n            chosen = selected.flatten(0, 1)\n            result = None\n            for i, leaf in enumerate(leaves):\n                rows = chosen[:, i].nonzero(as_tuple=True)[0]\n                delta = leaf(flat.index_select(0, rows))\n                delta = delta * weights[rows, i:i+1].to(delta.dtype)\n                if result is None:\n                    result = delta.new_zeros((flat.shape[0], delta.shape[1]))\n                # Empty matmuls stay in autograd with exactly zero gradients.\n                result = result.index_add(0, rows, delta)\n        return result.view(*x.shape[:2], -1)"}}}};
+const $=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg";
+const graphs=DATA.graph, sources=DATA.sources, palette={base:["#f3f6f0","#87a394"],common:["#e2f0e5","#69a47b"],res:["#e1eff2","#65a0b0"],leaf:["#f9ecd7","#c19658"]};
+function el(t,attrs={},value){const e=document.createElementNS(ns,t);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(value!==undefined)e.textContent=value;return e}
+function element(t,txt){const n=document.createElement(t);if(txt!==undefined)n.textContent=txt;return n}
+function info(pair){const [file,name]=pair;return sources[file][name]}
+function reference(pair){return pair[0]+" · "+pair[1]+" · L"+info(pair).start}
+function showNode(n){$("selectedTitle").textContent=n.title;$("selectedDetail").textContent=n.note;$("selectedRef").textContent=reference(n.sym);$("selectedCode").textContent=info(n.sym).text}
+function renderGraph(idx){
+ const layout=graphs[idx],svg=$("diagram");svg.replaceChildren();
+ const w=960,cw=282,ch=78,row=124, x=n=>[166,480,794][n.x],y=n=>52+row*n.y;
+ const h=110+row*Math.max(...layout.nodes.map(n=>n.y));svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ svg.append(el("title",{},layout.label));const defs=el("defs"),marker=el("marker",{id:"arrow",viewBox:"0 0 8 8",refX:7,refY:4,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"});marker.append(el("path",{d:"M0,0 L8,4 L0,8 Z",fill:"#527470"}));defs.append(marker);svg.append(defs);
+ layout.edges.forEach(([a,b])=>{const u=layout.nodes[a],v=layout.nodes[b];let x1=x(u),y1=y(u),x2=x(v),y2=y(v),d;
+ if(u.y===v.y){const sign=Math.sign(x2-x1);x1+=sign*cw/2;x2-=sign*(cw/2+2);d="M"+x1+" "+y1+" L"+x2+" "+y2}
+ else{const sign=Math.sign(y2-y1);y1+=sign*ch/2;y2-=sign*(ch/2+2);const mid=(y1+y2)/2;
+ if(Math.abs(u.y-v.y)>1&&u.x===v.x&&layout.nodes.some(n=>n.x===u.x&&n.y>Math.min(u.y,v.y)&&n.y<Math.max(u.y,v.y))){const side=x1+cw/2+10;d="M"+x1+" "+y1+" v10 H"+side+" V"+(y2-10)+" H"+x2+" V"+y2}
+ else d="M"+x1+" "+y1+" C"+x1+" "+mid+" "+x2+" "+mid+" "+x2+" "+y2}
+ svg.append(el("path",{d,fill:"none",stroke:"#73958c","stroke-width":1.6,"marker-end":"url(#arrow)"}))});
+ layout.nodes.forEach(n=>{const xx=x(n),yy=y(n),c=palette[n.t],g=el("g",{class:"node",role:"button",tabindex:0,"aria-label":n.title+" "+n.dim});g.append(el("title",{},reference(n.sym)+" · "+n.note),el("rect",{x:xx-cw/2,y:yy-ch/2,width:cw,height:ch,rx:9,fill:c[0],stroke:c[1]}));
+ const ref=n.sym[0]+" · "+n.sym[1].split(".").pop()+" L"+info(n.sym).start;
+ [[-13,n.title,16,"#1a373b"],[9,n.dim,12.4,"#204c53"],[27,ref,11,"#557273"]].forEach(([dy,s,size,fill])=>g.append(el("text",{x:xx,y:yy+dy,"text-anchor":"middle","font-size":size,fill,"font-weight":size===16?650:400},s)));
+ g.onclick=()=>showNode(n);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showNode(n)}};svg.append(g)});
+ $("modeDesc").textContent=layout.desc;[...$("modes").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===idx)));showNode(layout.nodes[0])}
+graphs.forEach((g,i)=>{let b=element("button",g.label);b.type="button";b.onclick=()=>renderGraph(i);$("modes").append(b)});renderGraph(1);
+function fmt(v){return Number.isFinite(v)?v.toLocaleString("en-US"):"—"}
+function spark(rows,key,title,color){
+ let xy=rows.filter(v=>Number.isFinite(v[key])&&Number.isFinite(v.step));const card=element("div");card.className="card";card.append(element("strong",title));
+ if(xy.length===0){card.append(element("small","无该项观测"));return card}
+ let lo=Math.min(...xy.map(v=>v[key])),hi=Math.max(...xy.map(v=>v[key])),s0=xy[0].step,s1=xy[xy.length-1].step;
+ const svg=el("svg",{viewBox:"0 0 205 69",role:"img","aria-label":title});svg.append(el("line",{x1:6,x2:199,y1:60,y2:60,stroke:"#b9cbc2"}));
+ const pts=xy.map(v=>[7+190*(v.step-s0)/Math.max(1,s1-s0),58-45*(v[key]-lo)/Math.max(1e-12,hi-lo)]);
+ svg.append(el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":2}));card.append(svg,element("small","step "+s0+"–"+s1+" · "+xy[0][key].toPrecision(4)+" → "+xy.at(-1)[key].toPrecision(4)));return card}
+$("receipt").onchange=async e=>{
+ try{const file=e.target.files[0];if(!file)return;const d=JSON.parse(await file.text());
+ if(d.schema_version!==1||!Array.isArray(d.tests)||!Array.isArray(d.ledger)||!Array.isArray(d.smokes)||d.tests.some(r=>!Number.isInteger(r.id)||r.id<1||r.id>7||!["PASS","FAIL","NOT RUN"].includes(r.status)))throw Error("不匹配的验收回执");
+ for(let i=1;i<=7;i++){let t=d.tests.find(r=>r.id===i);$("st"+i).textContent=t?t.status:"待运行"}$("realLedger").replaceChildren();for(const row of d.ledger){const tr=element("tr");[row.name,fmt(row.trainable_total),fmt(row.active_soft_per_token),fmt(row.active_hard_per_token),Number(row.attention_pct).toFixed(2)+"%",Number(row.added_pct).toFixed(3)+"%"].forEach(s=>tr.append(element("td",s)));$("realLedger").append(tr)}
+ $("charts").replaceChildren();for(const run of d.smokes){$("charts").append(element("h3",run.name));const grid=element("div");grid.className="chartgrid";for(const [key,title,color] of [["lm_loss","合成批次 LM loss","#176a63"],["k_erank","抽样 K 有效秩","#267489"],["expert_overlap","有效 Q/O 叶重合度","#ad7836"]])grid.append(spark(run.steps,key,title,color));$("charts").append(grid)}
+ $("raw").textContent=JSON.stringify(d,null,2);$("receiptMsg").textContent="已载入 "+file.name+" · "+d.tests.filter(t=>t.status==="PASS").length+" 项通过。刷新恢复本次交付状态。"}catch(err){$("receiptMsg").textContent="读取失败 · "+err.message}}
+$("logfile").onchange=async e=>{const f=e.target.files[0];if(f)$("rawLog").textContent=await f.text()};</script></body></html>
