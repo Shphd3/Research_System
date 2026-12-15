@@ -17,3 +17,19 @@ AI 提议把起点分开。保护实验先对齐已经学过的模型。学习�
 
 - [冻结指纹](../../../../../../MoE_Router/experiments/1215_single_head/registered/approval.sha256) · [代码快照](../../../../../../MoE_Router/experiments/1215_single_head/registered/r1/code.sha256) · [预演](../../../../../../MoE_Router/experiments/1215_single_head/registered/r1/plan.txt)
 - 检查最近 100 个本人任务，提交前活跃数为零。本次作业 `pt-oyuz6zhy`，[提交回执](../../../../../../MoE_Router/experiments/1215_single_head/acp_receipts/submit-shead1215-r1-20261215T122913Z.json)。首次状态 STARTING。
+
+## 20 时 37 分　启动核验
+
+`pt-oyuz6zhy` 于北京时间 20:37:03 开始运行。等待调度 467 秒。[设备清单](../../../../../../MoE_Router/experiments/1215_single_head/r1/devices.csv) 确认为四张 RTX 5090，32,607 MiB。PyTorch 2.8.0+cu128。[GPU 工程检查](../../../../../../MoE_Router/experiments/1215_single_head/r1/smoke.log)通过。工程预热 4 步、3,584 个有效目标，末步 NTP 为 1.80686。断点恢复重放通过。分解内积误差 3.90 × 10⁻¹⁶。此处不评价科学效果。
+
+## 20 时 40 分　原方案止于开发
+
+`pt-oyuz6zhy` 20:40:20 结束。平台与执行根 DONE 均通过。原开发四个世界，从 0.0003、0.001、0.003 选 0.001。例外准确率分别为 31.0%、23.8%、57.1%、59.5%，0/4 通过。所有确认世界未启用。四块共享步长均选 0.3。已复核 64 个开发保存点和事件。原梯度表显示各定义下 Z 额外损伤大，O 的 X 高于同秩随机。Z 占绝大部分坐标，不能据此认定语义。
+
+[开发补充](../../experiments/12_attention_update_allocation/E02_single_head/dev_extension.md) 只补原四个世界的整块分支和延长混训诊断，保持 2.5% 例外占比。扩展方案在看到初版起点不足后决定，写完后先冻结。`ckpt_e02_onehead_dev_20261215_r1` 已通过 [资产检查](../../../../../assets/checks/2026-12-15_e02_single_head_r1.json)。如果掌握提高后冲突消失，优先解释学习过程。持续伤害若仍不足，不主张拆分有保护作用。
+
+## 20 时 41 分　同世界补测与资格边界
+
+[补测回执](../../../../../../MoE_Router/experiments/1215_single_head/acp_receipts/submit-shead1215-r2-20261215T124112Z.json) · [额外冻结指纹](../../../../../../MoE_Router/experiments/1215_single_head/registered/dev_extension.sha256) · [输入文件](../../../../../../MoE_Router/experiments/1215_single_head/inputs/resume.sha256)
+
+作业 `pt-ohwvezhz` 在首轮结束、核对活跃任务为零后提交。额外三段混训均为 640 步。原起点和延长起点全部复用原四个开发编号，均不触及确认集。事后诊断补充同职业梯度两侧的长度占比，检查额外损伤大是否仅因覆盖更多能量。此补充不改变主比较。
