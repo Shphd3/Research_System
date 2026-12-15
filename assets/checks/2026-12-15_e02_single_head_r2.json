@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-15T12:59:11.102774+00:00",
+  "context": {
+    "host": "app-110ebd7841a6480ebe272362b5d54844-6cd8b84d9b-qdml5",
+    "real_uid": 0,
+    "effective_uid": 0
+  },
+  "check_scope": "stat, one-byte file read, directory traversal/list and registered probes; no deserialization, full hashing, GPU, network or download",
+  "catalog": "/data/250010109/Research_System/assets/catalog.json",
+  "projects": [
+    {
+      "id": "small-model-moe",
+      "title_cn": "小模型长尾学习与专家分工",
+      "category": "project",
+      "projects": [],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PROJECT_ENTRYPOINTS",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/Projects/small-model-moe",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "project_root",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/README.md",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 2681,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/code",
+              "expected": "directory",
+              "status": "LISTABLE_DIRECTORY",
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ],
+      "required_for_selection": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "ckpt_e02_onehead_paired_20261215_r2",
+      "title_cn": "单头 QKVO 开发世界的两种起点和完整增量",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1215_single_head",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "primary",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/registry/ckpt_e02_onehead_paired_20261215_r2.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 70335,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/early/2026121501/k_half_0.3/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/long/2026121501/k_shared_0.3/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/long/2026121504/v_split_0.3/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ]
+    },
+    {
+      "id": "ckpt_e02_onehead_smoke_20261215_r2",
+      "title_cn": "单头 Attention 补充开发工程检查",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1215_single_head",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "primary",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/registry/ckpt_e02_onehead_smoke_20261215_r2.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 9882,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/k_half_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/k_random_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/k_shared_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/k_split_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/o_half_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/o_random_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/o_shared_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/o_split_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/q_half_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/q_random_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/q_shared_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/q_split_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/v_half_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/v_random_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/v_shared_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/v_split_0.1/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 167369,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/warm/resume.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 1968983,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r2/smoke/warm/warm.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 1967903,
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ]
+    },
+    {
+      "id": "ckpt_e02_onehead_dev_20261215_r1",
+      "title_cn": "单头 Attention 的 QKVO 完整更新与梯度分解 · 开发",
+      "category": "checkpoint",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1215_single_head",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "primary",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/registry/ckpt_e02_onehead_dev_20261215_r1.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 33831,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r1/2026121501/k_shared_0.03/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r1/2026121503/k_shared_0.03/final.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 56777,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1215_single_head/r1/2026121504/warm/warm.pt",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 1967903,
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ]
+    }
+  ],
+  "selected_required_failures": []
+}

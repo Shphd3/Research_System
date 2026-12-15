@@ -33,3 +33,11 @@ AI 提议把起点分开。保护实验先对齐已经学过的模型。学习�
 [补测回执](../../../../../../MoE_Router/experiments/1215_single_head/acp_receipts/submit-shead1215-r2-20261215T124112Z.json) · [额外冻结指纹](../../../../../../MoE_Router/experiments/1215_single_head/registered/dev_extension.sha256) · [输入文件](../../../../../../MoE_Router/experiments/1215_single_head/inputs/resume.sha256)
 
 作业 `pt-ohwvezhz` 在首轮结束、核对活跃任务为零后提交。额外三段混训均为 640 步。原起点和延长起点全部复用原四个开发编号，均不触及确认集。事后诊断补充同职业梯度两侧的长度占比，检查额外损伤大是否仅因覆盖更多能量。此补充不改变主比较。
+
+## 20 时 57 分至 21 时 05 分　补测完成与复核
+
+`pt-ohwvezhz` 北京时间 20:56:55 启动，20:59:03 成功结束。等待 939 秒。四张 5090 Reserved。设备、保存状态、重放证据和资产编号见[详细记录](../../experiments/12_attention_update_allocation/E02_single_head/detailed.md)。预热、混训和共享续训检查通过。每个起点 64 条续训分支，初始等价。未触及确认集。
+
+[开发结果](../../experiments/12_attention_update_allocation/E02_single_head/summary.md) · [原起点图表](../../../../../daily_research_reports/1215/single_head_results/early/index.html) · [延长起点图表](../../../../../daily_research_reports/1215/single_head_results/long/index.html)
+
+延长混训后起点 4/4 达标。预测中的同职业平均损伤仍在，K 均值最大，覆盖最广的是 O。所有共享平均损伤仍低于 0.01 nat。事后按起点三种措辞的正误核对，发现主要损伤集中在答错题。AI 建议下一轮优先区分学会和保持，暂缓直接部署。未运行后续分块训练。科学接受 Unknown。

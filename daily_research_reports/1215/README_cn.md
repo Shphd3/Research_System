@@ -1,5 +1,15 @@
 # 12 月 15 日 · 共享计算与长尾学习
 
+## 单头 Attention 的整块隔离和梯度干扰
+
+[研究结论](../../research/small-model-moe/main/experiments/12_attention_update_allocation/E02_single_head/summary.md) · [原问题](../../research/small-model-moe/main/problem_anchors/12_attention_update_allocation/subanchors/12_02_single_head_anchor.md) · [方案](../../research/small-model-moe/main/experiments/12_attention_update_allocation/E02_single_head/protocol.md) · [开发补充](../../research/small-model-moe/main/experiments/12_attention_update_allocation/E02_single_head/dev_extension.md) · [执行日志](../../research/small-model-moe/main/explore/1215_single_head/log.md)
+
+[混训 640 步](single_head_results/early/index.html) · [延长到 2,560 步](single_head_results/long/index.html) · [完整表格索引](single_head_results/README.md)
+
+四个开发世界。两张图用相同刻度，先对照单步损伤，再看持续学习 8,192 句普通文本后的差距。原起点未通过，确认世界保持封存。以下链接保留了执行前的手算和设计演变。
+
+[切换 FEST 并复算一笔 X](single_head_review/fest.html) · [早期 O 方案图](single_head_review/comparison.svg) · [专家重合演示](single_head_review/index.html)
+
 ## 谁来学会例外
 
 [打开交互报告](attention/1215_Attention拆分与长尾学习.html) · [下载复核包](attention/1215_Attention拆分与长尾学习_复核包.zip) · [离线使用说明](attention/README.md) · [120 组实测](attention/tables/matrix.csv) · [字段字典](attention/tables/README.md)

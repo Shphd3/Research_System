@@ -4,7 +4,7 @@
 
 | 需要判断的环节 | 原问题与可直接核对的证据 |
 |---|---|
-| 常用输入需要不同答案，谁来更新 | [12 Attention 更新归属](main/problem_anchors/12_attention_update_allocation/anchor_cn.md) · [E01 主对照](main/experiments/12_attention_update_allocation/E01_attention_update/summary.md) · [E02 单头方案](main/experiments/12_attention_update_allocation/E02_single_head/protocol.md) · [实测图解](../../daily_research_reports/1215/attention/1215_Attention拆分与长尾学习.html) |
+| 常用输入需要不同答案，谁来更新 | [12 Attention 更新归属](main/problem_anchors/12_attention_update_allocation/anchor_cn.md) · [E01 主对照](main/experiments/12_attention_update_allocation/E01_attention_update/summary.md) · [E02 单头结果](main/experiments/12_attention_update_allocation/E02_single_head/summary.md) · [E02 单头方案](main/experiments/12_attention_update_allocation/E02_single_head/protocol.md) · [实测图解](../../daily_research_reports/1215/attention/1215_Attention拆分与长尾学习.html) |
 | 已有能力如何帮助低频组合 | [11 已有能力与分发](main/problem_anchors/11_compositional_routing/anchor_cn.md) · [交互名册](../../daily_research_reports/1214/compositional-routing/index.html) · [E01 四组对照，待审核](main/experiments/11_compositional_routing/E01_roster_routing/protocol.md) |
 | 容量能否换成样本效率 | [01 宽度与专家数](main/problem_anchors/01_conditional_capacity/anchor_cn.md) · [首次对照](main/experiments/01_conditional_capacity/E01_narrow896_shared_fine/summary_cn.md) · [后续等质量比较](main/explore/1128_feature_grouping/log.md#11-月-29-日--同一-a0-的监督读出秩检验) |
 | 远端证据如何到达预测位置 | [02 长程桥接](main/problem_anchors/02_long_range_reasoning/anchor_cn.md) · [07 语境与细节](main/problem_anchors/07_frozen_context_kv/anchor_cn.md) |

@@ -34,8 +34,8 @@ def chart():
     height=top+4*166+53
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 {height}" width="820" height="{height}" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif"><title id="title">同职业的常规更新，哪部分更伤害例外？</title><desc id="desc">每行按同一候选公共定义分解。条向右表示额外伤害为正，向左表示相对帮助。值为同职业减匹配其他职业，整块归一化后的损失一阶估计。</desc>')
     rect(0,0,820,height,'white')
-    text(15,31,'学习其他镇的同一职业，会经哪一部分干扰例外？',23,700)
-    text(16,61,f'混训 {steps} 步  ·  {count} 个世界各 42 项例外  ·  同职业减换职业  ·  一阶差（10⁻³ nat）',16)
+    text(15,31,'强化其他镇的同一职业时，哪部分更新会干扰例外？',23,700)
+    text(16,61,f'混训 {steps} 步  ·  {count} 个世界各 42 项例外  ·  同职业减换职业  ·  一阶差（单位 0.001 nat）',16)
     text(16,91,'负值向左，相对帮助',16,500,'#145f8a')
     text(226,91,'正值向右，额外伤害',16,500,'#99430b')
     text(805,91,'每行 H + X + Z 等于整块',16,400,'#4a6073','end')
@@ -79,7 +79,7 @@ status='确认' if count==8 else '开发'
 description=f'{steps*64:,} 句，其中 {steps*64//40:,} 句是例外'
 
 body=f'''<header><small>单头 Attention  ·  E02  ·  2026.12.15</small>
-<h1>教模型木工领锤子，会让它忘记另一镇木工领针吗？</h1>
+<h1>学了木工领锤子，会忘记 Ivy 镇的木工领指南针吗？</h1>
 <p>模型先读 16,384 句常规文本，再混训 {description}。每个世界都从同一个混训终点开始分叉。{count} 个{status}世界中 {qualified} 个达到常规 95%、例外 70% 的起点要求。</p>
 <p>先看同一题的变化。固定常规来源镇和句数。一次学习其他镇的木工，一次把职业换掉。两次都只改一块矩阵，改动长度为 0.001。正差表示同职业更新更伤害原例外。</p></header>'''
 body+=table(['投影','实测同职业','实测换职业','实测差','一阶差','同职业更伤的规则'],[
@@ -107,7 +107,26 @@ if (base/'retention.csv').exists():
     body+=table(['投影','共享','共享半步','理想拆分','随机拆分','理想减共享','改善世界'],[
         [k.upper(),*[f"{end.loc[k,c]:.5f}" for c in ('shared','half','split','random')],fmt(end.loc[k,'delta'],5),str(int(end.loc[k,'wins']))+'/'+str(count)] for k in keys])
     body+='<p>比较时还要看共享组有没有遗忘。若共同起点不合格或共享平均损伤不到 0.01 nat，保护证据不足。理想门利用例外身份。整块有差距也不能归因到某一分块。</p></section>'
-body+='<footer>数据源为 E02 的 one_step.csv、decomposition.csv、start.csv、curves.csv。损失单位如各图表所示。阶段一至三没有训练分块路由。各投影可干预的词位不同。</footer>'
+if (base/'start_groups.csv').exists():
+    groups=pd.read_csv(base/'start_groups.csv')
+    rules=pd.read_csv(base/'start_rules.csv')
+    example=rules[(rules.seed==2026121502)&(rules.cell==128)&(rules.block=='k')].iloc[0]
+    assert (example.town,example.role,example.answer)==('Ivy','carpenter','compass')
+    body+=f'''<section><h2>原来答对的题，有多少变成答错？</h2>
+    <p>事后复核。只按更新前的三种表达分组。举例看第二个世界。Ivy 镇的木工应领指南针。混训见过这条规则 {int(example.exposures)} 次，起点答对 {round(3*example.accuracy)} / 3。单步更新 K 时，同职业比换职业多造成 {fmt(example.measured_extra,6)} nat 的损失变化。这个差值本身不说明答对变成答错。</p>
+    <p>单步一列是同职业减换职业。后两列是各自续训 128 步后相对起点的损失变化。均用 0.001 nat 作单位。末列比较起点与终点。</p>'''
+    rows=[]
+    for k in keys:
+        for value,field in [('all','全对'),('some','部分答对'),('none','全错')]:
+            panel=groups[(groups.block==k)&(groups.before==value)]
+            if panel.empty:
+                continue
+            r=panel.iloc[0]
+            rows.append([k.upper(),field,str(int(r.n)),*[fmt(r[c]*1000,4) for c in ('one_step','shared','split')],
+                         f'{int(r.shared_n_changed)} / {int(r.split_n_changed)}'])
+    body+=table(['投影','起点','题数','单步差','共享变化','理想变化','正误变化题数（共享 / 理想）'],rows)
+    body+='<p>组内各题等权。有的世界贡献更多错题。起点全错的题可能本来就更难，梯度也可能更大。不能把组间差异解释为答错造成了干扰。</p></section>'
+body+='<footer>数据源为 E02 的 one_step.csv、decomposition.csv、start.csv、retention.csv、start_rules.csv 和 start_groups.csv。阶段一至三没有训练分块路由。各投影可干预的词位不同。</footer>'
 js="""const buttons=Array.from(document.querySelectorAll('#nav button'));
 function show(k){
   for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.key===k));
