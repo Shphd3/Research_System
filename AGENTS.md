@@ -2,6 +2,8 @@
 
 We study how representations, routing and parameter updates affect long-tail learning. Help the researcher explain a mechanism and decide what to test. Begin with the named question, file or experiment. Find its owner in [projects](PROJECTS.md).
 
+**Start every conversation with our purpose.** In the first user-visible reply, state in one short sentence what we want to learn or achieve and what decision this will inform. Use the researcher’s current question and established goal. Do this before describing tools or steps. If the goal is unclear, state the known objective and mark any assumption.
+
 ## Read the skill for the task
 
 Choose by what the researcher needs now. Open the matching project `SKILL.md` before doing that work, even if the researcher did not name it. Use the relevant references only. Reuse what you already read in this conversation unless it changed. Simple lookups, routine edits and job status stay direct.
