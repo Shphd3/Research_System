@@ -72,3 +72,5 @@
 [更新对齐后，查询门改善了什么](dynamics/update_control.png) · [SVG](dynamics/update_control.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e97-out)。原生、E48、E59 均获得同一更新，首见收益重估。
 
 [文章内首见和训练文档曝光](dynamics/document_exposure.png) · [SVG](dynamics/document_exposure.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e96-out)。把同一预测放在二词元和三词元窗口中比较。
+
+[先共享和从头拆的训练曲线](dynamics/stage_fork.png) · [SVG](dynamics/stage_fork.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e99-out)。相同 512 篇上的四项绝对损失，晚拆从第 1,536 步开始。

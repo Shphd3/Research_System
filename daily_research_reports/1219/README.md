@@ -57,3 +57,5 @@
 - [更新对齐后，查询门改善了什么](moe_matching/dynamics/update_control.png) · [SVG](moe_matching/dynamics/update_control.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
 
 - [文章内首见和训练文档曝光](moe_matching/dynamics/document_exposure.png) · [SVG](moe_matching/dynamics/document_exposure.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [先共享和从头拆的训练曲线](moe_matching/dynamics/stage_fork.png) · [SVG](moe_matching/dynamics/stage_fork.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
