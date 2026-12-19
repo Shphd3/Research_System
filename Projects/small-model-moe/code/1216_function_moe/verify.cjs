@@ -1,0 +1,50 @@
+function verify(){
+ const puppeteer=require('/data/250010109/tools/markdown-pdf/node_modules/puppeteer-core')
+ const path=require('node:path'), {pathToFileURL}=require('node:url'), assert=require('node:assert/strict')
+ const dir=path.resolve(__dirname,'../../../../daily_research_reports/1216/function_moe')
+ const local=file=>pathToFileURL(path.join(dir,file)).href
+ return (async()=>{
+  const b=await puppeteer.launch({executablePath:'/data/250010109/tools/markdown-pdf/chrome',headless:true})
+  try{
+   const p=await b.newPage(), errors=[]
+   p.on('pageerror',e=>errors.push(String(e)))
+   p.on('request',r=>{if(r.url().startsWith('http')) errors.push(r.url())})
+   await p.setOfflineMode(true)
+   await p.setViewport({width:1150,height:940, deviceScaleFactor:1})
+   await p.goto(local('index.html'))
+   await p.evaluate(()=>document.fonts.ready)
+   const read=sel=>p.$eval(sel,n=>n.innerText)
+   assert.match(await read('#verdict'), /00011000.*整码正确/)
+   await p.screenshot({path:process.argv[2]+'/header.png'})
+   for(let i=0;i<5;i++){
+     await p.click(`#paths button[value="${i}"]`)
+     assert.equal((await read('#verdict')).includes('整码正确'), i===3)
+   }
+   await p.select('#world','7')
+   await p.select('#rule','1')
+   assert.match(await read('#verdict'), /地址 98.*整码正确/)
+   await p.select('#item','13')
+   assert.match(await read('#verdict'), /整码正确/)
+   await p.click('#reset')
+   await p.$eval('#settings',e=>e.scrollIntoView())
+   await p.screenshot({path:process.argv[2]+'/wires.png'})
+   assert.match(await read('#panel'), /99.34%/)
+   await p.select('#condition','unstable')
+   await p.select('#quantity','experts')
+   assert.match(await read('#panel'), /18.88/)
+   await p.click('#resetChart')
+   assert.match(await read('#panel'), /99.34%/)
+   await p.setViewport({width:390,height:825})
+   await p.$eval('#testChoices',e=>e.scrollIntoView())
+   await p.screenshot({path:process.argv[2]+'/mobile.png'})
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390)
+   assert.deepEqual(errors,[])
+   await p.setViewport({width:1030,height:492,deviceScaleFactor:1.5})
+   await p.goto(local('evidence.svg'))
+   await p.evaluate(()=>document.fonts.ready)
+   await p.screenshot({path:path.join(dir,'evidence.png')})
+   console.log('Desktop + mobile offline, support, sample, all routes, diagnostics and reset passed.')
+  }finally{await b.close()}
+ })()
+}
+verify().catch(error=>{console.error(error);process.exitCode=1})

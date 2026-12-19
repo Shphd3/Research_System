@@ -1,0 +1,1923 @@
+{
+  "data": "books",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82401,
+    82402,
+    82403
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "ff__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "split": {},
+      "parent": "models/u15_01_"
+    },
+    {
+      "label": "ff__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_01_"
+    },
+    {
+      "label": "ff__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_01_"
+    },
+    {
+      "label": "ff__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_01_"
+    },
+    {
+      "label": "ff__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_01_"
+    },
+    {
+      "label": "mf__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {},
+      "parent": "models/u15_04_"
+    },
+    {
+      "label": "mf__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_04_"
+    },
+    {
+      "label": "mf__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_04_"
+    },
+    {
+      "label": "mf__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_04_"
+    },
+    {
+      "label": "mf__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_04_"
+    },
+    {
+      "label": "cf_n__orig",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {},
+      "parent": "models/u15_07_"
+    },
+    {
+      "label": "cf_n__sample16",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_07_"
+    },
+    {
+      "label": "cf_n__sample_dense",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_07_"
+    },
+    {
+      "label": "cf_n__only_base",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_07_"
+    },
+    {
+      "label": "cf_n__faster",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_07_"
+    },
+    {
+      "label": "cf_p__orig",
+      "engine": "cross",
+      "route": "product",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {},
+      "parent": "models/u15_08_"
+    },
+    {
+      "label": "cf_p__sample16",
+      "engine": "cross",
+      "route": "product",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_08_"
+    },
+    {
+      "label": "cf_p__sample_dense",
+      "engine": "cross",
+      "route": "product",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_08_"
+    },
+    {
+      "label": "cf_p__only_base",
+      "engine": "cross",
+      "route": "product",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_08_"
+    },
+    {
+      "label": "cf_p__faster",
+      "engine": "cross",
+      "route": "product",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_08_"
+    },
+    {
+      "label": "flat_aux__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {},
+      "parent": "models/u15_12_"
+    },
+    {
+      "label": "flat_aux__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_12_"
+    },
+    {
+      "label": "flat_aux__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_12_"
+    },
+    {
+      "label": "flat_aux__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_12_"
+    },
+    {
+      "label": "flat_aux__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_12_"
+    },
+    {
+      "label": "flat_raw__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {},
+      "parent": "models/u15_15_"
+    },
+    {
+      "label": "flat_raw__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_15_"
+    },
+    {
+      "label": "flat_raw__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_15_"
+    },
+    {
+      "label": "flat_raw__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_15_"
+    },
+    {
+      "label": "flat_raw__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_15_"
+    },
+    {
+      "label": "flat_bal__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {},
+      "parent": "models/u15_20_"
+    },
+    {
+      "label": "flat_bal__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_20_"
+    },
+    {
+      "label": "flat_bal__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_20_"
+    },
+    {
+      "label": "flat_bal__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_20_"
+    },
+    {
+      "label": "flat_bal__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_20_"
+    },
+    {
+      "label": "cf4__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {},
+      "parent": "models/u15_28_"
+    },
+    {
+      "label": "cf4__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_28_"
+    },
+    {
+      "label": "cf4__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_28_"
+    },
+    {
+      "label": "cf4__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_28_"
+    },
+    {
+      "label": "cf4__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_28_"
+    },
+    {
+      "label": "mm4__orig",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "split": {},
+      "parent": "models/u15_29_"
+    },
+    {
+      "label": "mm4__sample16",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_29_"
+    },
+    {
+      "label": "mm4__sample_dense",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 4,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 384,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_29_"
+    },
+    {
+      "label": "mm4__only_base",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 0,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "frozen",
+            "k": 8,
+            "norm": 4,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "weight": 1,
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        }
+      },
+      "parent": "models/u15_29_"
+    },
+    {
+      "label": "mm4__faster",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "split": {
+        "all": 0,
+        "token": 4
+      },
+      "refine": {
+        "tokens": "prior",
+        "scale": 8,
+        "site": "full",
+        "protect": "energy",
+        "rank": 24,
+        "module": {
+          "source": "local",
+          "width": 384,
+          "gain": 1,
+          "window": 8,
+          "style": "cross",
+          "stop": true,
+          "coding": {
+            "kind": "sample",
+            "k": 8,
+            "norm": 16,
+            "steps": 256,
+            "center": true
+          }
+        },
+        "separate": true
+      },
+      "teacher": {
+        "args": {
+          "mode": "clean",
+          "noise": 0.1
+        },
+        "weight": 1
+      },
+      "parent": "models/u15_29_"
+    }
+  ]
+}

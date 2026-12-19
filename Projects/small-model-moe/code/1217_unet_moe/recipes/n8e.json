@@ -1,0 +1,241 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2841,
+    2842,
+    2843,
+    2844,
+    2845
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "eval"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "p_local_shallow",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16
+    },
+    {
+      "label": "rg_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "rotary": true
+    },
+    {
+      "label": "rg_shallow",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "rotary": true
+    },
+    {
+      "label": "rl_gg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true
+    },
+    {
+      "label": "hg_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hg_shallow",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "first_window": 16,
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_gg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_mg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "h_stack_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "stack",
+      "condition": "g"
+    },
+    {
+      "label": "ha_gg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 152,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "ha_mg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 152,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_gg_raw",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "raw",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_gg_bal",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "bal",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    }
+  ],
+  "restart_labels": [
+    "hl_gg_bal",
+    "hl_mg",
+    "h_stack_fg"
+  ],
+  "compact": true
+}

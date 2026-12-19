@@ -1,0 +1,60 @@
+{
+  "worlds": [
+    82400
+  ],
+  "data": "e15w",
+  "task_config": {
+    "schedule": "e15",
+    "last": true
+  },
+  "lr": 0.001,
+  "decay": 0,
+  "batch": 64,
+  "epochs": 8,
+  "doses": [
+    "J"
+  ],
+  "models": [
+    {
+      "label": "nq",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "flat_aux",
+      "balance": "aux"
+    },
+    {
+      "label": "fq",
+      "engine": "inside",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "fa",
+      "engine": "inside",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "nested_aux",
+      "route": "nested",
+      "balance": "aux"
+    },
+    {
+      "label": "ordinary_aux",
+      "trunk": "stack",
+      "balance": "aux"
+    }
+  ]
+}

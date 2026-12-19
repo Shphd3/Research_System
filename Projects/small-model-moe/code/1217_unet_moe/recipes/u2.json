@@ -1,0 +1,164 @@
+{
+  "worlds": [
+    82400
+  ],
+  "models": [
+    {
+      "label": "nq",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "fq",
+      "engine": "inside",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "na",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "fa",
+      "engine": "inside",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "nv",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "vo",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "nb",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "both",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "ns",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "skip",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "nc",
+      "engine": "inside",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "nbase",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "merged",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "nstd",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "nqonly",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "q",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "nkonly",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "k",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "faux",
+      "engine": "inside",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "nqfine",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "fine",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "fqmerged",
+      "engine": "inside",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "qk",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "nqraw",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "raw"
+    },
+    {
+      "label": "nqbal",
+      "engine": "inside",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "bal"
+    }
+  ],
+  "doses": [
+    "H",
+    "L"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2709,
+    2710,
+    2711,
+    2712,
+    2713
+  ],
+  "queues": [
+    [
+      "dense",
+      "intra_total_bal_dense",
+      "ffn_4_top2",
+      "switch_4_fact_k8_avoid16_temp50",
+      "risk_all_10_dense",
+      "lex_free_dense",
+      "risk_all_10_lex_free_dense",
+      "risk_all_10_intra_active_bal_dense"
+    ],
+    [
+      "gridpast1",
+      "gridgate1",
+      "cplm",
+      "intra_active_bal_dense",
+      "basis_8_token_gridpast1",
+      "risk_all_10_gridpast1",
+      "risk_all_10_cplm",
+      "risk_all_10_const_gridpast1"
+    ],
+    [
+      "one",
+      "past1",
+      "gridpast",
+      "intra_active_raw_dense",
+      "basis_0_plain_gridpast1",
+      "risk_all_10_one",
+      "risk_all_10_length_gridpast1",
+      "risk_public_10_gridpast1"
+    ],
+    [
+      "grid1",
+      "lex_free_gridpast1",
+      "lex_free_one",
+      "intra_active_bal_gridpast1",
+      "risk_all_10_lex_free_gridpast1",
+      "risk_all_10_lex_free_one",
+      "join_1_pool_full_gridpast1",
+      "risk_all_10_gridpast"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "confirm.py",
+      "r8"
+    ]
+  ],
+  "assets": [
+    "ce1216_text",
+    "ce1216_corpus_cloze"
+  ],
+  "also_check": [
+    "corpus_cloze"
+  ],
+  "cuts": {
+    "gridpast1": [
+      [
+        "grid"
+      ],
+      [
+        "feedback"
+      ],
+      [
+        "sharp"
+      ]
+    ],
+    "risk_all_10_gridpast1": [
+      [
+        "grid"
+      ],
+      [
+        "feedback"
+      ],
+      [
+        "sharp"
+      ]
+    ],
+    "risk_all_10_lex_free_gridpast1": [
+      [
+        "grid"
+      ],
+      [
+        "feedback"
+      ],
+      [
+        "sharp"
+      ]
+    ],
+    "basis_8_token_gridpast1": [
+      [
+        "uniform"
+      ],
+      [
+        "rotate"
+      ],
+      [
+        "vector"
+      ]
+    ],
+    "gridpast": [
+      [
+        "uniform"
+      ],
+      [
+        "rotate"
+      ]
+    ],
+    "switch_4_fact_k8_avoid16_temp50": [
+      [
+        "memory"
+      ],
+      [
+        "coverage"
+      ],
+      [
+        "uniform"
+      ],
+      [
+        "rotate"
+      ]
+    ]
+  },
+  "contrast_keys": [
+    "dense",
+    "one",
+    "cplm",
+    "gridpast1",
+    "gridgate1",
+    "past1",
+    "grid1",
+    "gridpast",
+    "basis_0_plain_gridpast1",
+    "basis_8_token_gridpast1",
+    "intra_total_bal_dense",
+    "intra_active_bal_dense",
+    "lex_free_dense",
+    "lex_free_one",
+    "lex_free_gridpast1",
+    "risk_all_10_dense",
+    "risk_all_10_one",
+    "risk_all_10_cplm",
+    "risk_all_10_intra_active_bal_dense",
+    "risk_all_10_const_gridpast1",
+    "risk_all_10_length_gridpast1",
+    "risk_all_10_gridpast1",
+    "risk_all_10_lex_free_dense",
+    "risk_all_10_lex_free_one"
+  ]
+}

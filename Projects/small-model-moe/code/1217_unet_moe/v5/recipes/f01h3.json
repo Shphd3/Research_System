@@ -1,0 +1,124 @@
+{
+  "lm": "2841_base_02_ph_heads",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 175000,
+  "test_start": 198100,
+  "test_rows": 2048,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "fn0r0",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn0",
+      "credit": "native",
+      "lr": {
+        "gate": 0.0001
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn1r6",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn1",
+      "credit": "exact",
+      "lr": {
+        "gate": 0.000006
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn2r1",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn2",
+      "credit": "tangent",
+      "lr": {
+        "gate": 0.0003
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn3r0",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn3",
+      "credit": "wrong",
+      "lr": {
+        "gate": 0.0001
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn4r1",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn4",
+      "credit": "mean",
+      "lr": {
+        "gate": 0.0003
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn0r1",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn0",
+      "credit": "native",
+      "lr": {
+        "gate": 0.0003
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn1r1",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn1",
+      "credit": "exact",
+      "lr": {
+        "gate": 0.0003
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn3r1",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn3",
+      "credit": "wrong",
+      "lr": {
+        "gate": 0.0003
+      },
+      "cut": 0.95
+    },
+    {
+      "label": "fn2r0",
+      "mode": "ffn",
+      "view": "none",
+      "family": "fn2",
+      "credit": "tangent",
+      "lr": {
+        "gate": 0.0001
+      },
+      "cut": 0.95
+    }
+  ]
+}

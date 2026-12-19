@@ -1,0 +1,34 @@
+{
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "warm_run": "q4d",
+  "warm_label": "rows08",
+  "prior_run": "q6c",
+  "arms": [
+    {
+      "label": "o0r0",
+      "table": "role",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "first"
+    },
+    {
+      "label": "o1r0",
+      "table": "public_attention",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "first"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "batch": 64,
+  "rows": 65536,
+  "seeds": [
+    2101,
+    2102
+  ],
+  "queues": [
+    [
+      "risk_all_10_innov_exp_err_0_4_128_gridpast1",
+      "risk_all_10_onefn_nonlinear_exp_err_0_4_128_gridpast1",
+      "risk_all_10_onefn_average_exp_err_0_4_128_gridpast1",
+      "risk_all_10_innov_exp_err_0_1_236_gridpast1",
+      "risk_all_10_innov_lift_adaptive_0_4_128_gridpast1",
+      "risk_all_10_onefn_nonlinear_lift_adaptive_0_4_128_gridpast1",
+      "risk_all_10_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_innov_lift_err_0_4_128_gridpast1",
+      "risk_all_10_cond_exp_err_post_top32_4_256_128_gridpast1",
+      "risk_all_10_cond_exp_err_pre_top32_4_256_128_gridpast1",
+      "risk_all_10_fork_auto_exp_err_128_gridpast1",
+      "risk_all_10_fork_clock_exp_err_128_gridpast1",
+      "risk_all_10_fork_immediate_exp_err_128_gridpast1",
+      "risk_all_10_fork_root_exp_err_128_gridpast1",
+      "risk_all_10_fork_frozen_exp_err_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_innov_exp_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_exp_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_innov_exp_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_innov_exp_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_onefn_nonlinear_exp_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_wider432",
+      "risk_all_10_aligned_fair_top_plain_bal_wider432",
+      "risk_all_10_aligned_fair_top_plain_aux_wider432",
+      "risk_all_10_aligned_fair_top_plain_raw_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_dense",
+      "risk_all_10_aligned_fair_top_plain_aux_dense"
+    ]
+  ],
+  "data": [
+    "corpus_alias_cluster101",
+    "corpus_alias_nested101",
+    "corpus_alias_single101",
+    "corpus_alias_cluster102",
+    "corpus_alias_nested102",
+    "corpus_alias_single102"
+  ],
+  "worlds": [
+    101,
+    102
+  ],
+  "conditions": [
+    "cluster",
+    "nested",
+    "single"
+  ],
+  "rank": 64
+}

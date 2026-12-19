@@ -1,0 +1,27 @@
+{
+  "arch": {
+    "arm": "feature_gatep_both_top32_256_128_gridpast1",
+    "vocab": 8192,
+    "span": 256,
+    "dim": 256,
+    "layers": 4,
+    "heads": 4,
+    "rank": 128
+  },
+  "train_arm": "risk_all_10_feature_gatep_both_top32_256_128_gridpast1",
+  "seed": 2771,
+  "stage": "r15",
+  "targets": 52650496,
+  "params": 6590822,
+  "hashes": {
+    "expert.py": "19c927eefc48a9695c6923f6fa2120e41bdebcb870ee4b754222e99d4fbb3237",
+    "feature_memory.py": "f91be252594ab7ad1c48448b0a62fe9951f688ceefc0fad9198a0cde2aa4aa20",
+    "model.py": "5fdd46e9581ecc2774297eca4ba23a4e35805cb593877406fb05fb40712436f3",
+    "next_token.py": "dae3e25057a50596360155c691a91138ae8785a20fdb8fb7a65e7fca093c0ce0",
+    "stream.py": "8a132b5141f945924b94f0a16c5e9a3158041db697599c02f6f7ab6eebd473dd",
+    "study.py": "ef2e2c1b39b9efc97e969048279b0ef705ca9d68ea5b1ed6857ca6b07bbc8d44",
+    "tokenizer.json": "a7ea791eb4ef45dff37ad132339a428bda711053838f971d6e559356e0b45b4b",
+    "weights.npz": "bc0f6945ed2ceef61812641cf691639578fb232bc1b91c73c146e216c24c5d0b"
+  },
+  "checkpoint": "c5dcc157ea75e3e9d56a726ed45fde6005880bfa143e6f981d8d42af59db68d6"
+}

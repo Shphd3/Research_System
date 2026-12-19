@@ -1,0 +1,177 @@
+{
+ "world": 82201,
+ "table": 22,
+ "input": "<bos> At Birch the ring uses code white . At Elm the lamp uses code red . At Birch the lamp uses code blue . At Elm the ring uses code pink . Which code does the ring use at South ? The code is",
+ "positions": [
+  7,
+  15,
+  23,
+  31
+ ],
+ "gold": "pink",
+ "alternative": "white",
+ "1": [
+  {
+   "tag": "original",
+   "loc": 3,
+   "word": "pink"
+  },
+  {
+   "tag": "reverse",
+   "loc": 3,
+   "word": "pink"
+  },
+  {
+   "tag": "alias",
+   "loc": 3,
+   "word": "pink"
+  },
+  {
+   "tag": "direct",
+   "loc": 0,
+   "word": "white"
+  },
+  {
+   "tag": "delta",
+   "loc": 0,
+   "word": "white"
+  }
+ ],
+ "3": [
+  {
+   "tag": "original",
+   "loc": 3,
+   "word": "pink"
+  },
+  {
+   "tag": "reverse",
+   "loc": 3,
+   "word": "pink"
+  },
+  {
+   "tag": "alias",
+   "loc": 3,
+   "word": "pink"
+  },
+  {
+   "tag": "direct",
+   "loc": 0,
+   "word": "white"
+  },
+  {
+   "tag": "delta",
+   "loc": 3,
+   "word": "pink"
+  }
+ ],
+ "ops": {
+  "1_branch_delta": {
+   "word": "white",
+   "loc": 0,
+   "target": "white",
+   "goal": 0
+  },
+  "1_branch_direct": {
+   "word": "white",
+   "loc": 0,
+   "target": "white",
+   "goal": 0
+  },
+  "1_branch_original": {
+   "word": "pink",
+   "loc": 3,
+   "target": "white",
+   "goal": 0
+  },
+  "1_item_delta": {
+   "word": "red",
+   "loc": 1,
+   "target": "red",
+   "goal": 1
+  },
+  "1_item_direct": {
+   "word": "red",
+   "loc": 1,
+   "target": "red",
+   "goal": 1
+  },
+  "1_item_original": {
+   "word": "pink",
+   "loc": 3,
+   "target": "red",
+   "goal": 1
+  },
+  "1_joint_delta": {
+   "word": "blue",
+   "loc": 2,
+   "target": "blue",
+   "goal": 2
+  },
+  "1_joint_direct": {
+   "word": "blue",
+   "loc": 2,
+   "target": "blue",
+   "goal": 2
+  },
+  "1_joint_original": {
+   "word": "pink",
+   "loc": 3,
+   "target": "blue",
+   "goal": 2
+  },
+  "3_branch_delta": {
+   "word": "pink",
+   "loc": 3,
+   "target": "white",
+   "goal": 0
+  },
+  "3_branch_direct": {
+   "word": "white",
+   "loc": 0,
+   "target": "white",
+   "goal": 0
+  },
+  "3_branch_original": {
+   "word": "pink",
+   "loc": 3,
+   "target": "white",
+   "goal": 0
+  },
+  "3_item_delta": {
+   "word": "pink",
+   "loc": 3,
+   "target": "red",
+   "goal": 1
+  },
+  "3_item_direct": {
+   "word": "red",
+   "loc": 2,
+   "target": "red",
+   "goal": 1
+  },
+  "3_item_original": {
+   "word": "pink",
+   "loc": 3,
+   "target": "red",
+   "goal": 1
+  },
+  "3_joint_delta": {
+   "word": "pink",
+   "loc": 3,
+   "target": "blue",
+   "goal": 2
+  },
+  "3_joint_direct": {
+   "word": "blue",
+   "loc": 0,
+   "target": "blue",
+   "goal": 2
+  },
+  "3_joint_original": {
+   "word": "pink",
+   "loc": 3,
+   "target": "blue",
+   "goal": 2
+  }
+ }
+}

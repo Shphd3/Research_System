@@ -1,0 +1,171 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2831,
+    2832,
+    2833
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "hl_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_mg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "h_stack_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "stack",
+      "condition": "g"
+    },
+    {
+      "label": "h_bind_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "bind",
+      "condition": "g"
+    },
+    {
+      "label": "h_bind_ff",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "bind",
+      "condition": "f"
+    },
+    {
+      "label": "h_bind_gf",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "bind",
+      "condition": "f"
+    },
+    {
+      "label": "h_bind_fg_u",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "bind",
+      "condition": "g",
+      "decoder_rates": {
+        "fine_query": 1.5
+      }
+    },
+    {
+      "label": "h_bind_fg_c",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "bind",
+      "condition": "g",
+      "decoder_rates": {
+        "condition_query": 1.5
+      }
+    }
+  ],
+  "restart_labels": [
+    "h_bind_fg",
+    "h_bind_fg_u",
+    "h_stack_fg"
+  ]
+}

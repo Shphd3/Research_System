@@ -1,0 +1,332 @@
+{
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "warm_run": "q4d",
+  "warm_label": "rows08",
+  "prior_run": "q6c",
+  "arms": [
+    {
+      "label": "qd4",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.045,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "qd5",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.065,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "qd6",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.135,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "qd7",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.003
+      }
+    },
+    {
+      "label": "qd8",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": false,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09
+      }
+    },
+    {
+      "label": "qd9",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.003
+      }
+    },
+    {
+      "label": "qr4",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.81,
+        "tables": 0.01,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "qr5",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 1.215,
+        "tables": 0.01,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "qr6",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 1.82,
+        "tables": 0.01,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "qr7",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "tables": 0.003,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "qr8",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": false,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "qr9",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "tables": 0.01,
+        "gate": 0.012
+      }
+    },
+    {
+      "label": "id4",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.045,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "id5",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.065,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "id6",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.135,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "id7",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.003
+      }
+    },
+    {
+      "label": "id8",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": false,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09
+      }
+    },
+    {
+      "label": "id9",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.003
+      }
+    },
+    {
+      "label": "ir4",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.81,
+        "tables": 0.01,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "ir5",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 1.215,
+        "tables": 0.01,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "ir6",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 1.82,
+        "tables": 0.01,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "ir7",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "tables": 0.003,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "ir8",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": false,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "ir9",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "tables": 0.01,
+        "gate": 0.012
+      }
+    }
+  ]
+}

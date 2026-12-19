@@ -1,0 +1,231 @@
+{
+  "data": "square",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "cf",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf"
+    },
+    {
+      "label": "ff",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff"
+    },
+    {
+      "label": "mm",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm"
+    },
+    {
+      "label": "mf",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf"
+    },
+    {
+      "label": "cf_n",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf"
+    },
+    {
+      "label": "q",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "q_n",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "flat_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf"
+    },
+    {
+      "label": "flat_raw",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "cf"
+    },
+    {
+      "label": "std_aux",
+      "balance": "aux"
+    },
+    {
+      "label": "std_raw",
+      "balance": "raw"
+    },
+    {
+      "label": "std_bal",
+      "balance": "bal"
+    },
+    {
+      "label": "mf_n",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf"
+    },
+    {
+      "label": "mf_state",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mf"
+    },
+    {
+      "label": "mf_raw",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf"
+    },
+    {
+      "label": "qk_add",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "guide": {
+        "query": 0.5,
+        "key": 0.5,
+        "value": 0,
+        "mode": "add"
+      }
+    }
+  ],
+  "post_rates": {
+    "all": 0.1,
+    "token": 2,
+    "experts": 0.5
+  }
+}

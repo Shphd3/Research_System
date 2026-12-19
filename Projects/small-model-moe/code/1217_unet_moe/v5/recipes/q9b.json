@@ -1,0 +1,62 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82403,
+    82404,
+    82405,
+    82406,
+    82407,
+    82408,
+    82409,
+    82410,
+    82411,
+    82412
+  ],
+  "seed_offset": 24000,
+  "graph": true,
+  "bf16": true,
+  "arms": [
+    {
+      "label": "rows08",
+      "balance": "aux",
+      "d": 64,
+      "h": 4,
+      "depth": 3,
+      "hidden": 64,
+      "experts": 4,
+      "warm": 0.002,
+      "main": 0.0025,
+      "q": 1,
+      "v": 1,
+      "layout": "rows"
+    },
+    {
+      "label": "raw_pair24",
+      "balance": "raw",
+      "d": 64,
+      "h": 4,
+      "depth": 3,
+      "hidden": 64,
+      "experts": 4,
+      "warm": 0.002,
+      "main": 0.0025,
+      "q": 1,
+      "v": 1,
+      "layout": "pair"
+    },
+    {
+      "label": "bal_pair24",
+      "balance": "bal",
+      "d": 64,
+      "h": 4,
+      "depth": 3,
+      "hidden": 64,
+      "experts": 4,
+      "warm": 0.002,
+      "main": 0.0025,
+      "q": 1,
+      "v": 1,
+      "layout": "pair"
+    }
+  ]
+}

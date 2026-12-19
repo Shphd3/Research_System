@@ -1,0 +1,190 @@
+{
+  "data": "balanced",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "ff",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff"
+    },
+    {
+      "label": "mf",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf"
+    },
+    {
+      "label": "dot",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "dot",
+      "match_floor": 0.125
+    },
+    {
+      "label": "glob",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "global",
+      "match_floor": 0.125
+    },
+    {
+      "label": "gate",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125
+    },
+    {
+      "label": "fast",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125,
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5,
+        "fine_qk": 0.15000000000000002,
+        "coarse_qk": 0.1
+      }
+    },
+    {
+      "label": "both",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125,
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5,
+        "fine_qk": 0.15000000000000002,
+        "coarse_qk": 0.15000000000000002
+      }
+    },
+    {
+      "label": "local",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "ff",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125,
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5,
+        "fine_qk": 0.15000000000000002,
+        "coarse_qk": 0.1
+      }
+    }
+  ],
+  "post_rates": {
+    "all": 0.1,
+    "token": 2,
+    "experts": 0.5
+  },
+  "restart_labels": [
+    "gate",
+    "fast"
+  ]
+}

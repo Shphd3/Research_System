@@ -1,0 +1,307 @@
+{
+  "data": "books",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82404,
+    82405,
+    82406
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "q_n",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "cf_n",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "ff_n",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "ff",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "mm_n",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "mm",
+      "ksrc": "mm",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "q_c",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "coarse",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "q",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "cf",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "mm",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "mm",
+      "ksrc": "mm",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "ff",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "ff",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "reverse_n",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "fc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "std_aux",
+      "balance": "aux"
+    },
+    {
+      "label": "cf_state_aux",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "std_l_aux",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "mm",
+      "ksrc": "mm",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "std_raw",
+      "balance": "raw"
+    },
+    {
+      "label": "cf_state_raw",
+      "engine": "multiscale",
+      "balance": "raw",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "q_n_raw",
+      "engine": "multiscale",
+      "balance": "raw",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "std_bal",
+      "balance": "bal"
+    },
+    {
+      "label": "cf_state_bal",
+      "engine": "multiscale",
+      "balance": "bal",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "q_n_bal",
+      "engine": "multiscale",
+      "balance": "bal",
+      "route": "nested",
+      "read_heads": 1,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "joint",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1
+    }
+  ],
+  "post_rates": {
+    "all": 0.1,
+    "token": 2,
+    "experts": 0.5
+  }
+}

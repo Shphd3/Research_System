@@ -1,0 +1,120 @@
+{
+  "worlds": [
+    173101,
+    173102,
+    173103,
+    173104,
+    173105,
+    173106,
+    173107,
+    173108,
+    173109,
+    173110,
+    173111,
+    173112,
+    173113,
+    173114,
+    173115,
+    173116,
+    173117,
+    173118,
+    173119,
+    173120
+  ],
+  "warm_run": "q4gbase",
+  "warm_label": "rows08",
+  "prior_run": "q11b",
+  "arms": [
+    {
+      "label": "rqd3",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "id4",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.045,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "qr8",
+      "mode": "route",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": false,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "ir8",
+      "mode": "route",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": false,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.54,
+        "gate": 0.036
+      }
+    },
+    {
+      "label": "rid3",
+      "mode": "direct",
+      "site": "input",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "qd4",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.045,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "pq3",
+      "mode": "direct",
+      "site": "query",
+      "channels": "role",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "permuted",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    }
+  ]
+}

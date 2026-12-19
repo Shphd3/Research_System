@@ -1,0 +1,42 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2706
+  ],
+  "queues": [
+    [
+      "dense",
+      "lex_g4_gridpast1",
+      "lex_r16_dense",
+      "lex_free_gridpast1",
+      "lex_add32_dense",
+      "lex_small64_gridpast1"
+    ],
+    [
+      "gridpast1",
+      "lex_g0_dense",
+      "lex_r32_gridpast1",
+      "lex_rm32_dense",
+      "lex_mix32_gridpast1",
+      "lex_small64_dense"
+    ],
+    [
+      "lex_r64_dense",
+      "lex_g0_gridpast1",
+      "lex_free_dense",
+      "lex_r16_gridpast1",
+      "lex_mix32_dense",
+      "lex_small32_gridpast1"
+    ],
+    [
+      "lex_r32_dense",
+      "lex_g4_dense",
+      "lex_r64_gridpast1",
+      "lex_add32_gridpast1",
+      "lex_rm32_gridpast1",
+      "lex_small32_dense"
+    ]
+  ],
+  "stats": true
+}

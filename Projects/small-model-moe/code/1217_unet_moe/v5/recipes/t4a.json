@@ -1,0 +1,210 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121704,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188304,
+  "test_rows": 256,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "s0",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.00005
+      }
+    },
+    {
+      "label": "s1",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.00015
+      }
+    },
+    {
+      "label": "s2",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.00045
+      }
+    },
+    {
+      "label": "s3",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.00135
+      }
+    },
+    {
+      "label": "s4",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.00405
+      }
+    },
+    {
+      "label": "g0",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075
+      }
+    },
+    {
+      "label": "g1",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225
+      }
+    },
+    {
+      "label": "g2",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675
+      }
+    },
+    {
+      "label": "g3",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.02025
+      }
+    },
+    {
+      "label": "g4",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.06075
+      }
+    },
+    {
+      "label": "c0",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0002
+      }
+    },
+    {
+      "label": "c1",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0006
+      }
+    },
+    {
+      "label": "c2",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0018
+      }
+    },
+    {
+      "label": "c3",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0054
+      }
+    },
+    {
+      "label": "c4",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0162
+      }
+    },
+    {
+      "label": "r0",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "r1",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "r2",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "r3",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.02025,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "r4",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.06075,
+        "gate": 0.03
+      }
+    }
+  ]
+}

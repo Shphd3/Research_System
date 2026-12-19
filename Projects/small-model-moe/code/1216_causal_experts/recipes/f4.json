@@ -1,0 +1,77 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2781
+  ],
+  "queues": [
+    [
+      "risk_all_10_aligned_fair_top_plain_raw_dense",
+      "aligned_fair_top_plain_raw_wider112",
+      "aligned_fair_top_plain_bal_dense",
+      "risk_all_10_aligned_fair_top_plain_aux_wider112",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_sum_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_novel_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_debias_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_lean_free_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_lean_novel_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_map_32_gridpast1",
+      "dense"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_raw_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_dense",
+      "aligned_fair_top_plain_bal_wider112",
+      "aligned_fair_top_plain_aux_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_sum_low_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_novel_low_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_low_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_low_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_debias_low_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_lean_novel_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_map_1_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_map_8_dense",
+      "risk_all_10_dense"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_raw_wider112",
+      "risk_all_10_aligned_fair_top_plain_bal_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_dense",
+      "aligned_fair_top_plain_aux_wider112",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_sum_lag_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_novel_lag_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_lag_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_lag_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_debias_lag_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_lean_error_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_map_1_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_map_8_dense",
+      "risk_all_10_gridpast1"
+    ],
+    [
+      "aligned_fair_top_plain_raw_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_wider112",
+      "risk_all_10_aligned_fair_top_plain_aux_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_sum_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_novel_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_free_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_debias_direct_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_lean_error_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_lean_free_map_8_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_lean_error_map_32_gridpast1",
+      "aligned_fair_top_plain_bal_lean_error_map_8_gridpast1",
+      "risk_all_10_lean_error_map_8_gridpast1"
+    ]
+  ],
+  "rank": 32,
+  "stats": true,
+  "post": [
+    [
+      "choice_dev.py",
+      "f4"
+    ]
+  ]
+}

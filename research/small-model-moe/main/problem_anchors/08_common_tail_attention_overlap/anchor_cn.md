@@ -1,5 +1,21 @@
 # 共享 Attention 中的公共分差与长尾更新重叠
 
+[08.07　只限本行和两词的差别](subanchors/08_07_record_scope_anchor.md) · [E15 独立复核](../../experiments/08_common_tail_attention_overlap/E15_record_scope/protocol.md)
+
+[08.06　问题与记录中的同词角色](subanchors/08_06_joint_roles_anchor.md) · [E14 联合检索](../../experiments/08_common_tail_attention_overlap/E14_joint_roles/protocol.md)
+
+[08.05　首轮怎样组织记录和提问](subanchors/08_05_first_read_anchor.md) · [E13 位置读取干预](../../experiments/08_common_tail_attention_overlap/E13_first_read/protocol.md)
+
+[08.04　未练格与条件复用](subanchors/08_04_condition_reuse_anchor.md) · [E12 训练干预与角色对照](../../experiments/08_common_tail_attention_overlap/E12_condition_reuse/protocol.md)
+
+[08.03　条件能否跨物品复用并引导下一轮选择](subanchors/08_03_condition_loop_anchor.md) · [E11 单条件与组合](../../experiments/08_common_tail_attention_overlap/E11_condition_loop/protocol.md) · [12 月 16 日记录](../../explore/1216_condition_loop/log.md)
+
+**总目标是保住已有能力，让模型用更少的训练词元学会并持续答对低频组合。** 我们要据此判断 Attention 中哪些计算值得共享，哪些更新值得分开。
+
+**当前审阅 [08.02　模型能否利用 Common 选中长尾组合所需的证据？](subanchors/08_02_common_guided_selection_anchor.md)** V5 假设能选对组。现在要检验，模型从上文提取的粗信息能否帮助它自己选对组。
+
+[08.01](subanchors/08_01_common_tail_function_anchor.md)保留城镇任务中跨情境复用的判据。下文保留各版实验原有的分组与分母。
+
 ## 1. Problem Definition
 
 在公共预测已经学稳的模型里，公共信息会压低多少长尾证据的注意力权重？保留已有预测又会限制多少长尾更新？用理论 v1 的 \(A\) 和 \(\kappa\) 估计这两种影响，为 Attention 内部的 QKV 拆分提供依据。两路拆分后仍读取完整语境。[理论 v1](/root/.codex/attachments/52854b6b-6ffc-4eb2-b368-1f0b8344b6d2/共享与分离长尾学习效率_v1.md) · [双路 Attention 问题](../04_independent_qk/anchor_cn.md)

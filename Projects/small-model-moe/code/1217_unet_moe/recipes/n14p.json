@@ -1,0 +1,96 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2831,
+    2832,
+    2833
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "role_self",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "heads",
+      "content_path": "self"
+    },
+    {
+      "label": "role_split",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "heads",
+      "content_path": "split"
+    },
+    {
+      "label": "role_condition",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "heads",
+      "content_path": "condition"
+    }
+  ],
+  "restart_labels": [
+    "role_self",
+    "role_split",
+    "role_condition"
+  ],
+  "compact": true
+}

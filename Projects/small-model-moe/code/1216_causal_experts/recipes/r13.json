@@ -1,0 +1,40 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2741
+  ],
+  "queues": [
+    [
+      "risk_all_10_operator_sig_diff_unit_4_128_gridpast1",
+      "risk_all_10_operator_sig_both_unit_4_128_gridpast1",
+      "risk_all_10_operator_gated_diff_unit_4_128_gridpast1",
+      "risk_all_10_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_operator_post_both_unit_4_128_gridpast1",
+      "risk_all_10_operator_sig_local_unit_4_128_gridpast1",
+      "risk_all_10_operator_gated_both_fixed_4_128_gridpast1",
+      "risk_all_10_queries_sig_diff_4_32_gridpast1",
+      "risk_all_10_study_select_4_64_gridpast1",
+      "risk_all_10_dense"
+    ],
+    [
+      "risk_all_10_operator_sig_diff_free_4_128_gridpast1",
+      "risk_all_10_operator_sig_both_free_4_128_gridpast1",
+      "risk_all_10_operator_gated_diff_free_4_128_gridpast1",
+      "risk_all_10_operator_gated_both_free_4_128_gridpast1",
+      "risk_all_10_operator_flat_both_unit_4_128_gridpast1",
+      "risk_all_10_operator_gated_local_unit_4_128_gridpast1",
+      "risk_all_10_operator_sig_diff_unit_1_128_gridpast1",
+      "risk_all_10_study_post_4_128_gridpast1",
+      "risk_all_10_study_count_4_128_gridpast1",
+      "risk_all_10_gridpast1"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "choice_dev.py",
+      "r13"
+    ]
+  ]
+}

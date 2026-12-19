@@ -1,0 +1,30 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2702
+  ],
+  "queues": [
+    [
+      "dense",
+      "join_4_mix_full_past1",
+      "join_4_pool_short_past1"
+    ],
+    [
+      "one",
+      "vector_4_pool_r64_full",
+      "join_4_pool_full_gridpast1"
+    ],
+    [
+      "past1",
+      "vector_1_pool_r160_full",
+      "join_4_pool_full_past1"
+    ],
+    [
+      "gridpast1",
+      "join_1_pool_full_past1",
+      "join_4_token_full_past1"
+    ]
+  ],
+  "stats": true
+}

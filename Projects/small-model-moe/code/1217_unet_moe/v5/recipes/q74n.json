@@ -1,0 +1,122 @@
+{
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "warm_run": "q4d",
+  "warm_label": "rows08",
+  "prior_run": "q6c",
+  "arms": [
+    {
+      "label": "o0r0",
+      "table": "role",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o0r1",
+      "table": "role",
+      "read": "oracle",
+      "lr": 0.24,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o1r0",
+      "table": "public_attention",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o1r1",
+      "table": "public_attention",
+      "read": "oracle",
+      "lr": 0.24,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o2r0",
+      "table": "cooccurrence",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o2r1",
+      "table": "cooccurrence",
+      "read": "oracle",
+      "lr": 0.24,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o3r0",
+      "table": "echo_one",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o3r1",
+      "table": "echo_one",
+      "read": "oracle",
+      "lr": 0.24,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o4r0",
+      "table": "token_shuffle",
+      "read": "oracle",
+      "lr": 0.09,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "o4r1",
+      "table": "token_shuffle",
+      "read": "oracle",
+      "lr": 0.24,
+      "router_lr": 0,
+      "init": "neutral",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    }
+  ]
+}

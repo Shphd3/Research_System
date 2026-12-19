@@ -1,0 +1,34 @@
+{
+  "batch": 64,
+  "rows": 65536,
+  "seeds": [
+    2101,
+    2102
+  ],
+  "queues": [
+    [
+      "risk_all_10_delta_simultaneous_factor_innovation_tanh_248_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_delta_simultaneous_full_innovation_tanh_4_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_delta_simultaneous_factor_innovation_sparse_248_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_delta_simultaneous_factor_innovation_positive_248_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_delta_simultaneous_factor_innovation_flat_248_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_delta_simultaneous_factor_innovation_relu_248_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_delta_simultaneous_factor_event_tanh_248_8_100_contrast_sphere_100_25_exp_event_4_128_gridpast1"
+    ]
+  ],
+  "data": [
+    "corpus_alias_nested101",
+    "corpus_alias_nested102"
+  ],
+  "worlds": [
+    101,
+    102
+  ],
+  "conditions": [
+    "nested"
+  ],
+  "rank": 64,
+  "epochs": 2,
+  "source_smoke": "s4547smoke",
+  "parent_epochs": 0
+}

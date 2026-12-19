@@ -1,0 +1,171 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "fc0r2",
+      "mode": "ffn",
+      "family": "fc0",
+      "view": "none",
+      "credit": "likelihood",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.001
+      },
+      "adjust": "native",
+      "gains": "none"
+    },
+    {
+      "label": "fc1r2",
+      "mode": "ffn",
+      "family": "fc1",
+      "view": "none",
+      "credit": "posterior",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.001
+      },
+      "adjust": "native",
+      "gains": "none"
+    },
+    {
+      "label": "fc2r2",
+      "mode": "ffn",
+      "family": "fc2",
+      "view": "none",
+      "credit": "swapped",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.001
+      },
+      "adjust": "native",
+      "gains": "none"
+    },
+    {
+      "label": "fc3r2",
+      "mode": "ffn",
+      "family": "fc3",
+      "view": "none",
+      "credit": "winner",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.001
+      },
+      "adjust": "native",
+      "gains": "none"
+    },
+    {
+      "label": "fc4r2",
+      "mode": "ffn",
+      "family": "fc4",
+      "view": "none",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gain": 0.0162
+      },
+      "adjust": "fixed",
+      "gains": "shared"
+    },
+    {
+      "label": "fc5r2",
+      "mode": "ffn",
+      "family": "fc5",
+      "view": "none",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gain": 0.0162
+      },
+      "adjust": "fixed",
+      "gains": "private"
+    },
+    {
+      "label": "fc6r2",
+      "mode": "ffn",
+      "family": "fc6",
+      "view": "none",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.001,
+        "gain": 0.0162
+      },
+      "adjust": "native",
+      "gains": "private"
+    },
+    {
+      "label": "fc7r2",
+      "mode": "ffn",
+      "family": "fc7",
+      "view": "prefix+scores",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.0162
+      },
+      "adjust": "prefix",
+      "gains": "none"
+    },
+    {
+      "label": "fc8r2",
+      "mode": "ffn",
+      "family": "fc8",
+      "view": "prefix+scores",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.0162
+      },
+      "adjust": "lag",
+      "gains": "none"
+    },
+    {
+      "label": "fc9r2",
+      "mode": "ffn",
+      "family": "fc9",
+      "view": "prefix+scores",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.0162,
+        "gain": 0.0162
+      },
+      "adjust": "prefix",
+      "gains": "private"
+    },
+    {
+      "label": "fc10r2",
+      "mode": "ffn",
+      "family": "fc10",
+      "view": "prefix+scores",
+      "credit": "native",
+      "cut": 0.95,
+      "lr": {
+        "gate": 0.0162,
+        "gain": 0.0162
+      },
+      "adjust": "lag",
+      "gains": "private"
+    }
+  ]
+}

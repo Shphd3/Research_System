@@ -1,0 +1,84 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "Projects/small-model-moe/code/1217_unet_moe/storage_review.py",
+    "--db",
+    "/tmp/qkv5-storage-20261217T1630.sqlite",
+    "--catalog",
+    "assets/catalog.json",
+    "--out",
+    "/data/250010109/storage_cleanup_manifests/review-20261217T1630Z-merged/listing",
+    "--plan",
+    "/data/250010109/storage_cleanup_manifests/review-20261217T1630Z-merged/plan.json"
+  ],
+  "plan_sha256": "e83667cf6605d41b651e84649f0a7db0a922a9c3b75f29a5ddb0ea88f56fe307",
+  "catalog_sha256": "a302153ca9ad08b81a54e0326310f28c294e28575a34910bb8d6cdbc8b99cc54",
+  "root": "/data/250010109",
+  "snapshot": {
+    "inodes": 986960,
+    "allocated": 1617989771264,
+    "size": 1615543951217
+  },
+  "by_root_index": {
+    "0": {
+      "inodes": 355701,
+      "allocated": 280355991552,
+      "size": 279377842078
+    },
+    "1": {
+      "inodes": 193584,
+      "allocated": 515265490944,
+      "size": 514837440363
+    },
+    "2": {
+      "inodes": 359802,
+      "allocated": 802452074496,
+      "size": 801589897169
+    },
+    "3": {
+      "inodes": 77732,
+      "allocated": 16059224064,
+      "size": 15882097090
+    },
+    "4": {
+      "inodes": 59,
+      "allocated": 8011776,
+      "size": 7878451
+    },
+    "5": {
+      "inodes": 33,
+      "allocated": 1203716096,
+      "size": 1203644186
+    },
+    "6": {
+      "inodes": 46,
+      "allocated": 2644496384,
+      "size": 2644394329
+    },
+    "7": {
+      "inodes": 3,
+      "allocated": 765952,
+      "size": 757551
+    }
+  },
+  "actionable": 9624,
+  "excluded": 14,
+  "exclusions_by_reason": {
+    "registered_probe_or_manifest": 14
+  },
+  "gross": 426941476864,
+  "estimated_net": 348364111872,
+  "open_check": {
+    "started": "2026-12-17T16:43:49.836165+00:00",
+    "finished": "2026-12-17T16:43:49.842694+00:00",
+    "processes": 46,
+    "descriptors": 456,
+    "races": 1,
+    "access_denied": 0,
+    "matched_inodes": 0
+  },
+  "scan_symlinks_excluded": null,
+  "symlinks": "The snapshot producer omits symlinks and supplies no count. Current matched symlinks appear in exclusions.csv.",
+  "accounting": "Each snapshot inode contributes once globally and once per root index where observed. An inode shared across root indices can appear in multiple root totals. Maximum recorded sizes are used for repeated identities. Rule totals assign each candidate to its first match. Directory prefixes cover descendants. Duplicate paths, duplicate inodes and multiple links are excluded from actionable totals.",
+  "scope": "Descriptor check covers visible local processes at the recorded time. Permission denials and races are counted. This inventory is advisory and does not authorize operations."
+}

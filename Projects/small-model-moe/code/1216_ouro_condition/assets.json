@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "ouro_14b_574fa66",
+      "title_cn": "Ouro-1.4B 官方快照 574fa66",
+      "category": "checkpoint",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_rank/input/ouro",
+          "expected": "directory",
+          "probes": [
+            {
+              "path": "config.json"
+            },
+            {
+              "path": "configuration_ouro.py"
+            },
+            {
+              "path": "modeling_ouro.py"
+            },
+            {
+              "path": "model.safetensors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ouro_14b_tokenizer_574fa66",
+      "title_cn": "Ouro-1.4B 官方分词器",
+      "category": "tokenizer",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_rank/input/ouro/tokenizer.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "ouro_condition_prompts_121607_121609",
+      "title_cn": "独立的来源和迁移表",
+      "category": "dataset",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_condition/test.json",
+          "expected": "file"
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_condition/source.json",
+          "expected": "file"
+        },
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_condition/development.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "ouro_condition_position_121617",
+      "title_cn": "跨位置验证用表",
+      "category": "dataset",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_condition/position.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "ouro_condition_kv_121627",
+      "title_cn": "单轮键值传递验证",
+      "category": "dataset",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_condition/when.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "ouro_condition_repeat_121637",
+      "title_cn": "单轮键值复核",
+      "category": "dataset",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_ouro_condition/repeat.json",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

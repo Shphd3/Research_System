@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-16T02:24:09.481974+00:00",
+  "context": {
+    "host": "app-110ebd7841a6480ebe272362b5d54844-6cd8b84d9b-vlqdc",
+    "real_uid": 0,
+    "effective_uid": 0
+  },
+  "check_scope": "stat, one-byte file read, directory traversal/list and registered probes; no deserialization, full hashing, GPU, network or download",
+  "catalog": "/data/250010109/Research_System/assets/catalog.json",
+  "projects": [
+    {
+      "id": "small-model-moe",
+      "title_cn": "小模型长尾学习与专家分工",
+      "category": "project",
+      "projects": [],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PROJECT_ENTRYPOINTS",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/Projects/small-model-moe",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "project_root",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/README.md",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 2681,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/Research_System/Projects/small-model-moe/code",
+              "expected": "directory",
+              "status": "LISTABLE_DIRECTORY",
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ],
+      "required_for_selection": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "data_cl_e15_timing_20261216_v1",
+      "title_cn": "E15 与 E13 冻结状态。192 张新常规表选读取轮次，256 张新低频表做交叉验证。工程与两批各 12 个世界。",
+      "category": "dataset",
+      "projects": [
+        "small-model-moe"
+      ],
+      "access_status": "ACCESSIBLE",
+      "payload_status": "PREPARED_DATA_PRESENT",
+      "required_access_passed": true,
+      "strict_passed": true,
+      "loading_or_scientific_eligibility": "NOT_CHECKED",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing",
+          "expected": "directory",
+          "status": "LISTABLE_DIRECTORY",
+          "ok": true,
+          "role": "primary",
+          "required": true,
+          "probes": [
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/manifest.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 4262,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82201.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82201.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37680,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82202.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82202.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37772,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82203.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82203.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37645,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82204.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82204.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37689,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82205.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82205.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37858,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82206.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82206.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37717,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82207.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82207.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37780,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82208.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82208.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37755,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82209.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82209.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37786,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82210.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82210.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37673,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82211.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82211.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37701,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82212.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82212.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37731,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82400.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82400.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37662,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82401.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82401.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37696,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82402.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82402.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37616,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82403.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82403.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37710,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82404.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82404.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37694,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82405.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82405.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37753,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82406.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82406.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37647,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82407.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82407.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37762,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82408.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82408.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37700,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82409.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82409.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37724,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82410.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82410.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37717,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82411.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82411.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37778,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82412.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 239,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/82412.npz",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 37697,
+              "ok": true,
+              "required": true
+            },
+            {
+              "path": "/data/250010109/MoE_Router/experiments/1216_condition_loop/inputs/e15_timing/vocab.json",
+              "expected": "file",
+              "status": "READABLE_FILE",
+              "size_bytes": 730,
+              "ok": true,
+              "required": true
+            }
+          ],
+          "qualified_access": true
+        }
+      ]
+    }
+  ],
+  "selected_required_failures": []
+}

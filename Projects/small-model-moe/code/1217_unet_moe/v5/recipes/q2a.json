@@ -1,0 +1,182 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.055,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "share",
+      "mode": "shared",
+      "q": 0.012,
+      "v": 0.006,
+      "a": 0.02,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "shareramp",
+      "mode": "shared",
+      "q": 0.05,
+      "v": 0.006,
+      "a": 0.025,
+      "ramp": 0.25,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "shareonly",
+      "mode": "shared",
+      "q": 0,
+      "v": 0.006,
+      "a": 0.03,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "state",
+      "mode": "tied",
+      "q": [
+        0.006,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.006,
+      "a": 0.02,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "oracle",
+      "mode": "oracle",
+      "q": [
+        0.006,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.006,
+      "a": 0.02,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "fake",
+      "mode": "permuted",
+      "q": [
+        0.006,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.006,
+      "a": 0.02,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "oracleonly",
+      "mode": "oracle",
+      "q": [
+        0.006,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.006,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "stateonly",
+      "mode": "tied",
+      "q": [
+        0.006,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.006,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "splitlow",
+      "mode": "oracle",
+      "q": 0.012,
+      "v": 0.006,
+      "a": 0.02,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "fakelow",
+      "mode": "permuted",
+      "q": 0.012,
+      "v": 0.006,
+      "a": 0.02,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "splitfast",
+      "mode": "oracle",
+      "q": [
+        0.006,
+        0.07,
+        0.09,
+        0.12
+      ],
+      "v": 0.002,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "statefast",
+      "mode": "tied",
+      "q": [
+        0.006,
+        0.07,
+        0.09,
+        0.12
+      ],
+      "v": 0.002,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    }
+  ]
+}

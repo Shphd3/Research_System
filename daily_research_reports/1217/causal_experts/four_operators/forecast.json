@@ -1,0 +1,28 @@
+{
+  "arch": {
+    "arm": "operator_gated_both_unit_4_128_gridpast1",
+    "vocab": 8192,
+    "span": 256,
+    "dim": 256,
+    "layers": 4,
+    "heads": 4,
+    "rank": 128
+  },
+  "train_arm": "risk_all_10_operator_gated_both_unit_4_128_gridpast1",
+  "seed": 2741,
+  "stage": "r13b",
+  "targets": 52650496,
+  "params": 6557799,
+  "hashes": {
+    "expert.py": "19c927eefc48a9695c6923f6fa2120e41bdebcb870ee4b754222e99d4fbb3237",
+    "model.py": "5fdd46e9581ecc2774297eca4ba23a4e35805cb593877406fb05fb40712436f3",
+    "next_token.py": "392fbdda3294e0b768ec0c23b3f7f8806c07018a5c613c8babfaa7fa9ad76427",
+    "operator_memory.py": "44ec8bb9990d2cdc4f0dc05955db9d32512804ce4316f1e9956616664885260f",
+    "queries.py": "105eb0c2670947a2c953ace418b7c484b19b072c3a69d49309fead9fac7950c8",
+    "salient.py": "99c8c63723c426d4f4f13413a2572de1e05c644a5ac83e8fd6e7ae8b1720d045",
+    "stream.py": "40bdfc61ac3a7a2700400b79988d5acd9b51995a4cd98e4acdf9022f462d2fe2",
+    "tokenizer.json": "a7ea791eb4ef45dff37ad132339a428bda711053838f971d6e559356e0b45b4b",
+    "weights.npz": "df3503754f3b720fbe4ccd8372a19d286a75a0859fd40c33b60922257be0385c"
+  },
+  "checkpoint": "a67c2c92040d91f632c726ef1c76a0d6cf76ef3abf82a3fc8eacf3affa9451f5"
+}

@@ -1,0 +1,34 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2704
+  ],
+  "queues": [
+    [
+      "dense",
+      "ffn_4_top2",
+      "tilt_8_track_dense",
+      "tilt_16_track_gridpast1"
+    ],
+    [
+      "cplm",
+      "factor_8_raw_dense",
+      "tilt_8_static_gridpast1",
+      "tilt_8_track_gridpast1"
+    ],
+    [
+      "one",
+      "gridpast1",
+      "tilt_8_brief_gridpast1",
+      "tilt_16_static_gridpast1"
+    ],
+    [
+      "tilt_8_static_dense",
+      "factor_8_raw_gridpast1",
+      "join_4_pool_full_gridpast1",
+      "tilt_16_track_dense"
+    ]
+  ],
+  "stats": true
+}

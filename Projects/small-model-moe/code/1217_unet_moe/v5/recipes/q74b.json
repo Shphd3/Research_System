@@ -1,0 +1,276 @@
+{
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "warm_run": "q4d",
+  "warm_label": "rows08",
+  "prior_run": "q6c",
+  "arms": [
+    {
+      "label": "t0b0r0",
+      "table": "public_attention",
+      "read": "four",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b0r1",
+      "table": "public_attention",
+      "read": "four",
+      "lr": 0.18,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b0r2",
+      "table": "public_attention",
+      "read": "four",
+      "lr": 0.36,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b0r3",
+      "table": "public_attention",
+      "read": "four",
+      "lr": 0.18,
+      "router_lr": 0.016,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b1r0",
+      "table": "public_attention",
+      "read": "blend",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b1r1",
+      "table": "public_attention",
+      "read": "blend",
+      "lr": 0.18,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b1r2",
+      "table": "public_attention",
+      "read": "blend",
+      "lr": 0.36,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b1r3",
+      "table": "public_attention",
+      "read": "blend",
+      "lr": 0.18,
+      "router_lr": 0.016,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b2r0",
+      "table": "public_attention",
+      "read": "direct",
+      "lr": 0.03,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b2r1",
+      "table": "public_attention",
+      "read": "direct",
+      "lr": 0.09,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b2r2",
+      "table": "public_attention",
+      "read": "direct",
+      "lr": 0.18,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b2r3",
+      "table": "public_attention",
+      "read": "direct",
+      "lr": 0.36,
+      "router_lr": 0.016,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b0r0",
+      "table": "cooccurrence",
+      "read": "four",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b0r1",
+      "table": "cooccurrence",
+      "read": "four",
+      "lr": 0.18,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b0r2",
+      "table": "cooccurrence",
+      "read": "four",
+      "lr": 0.36,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b0r3",
+      "table": "cooccurrence",
+      "read": "four",
+      "lr": 0.18,
+      "router_lr": 0.016,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b1r0",
+      "table": "cooccurrence",
+      "read": "blend",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b1r1",
+      "table": "cooccurrence",
+      "read": "blend",
+      "lr": 0.18,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b1r2",
+      "table": "cooccurrence",
+      "read": "blend",
+      "lr": 0.36,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b1r3",
+      "table": "cooccurrence",
+      "read": "blend",
+      "lr": 0.18,
+      "router_lr": 0.016,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b2r0",
+      "table": "cooccurrence",
+      "read": "direct",
+      "lr": 0.03,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b2r1",
+      "table": "cooccurrence",
+      "read": "direct",
+      "lr": 0.09,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b2r2",
+      "table": "cooccurrence",
+      "read": "direct",
+      "lr": 0.18,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b2r3",
+      "table": "cooccurrence",
+      "read": "direct",
+      "lr": 0.36,
+      "router_lr": 0.016,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    }
+  ]
+}

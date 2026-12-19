@@ -1,0 +1,59 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2720,
+    2721,
+    2722
+  ],
+  "queues": [
+    [
+      "dense",
+      "hybrid_4_16_p60_always_gridpast1",
+      "hybrid_1_42_p60_always_gridpast1"
+    ],
+    [
+      "gridpast1",
+      "hybrid_0_16_p60_always_gridpast1",
+      "hybrid_4_16_p0_always_gridpast1"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "confirm.py",
+      "r10"
+    ]
+  ],
+  "assets": [
+    "ce1216_text",
+    "ce1216_corpus_cloze"
+  ],
+  "also_check": [
+    "corpus_cloze"
+  ],
+  "cuts": {
+    "hybrid_4_16_p60_always_gridpast1": [
+      [
+        "edit"
+      ],
+      [
+        "memory"
+      ],
+      [
+        "uniform"
+      ],
+      [
+        "rotate"
+      ]
+    ]
+  },
+  "contrast_keys": [
+    "dense",
+    "hybrid_4_16_p60_always_gridpast1",
+    "hybrid_1_42_p60_always_gridpast1",
+    "gridpast1",
+    "hybrid_0_16_p60_always_gridpast1",
+    "hybrid_4_16_p0_always_gridpast1"
+  ]
+}

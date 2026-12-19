@@ -1,0 +1,42 @@
+{
+  "batch": 64,
+  "rows": 65536,
+  "seeds": [
+    2022,
+    2023
+  ],
+  "queues": [
+    [
+      "risk_all_10_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_write20_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_operator_post_both_unit_4_128_gridpast1",
+      "risk_all_10_operator_sig_both_unit_4_128_gridpast1",
+      "risk_all_10_write20_operator_sig_both_unit_4_128_gridpast1",
+      "risk_all_10_average_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_write20_average_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_nonlinear_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_write20_nonlinear_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_feature_gated_both_top32_256_128_gridpast1",
+      "risk_all_10_feature_gatep_both_top32_256_128_gridpast1",
+      "risk_all_10_feature_gated_both_relu_256_128_gridpast1",
+      "risk_all_10_feature_gatep_both_relu_256_128_gridpast1",
+      "risk_all_10_feature_sig_both_top32_256_128_gridpast1",
+      "risk_all_10_feature_signp_both_top32_256_128_gridpast1",
+      "risk_all_10_feature_gated_static_top32_384_128_gridpast1",
+      "risk_all_10_feature_gatep_static_top32_384_128_gridpast1",
+      "risk_all_10_queries_sig_diff_2_54_gridpast1",
+      "risk_all_10_queries_plus_diff_2_54_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_write20_aligned_grouped_32_top_plain_bal_soft_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gated_both_top32_256_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gatep_both_top32_256_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gated_both_relu_256_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gatep_both_relu_256_128_gridpast1"
+    ]
+  ],
+  "data": [
+    "corpus_rare32w22",
+    "corpus_rare32w23"
+  ],
+  "rank": 64
+}

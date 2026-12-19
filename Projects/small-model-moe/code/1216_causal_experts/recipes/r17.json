@@ -1,0 +1,147 @@
+{
+  "batch": 32,
+  "rows": 76544,
+  "seeds": [
+    29110,
+    29111,
+    29112,
+    29113,
+    29114,
+    29115,
+    29116,
+    29117,
+    29118,
+    29120,
+    29121,
+    29122,
+    29123,
+    29124,
+    29125,
+    29126,
+    29127,
+    29128,
+    29130,
+    29131,
+    29132,
+    29133,
+    29134,
+    29135,
+    29136,
+    29137,
+    29138
+  ],
+  "queues": [
+    [
+      "dense",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_study_select_1_144_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gatep_both_top32_256_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_raw_8_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_raw_dense",
+      "risk_all_10_aligned_fair_top_plain_raw_pairedwidth",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_study_select_1_144_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_tied_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_contrast_sphere_100_25_exp_event_4_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_pairedwidth",
+      "risk_all_10_aligned_fair_top_plain_bal_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_tied_8_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_contrast_sphere_100_25_exp_event_4_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_aux_dense",
+      "risk_all_10_aligned_fair_top_plain_aux_pairedwidth",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_exp_event_0_4_128_gridpast1"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "confirm.py",
+      "r17"
+    ]
+  ],
+  "assets": [
+    "ce1216_corpus_wikimix",
+    "ce1216_corpus_cloze"
+  ],
+  "also_check": [
+    "corpus_cloze"
+  ],
+  "eval_source": "corpus_wikimix",
+  "contrast_keys": [
+    "dense",
+    "risk_all_10_aligned_fair_top_plain_raw_dense",
+    "risk_all_10_aligned_fair_top_plain_bal_dense",
+    "risk_all_10_aligned_fair_top_plain_aux_dense",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_dense",
+    "risk_all_10_aligned_fair_top_plain_raw_pairedwidth",
+    "risk_all_10_aligned_fair_top_plain_bal_pairedwidth",
+    "risk_all_10_aligned_fair_top_plain_aux_pairedwidth",
+    "risk_all_10_aligned_fair_top_plain_bal_study_select_1_144_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_study_select_1_144_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_operator_gated_both_unit_4_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_operator_gated_both_unit_4_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gatep_both_top32_256_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_raw_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_aux_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_tied_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_tied_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_raw_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_innov_exp_event_0_4_128_gridpast1"
+  ],
+  "cuts": {},
+  "primary": [
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_dense",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_operator_gated_both_unit_4_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_feature_gatep_both_top32_256_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_raw_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_contrast_sphere_100_25_exp_event_4_128_gridpast1"
+  ],
+  "data": "corpus_wikimix",
+  "reference_positions_in_r16": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    9,
+    10,
+    11,
+    27,
+    29,
+    35,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    48,
+    68,
+    70,
+    72
+  ]
+}

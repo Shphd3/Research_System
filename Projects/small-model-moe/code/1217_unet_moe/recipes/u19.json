@@ -1,0 +1,485 @@
+{
+  "data": "books",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "cs",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "ind",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "independent",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "ss",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "state",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "flat",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "shared",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "cr",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "read",
+      "pieces": 4
+    },
+    {
+      "label": "sr",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "state",
+      "detail": "read",
+      "pieces": 4
+    },
+    {
+      "label": "indr",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "independent",
+      "detail": "read",
+      "pieces": 4
+    },
+    {
+      "label": "cc",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "coarse",
+      "pieces": 4
+    },
+    {
+      "label": "cp",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "product",
+      "pieces": 4
+    },
+    {
+      "label": "cs_small",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 4,
+      "gain_local": 0.5
+    },
+    {
+      "label": "cs_large",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 4,
+      "gain_local": 2
+    },
+    {
+      "label": "cs2",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 2
+    },
+    {
+      "label": "ind2",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "independent",
+      "detail": "state",
+      "pieces": 2
+    },
+    {
+      "label": "ss2",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "state",
+      "detail": "state",
+      "pieces": 2
+    },
+    {
+      "label": "cs8",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 8
+    },
+    {
+      "label": "ind8",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "independent",
+      "detail": "state",
+      "pieces": 8
+    },
+    {
+      "label": "ss8",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "state",
+      "detail": "state",
+      "pieces": 8
+    },
+    {
+      "label": "cs_bal",
+      "engine": "group_route",
+      "balance": "bal",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "flat_bal",
+      "engine": "group_route",
+      "balance": "bal",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "shared",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "ind_bal",
+      "engine": "group_route",
+      "balance": "bal",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "independent",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "cs_raw",
+      "engine": "group_route",
+      "balance": "raw",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "flat_raw",
+      "engine": "group_route",
+      "balance": "raw",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "shared",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "ind_raw",
+      "engine": "group_route",
+      "balance": "raw",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "cc",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "independent",
+      "detail": "state",
+      "pieces": 4
+    },
+    {
+      "label": "cs_mm",
+      "engine": "group_route",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 1,
+      "qsrc": "mm",
+      "ksrc": "mm",
+      "vsrc": "ll",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "prior": "coarse",
+      "detail": "state",
+      "pieces": 4
+    }
+  ],
+  "post_rates": {
+    "all": 0.1,
+    "token": 2,
+    "experts": 0.5
+  }
+}

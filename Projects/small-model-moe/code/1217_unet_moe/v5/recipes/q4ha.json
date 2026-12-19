@@ -1,0 +1,332 @@
+{
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "warm_run": "q4d",
+  "warm_label": "rows08",
+  "prior_run": "q6c",
+  "arms": [
+    {
+      "label": "s0",
+      "mode": "scalar",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "s1",
+      "mode": "scalar",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "s2",
+      "mode": "scalar",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "s3",
+      "mode": "scalar",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b0",
+      "mode": "bilinear",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.003,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b1",
+      "mode": "bilinear",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.01,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b2",
+      "mode": "bilinear",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b3",
+      "mode": "bilinear",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "g0",
+      "mode": "groups2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "g1",
+      "mode": "groups2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "g2",
+      "mode": "groups2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "g3",
+      "mode": "groups2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "h0",
+      "mode": "groups4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "h1",
+      "mode": "groups4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "h2",
+      "mode": "groups4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "h3",
+      "mode": "groups4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "r0",
+      "mode": "random2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "r1",
+      "mode": "random2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "r2",
+      "mode": "random2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "r3",
+      "mode": "random2",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "w0",
+      "mode": "random4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "w1",
+      "mode": "random4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "w2",
+      "mode": "random4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "w3",
+      "mode": "random4",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    }
+  ]
+}

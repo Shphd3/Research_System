@@ -1,0 +1,64 @@
+{
+  "batch": 64,
+  "rows": 65536,
+  "seeds": [
+    2111,
+    2112,
+    2113,
+    2114,
+    2115,
+    2116,
+    2117,
+    2118
+  ],
+  "queues": [
+    [
+      "risk_all_10_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_contrast_linear_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_innov_exp_event_0_4_128_gridpast1",
+      "risk_all_10_onefn_nonlinear_exp_event_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_contrast_sphere_100_25_exp_event_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_exp_event_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_onefn_nonlinear_exp_event_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_wider312"
+    ]
+  ],
+  "data": [
+    "corpus_alias_switch111",
+    "corpus_alias_switch112",
+    "corpus_alias_switch113",
+    "corpus_alias_switch114",
+    "corpus_alias_switch115",
+    "corpus_alias_switch116",
+    "corpus_alias_switch117",
+    "corpus_alias_switch118"
+  ],
+  "worlds": [
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118
+  ],
+  "conditions": [
+    "nested"
+  ],
+  "rank": 64,
+  "data_variant": "switch",
+  "source_smoke": "s4142smoke",
+  "epochs": 2,
+  "paired": "s48",
+  "paired_ids": [
+    0,
+    1,
+    2,
+    3,
+    9,
+    12,
+    13,
+    16
+  ]
+}

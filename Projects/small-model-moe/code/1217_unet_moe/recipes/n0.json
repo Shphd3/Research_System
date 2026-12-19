@@ -1,0 +1,100 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    812310,
+    812311
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 258,
+    "validation": 128,
+    "curve_rows": 64,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "std_aux",
+      "balance": "aux"
+    },
+    {
+      "label": "cf_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf"
+    },
+    {
+      "label": "stack_bal",
+      "balance": "bal",
+      "trunk": "stack"
+    },
+    {
+      "label": "joint",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1
+    },
+    {
+      "label": "qv",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "lf",
+      "esrc": "rr",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "split_c",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "coarse",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "lf",
+      "esrc": "rx",
+      "parts": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}

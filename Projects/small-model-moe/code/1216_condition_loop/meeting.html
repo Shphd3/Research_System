@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>公共条件如何帮助学习少见组合 · 组会</title>
+<style>
+:root{--paper:#fff;--ink:#172b40;--muted:#506277;--base:#e0e7ed;--teal:#007068;--blue:#15599d;--orange:#a63e10;--wash:#f4f7f9;--green:#e2f4ee;--pale:#fff2e6;--nav:#f2f7f8}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 "Noto Sans CJK SC","Source Han Sans SC",system-ui,"Microsoft Yahei",sans-serif;letter-spacing:.01em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+::selection{background:#c4e7e2}
+html{scroll-padding-top:95px}header,main,nav>div,footer{width:min(1110px,calc(100% - 54px));margin:auto}
+header{padding:42px 0 24px}
+header .sup{display:flex;justify-content:space-between;font-weight:600;font-size:14px;letter-spacing:.095em;color:var(--teal);align-items:baseline}
+h1,h2,h3,h4{line-height:1.45;letter-spacing:0}
+h1{font-size:clamp(27px,4vw,42px);margin:11px 0}
+header p{color:var(--muted);max-width:850px;margin:5px 0;font-size:18px}
+h2{margin:44px 0 20px;padding:10px 0;border-bottom:1px solid var(--base);font-size:26px}
+h3{margin:34px 0 9px;font-size:21px;max-width:1010px}
+p{margin:11px 0;max-width:880px}p strong,li strong{font-weight:670}ol,ul{max-width:938px;padding-left:1.7em}li{padding:.2em .2em .3em .1em}
+ol>li::marker{font-size:1em;font-weight:700;color:var(--teal)}blockquote{margin:18px 0 25px;background:var(--wash);padding:10px 24px;border-left:4px solid var(--teal);max-width:962px}
+table{border-collapse:collapse;white-space:normal;font-size:16px;line-height:1.65;margin:12px 0;width:100%;text-align:left}td,th{padding:10px 12px;border-bottom:1px solid var(--base);vertical-align:middle}th{background:var(--wash);font-weight:600}
+.tabler{overflow-x:auto}article .tabler table{min-width:630px}code{font-size:.93em;font-family:ui-monospace,monospace;background:var(--wash);border-radius:3px;padding:.12em .3em}
+figure{margin:14px 0 28px;border:1px solid var(--base);border-radius:6px;background:#fff;overflow:hidden;break-inside:avoid}
+.fig{overflow:auto;overscroll-behavior-inline:contain;scrollbar-color:#b7c9ce var(--wash)}
+.fig svg{display:block;width:100%;height:auto;min-width:878px}
+figure figcaption{background:#f7fafa;border-top:1px solid var(--base);display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:43px;padding:6px 14px;font-size:14px;color:var(--muted)}
+.summary .fig svg{min-width:878px} .art-buttons{display:flex;gap:6px} button,select,input{font:inherit;letter-spacing:0}button,select,a{touch-action:manipulation}
+button,select{border:1px solid #abbbc7;color:var(--ink);background:var(--paper);border-radius:6px;padding:7px 12px;font-weight:500;cursor:pointer}
+button{font-size:15.5px;line-height:1.45}
+button:disabled{opacity:.54;cursor:default}button:hover:not(:disabled),select:hover{border-color:var(--teal);color:var(--teal)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{border-color:var(--teal);background:var(--teal);color:white}
+select{max-width:100%;font-size:16px;line-height:1.5}select option{background:white;color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e19024;outline-offset:2px}
+.art-buttons button{font-size:13px;padding:3px 10px;color:var(--teal)}
+a{color:var(--blue);text-underline-offset:.22em}nav{border-bottom:1px solid var(--base);border-top:1px solid var(--base);background:#f9fbfc;position:sticky;top:0;z-index:2}nav>div{display:flex;gap:22px;white-space:nowrap;overflow:auto}
+nav a{color:var(--muted);font-size:16px;padding:14px 2px 11px;text-decoration:none;border-bottom:3px solid transparent;font-weight:560;line-height:1.4}
+nav a[aria-current=page]{color:var(--teal);border-color:var(--teal)}
+nav a:hover{color:var(--blue)}
+nav a:last-child{margin-left:auto}
+main{min-height:65vh;padding:0 0 40px}section[data-view]{padding:1px 0 26px}
+.summary h2:first-of-type,article>h2:first-child{margin-top:24px}
+aside.help{border:1px solid var(--base);padding:18px 22px;margin:25px 0;background:#f7faf9}
+aside.help p{margin:5px 0}
+footer{padding:23px 0 42px;border-top:1px solid var(--base);color:var(--muted);font-size:14px}
+.kicker{font-size:14px;letter-spacing:.03em;color:var(--teal);font-weight:630}
+.tag{font-size:14px;font-weight:600;padding:2px 8px;background:#eaf2fc;color:var(--blue);border-radius:4px;display:inline-block}
+.minor{font-size:14.5px;color:var(--muted)}
+.small{font-size:15.5px;color:var(--muted)}
+.js-dynamic{display:none} .active .js-dynamic{display:block}
+.controls{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
+.controls label{font-size:14.5px;color:var(--muted);display:grid;gap:4px;min-width:0}
+.toolbar{padding:14px 0 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar b{margin-right:8px;font-size:16px}
+.coverage{margin:12px 0 19px;padding-left:14px;border-left:3px solid #5d958d}
+.chapterlead{font-size:18px;margin:10px 0 22px;max-width:850px}
+.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.sample{border:1px solid var(--base);border-radius:8px;padding:14px 17px;background:var(--paper)}
+.sample p{line-height:1.5}.sample .what{font-size:19px;font-weight:650;line-height:1.45;color:var(--blue)}
+.sample .what b{color:var(--ink)}
+.sample .subt{color:var(--muted);font-size:15px}
+.sample>.code-answer{border-top:1px solid var(--base);margin-top:16px;padding-top:11px}
+.sample table{font-size:16px;margin:10px 0}
+.sample table td,.sample table th{padding:6px 9px}
+.sample tr.mark{background:var(--green);font-weight:650}
+.sample .cue{font-size:14px;color:var(--teal)}
+mark{background:#ffe6c7;padding:1px 3px;color:#72311b;border-radius:2px}
+.bad{color:var(--orange);font-weight:650}.good{color:var(--teal);font-weight:650}
+.loop-select{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr));gap:10px;max-width:840px;margin:12px 0 8px}
+.loop-select button{display:grid;gap:3px;padding:10px 3px}
+.loop-select button span{font-size:14px}
+.readout{background:#eef6f5;padding:12px 20px;border-left:4px solid var(--teal)}
+.readout strong{font-size:22px;color:var(--ink)}
+.readout p{margin:3px auto 4px 0}
+details{margin-top:16px}summary{cursor:pointer;color:var(--blue);width:fit-content;font-weight:570}
+.summ{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.summ p{margin:2px 0}
+.ruleplot{overflow-x:auto;margin:15px 0 0}
+.ruleplot svg{min-width:830px;width:100%;height:auto}
+input[type=range]{width:min(600px,100%);cursor:pointer;accent-color:var(--teal)}
+.inter-label{display:flex;align-items:center;gap:15px;padding:4px 0}
+.inter-label output{white-space:nowrap;font-weight:bold}
+.emphasis{color:var(--blue);font-weight:650}
+#mobile{display:none}
+[hidden]{display:none!important}
+@media(max-width:790px){
+body{font-size:16px;line-height:1.7}
+header,main,nav>div,footer{width:calc(100% - 32px)}
+nav>div{gap:16px} nav a{font-size:15px;padding:12px 0 9px}
+header{padding:24px 0 18px}header .sup{font-size:12px;gap:10px}header p{font-size:16px}
+.twin{grid-template-columns:1fr;gap:9px}
+h2{font-size:23px;margin-top:30px}h3{font-size:19px}.sample{padding:13px}
+.controls{gap:12px}.controls label{width:100%}.controls select{width:100%}
+.toolbar{padding-bottom:12px}.toolbar b{width:100%}
+.loop-select{grid-template-columns:repeat(2,1fr)}
+.fig svg{min-width:830px}
+#mobile{display:block;margin-top:14px}
+figure figcaption{align-items:flex-start;flex-wrap:wrap}
+.inter-label{flex-wrap:wrap;gap:1px}
+}
+@media print{
+nav,.art-buttons,.toolbar,.controls,footer{display:none!important}
+figure{break-inside:avoid}.fig svg,.ruleplot svg{min-width:0;width:100%}
+body{font-size:12pt} h2,h3{break-after:avoid} header{padding-top:2px}
+}
+#pos-measures table{min-width:610px}#pos-measures .mark{background:#e3f3f1;font-weight:650}
+.dual{min-width:126px;height:13px;background:#cf692b;display:flex;border-radius:2px;overflow:hidden}
+.dual span{background:#2763a3;border-right:1px solid white}
+.sample tr.seek{background:#fff0dd;font-weight:650}
+
+section[data-view]>h2:first-child{margin-top:22px}
+.fit-btn{display:none}figure.whole .fig svg{min-width:0}
+.jump{display:flex;align-items:center;gap:1em;color:var(--muted);font-size:15px;margin:24px 0}
+.jump select{max-width:min(750px,77%)}
+[data-sheet]{border:none;color:var(--blue);padding:0;background:transparent;font-size:.9em;vertical-align:baseline;text-decoration:underline;text-underline-offset:.22em}
+.to-top{position:fixed;bottom:16px;right:15px;z-index:4;font-size:13px;padding:5px 11px;background:white;color:var(--teal);box-shadow:0 1px 4px #0001}
+@media(max-width:924px){.fit-btn{display:inline-block}figure .fig{cursor:zoom-out}figure.whole .fig{cursor:zoom-in}}
+#peer-block {padding-top:6px}
+#peer-block table{min-width:592px}
+#peer-block th,#peer-block td{text-align:left}
+#peer-block .minor{margin:10px 0}
+#peer-block .good{background:#e8f7f3}
+#peer-block .bad{background:#fff2e5}
+#pair-view{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#pair-view select{max-width:100%}
+#peer-block small{color:#566e80;font-weight:400}
+
+@media(max-width:680px){
+ nav>div{display:grid;grid-template-columns:repeat(3,1fr);column-gap:5px;row-gap:0;white-space:nowrap;overflow:visible}
+ nav a,nav a:last-child{display:block;margin:0 auto;font-size:14px;padding:8px 2px 5px;border-bottom-width:2px}
+ nav a[aria-current=page]{font-weight:700}
+ .jump{display:grid;gap:.3em}.jump select{max-width:100%;width:100%;min-width:0}
+ .art-buttons{flex-wrap:wrap}.sample td,.sample th{padding-left:5px;padding-right:5px}
+}
+@media print{nav,.jump,.to-top,button{display:none}.fig svg{min-width:0!important}}
+.token-row {display:flex;flex-wrap:wrap;gap:5px;align-items:end;line-height:1.48;margin:16px auto}
+.token-row button{color:var(--blue);min-width:34px;background:var(--wash);border:1px solid var(--base);font:500 17px/1.45 Georgia,serif;padding:6px 8px;border-radius:4px;text-align:left}
+.token-row button span{display:block;color:var(--muted);font:12px/1.4 system-ui}
+.token-row button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.token-row button[aria-pressed=true] span{color:white}
+#failure .tabler table{min-width:540px}
+#failure .barline{display:block;background:var(--base);height:7px;border-radius:2px;overflow:hidden;margin:7px 0 3px}
+#failure .barline i{display:block;background:var(--teal);height:100%}
+#failure .step-ok{font-weight:700;white-space:nowrap;color:var(--teal)}
+#failure .at-step{color:var(--blue);font-weight:650}
+#failure .depotbox{margin:12px 0 16px;border-top:1px solid var(--base);border-bottom:1px solid var(--base);padding:12px 0}
+#failure .step-modes{display:flex;flex-wrap:wrap;gap:6px}
+#failure .step-modes label{color:var(--ink);padding:5px 11px;background:var(--wash);border-radius:5px;cursor:pointer}
+#failure .step-modes input{accent-color:var(--teal);height:16px;width:16px}
+#failure label{max-width:100%}
+#failure label select{max-width:100%}
+#failure .tabler table th{padding:9px 10px}
+#failure input[type=range]{width:100%;accent-color:var(--teal)}
+#failure .sumstep {font-size:16px;background:var(--wash);padding:10px 15px;margin-bottom:10px}
+#failure .sumstep b{color:var(--teal)}
+#failure .tabler td:nth-child(2){width:26%}
+
+svg.pocket{display:none}
+.art-buttons .fit-btn[aria-pressed=true]{color:white;background:#007068}
+@media(max-width:680px){
+ figure.whole.portable .fig>svg:not(.pocket){display:none}
+ figure.whole.portable .fig>svg.pocket{display:block;max-width:470px;width:100%;margin:auto;min-width:0}
+ .art-buttons button{font-size:14px;min-height:34px}
+}
+@media print{
+ svg.pocket{display:none!important}
+ figure .fig>svg:not(.pocket){display:block!important}
+}
+
+</style>
+</head>
+<body>
+<header id="intro">
+<div class="sup"><span>长尾学习与循环注意力</span><span>组会 · 12 月 16 日</span></div>
+<h1>模型怎样用熟悉的条件，答对少见组合？</h1>
+<p>先看模型怎样从四条记录里选出口令。再看它能否更早学会一条例外，同时保留以前学会的规则。</p>
+</header>
+<nav aria-label="内容"><div>
+<a href="#talk" aria-current="page">一分钟</a>
+<a href="#report">完整报告</a>
+<a href="#words">换一道题</a>
+<a href="#phase">选读取轮次</a>
+
+<a href="#change">改一个条件</a>
+<a href="#rules">跟一条例外</a>
+<a href="#failure">回放一次失准</a>
+
+<a href="#audit">核对依据</a>
+</div></nav>
+<main>
+<p id="mobile" class="minor">触碰图表可在全图和放大阅读之间切换。放大后可左右滑动。</p>
+<section id="talk" data-view class="summary"><article>@@BRIEF@@</article></section>
+<section id="report" data-view><article>@@REPORT@@</article></section>
+<section id="words" data-view>
+<h2>只改一个条件，模型跟着改答案吗？</h2>
+<p class="chapterlead">同一张表有两个分部、两件物品。分部在问题中使用别名。先看左边的原题，再看右边改了什么。下面每个预测都来自实际保存的模型。</p>
+<noscript><p>打开浏览器的 JavaScript 后可以换题。下方为原始样例。</p>@@STATICWORD@@</noscript>
+<div class="js-dynamic">
+<div class="controls">
+<label>训练方式<select id="task"></select></label>
+<label>确认世界<select id="seed"></select></label>
+<label>原题位置<select id="base-question"><option value="0">分部一 · 物品一</option><option value="1">分部一 · 物品二</option><option value="8">分部二 · 物品一</option><option value="9">分部二 · 物品二</option></select></label>
+</div>
+<p class="minor" id="case-provenance"></p>
+<div class="toolbar" id="edits"><b>如何改变输入</b></div>
+<div class="twin"><div class="sample" id="before"></div><div class="sample" id="after"></div></div>
+<p class="small">浅绿标出按题意应该读取的记录。浅橙标出改动。换整张表的口令时，问题没变，四个口令也还是原来那四个，只是归属不同。</p>
+<h3>让最后一个词只在某一轮看到右边的材料</h3>
+<p>四轮使用同一套参数。每轮可以读取原题 A 或改动后 B 的前文。最后一个词一直保留它自己的计算。点一个按钮可以切换那一轮的来源。</p>
+<div class="loop-select" id="loops"></div>
+<div class="toolbar" id="presets"><b>快捷对照</b></div>
+<div class="readout" id="answer" aria-live="polite"></div>
+<div class="tabler" id="answer-matrix"></div>
+<details><summary>为什么不能只看注意力分数？</summary>
+<p>记录位置的匹配分数只告诉我们，在四条记录中模型对哪一条给出的分数最高。模型还可以读其他词，并保留较早轮写入的内容。把一轮的前文换掉以后再看最终答案，才直接检验这次改动能否影响预测。</p>
+<div class="tabler" id="evidence-row"></div>
+<p class="small">这里显示原题的首位记录。若某一轮本就不允许末词看记录，显示为“不可见”。中间混合的前文可能偏离正常推理，只用于定位。</p></details>
+<p class="coverage" id="where"></p>
+<div id="phase-note" class="coverage"><a href="#phase">用常规题决定该换第二轮还是第三轮 →</a></div>
+
+<div id="crossed" hidden>
+<h3>第二轮能把选行和取词分开吗？</h3>
+<p>回到上面的原题 A。只把四个口令位置的 K 换成另一张表的 K，或只把 V 换成第三张表的 V。第一张改表只互换分部名或物品名，第二张改表只调换对应口令。问题、末词和其他轮次照旧。</p>
+<div id="crossed-choices" class="tabler"></div>
+<p class="small">每格第一行是模型实测，第二行是两种改动能叠加时的预测。表头不含提示答案。主对角线两次改动抵消，右下角四格中的两个异轴改动要求取到第四种口令。</p>
+<div class="readout" id="crossed-answer"></div>
+</div>
+
+</div>
+</section>
+<section id="phase" data-view>
+<h2>先用常规题选一轮，再看新表</h2>
+<p class="chapterlead">切换 82401 和 82403。两个模型训练时看见的词位规则相同。现在给它们各自一张新表，看看哪一次改动能让它们报出第四个口令。</p>
+<div class="js-dynamic">
+<div class="controls">
+<label>同样的首轮限制<select id="clock-set"><option value="main">本批 · 每组合 256 次</option><option value="earlier">前批 · 每组合 256 次</option><option value="zero">本批 · 训练无该组合</option></select></label>
+<label>模型所在世界<select id="clock-model"></select></label>
+<label>起点<select id="clock-question"><option value="0">分部一 · 物品一</option><option value="1">分部一 · 物品二</option><option value="8">分部二 · 物品一</option><option value="9">分部二 · 物品二</option></select></label>
+</div>
+<div class="twin">
+<div id="clock-fit" class="sample"></div>
+<div id="clock-card" class="sample"></div>
+</div>
+<div class="toolbar" id="clock-direction"><b>给末词两种改变</b></div>
+<p class="minor" id="clock-prompt"></p>
+<div class="tabler" id="clock-result" aria-live="polite"></div>
+<p class="small">每行均从原题出发，只在指定轮次改变末词接收的 K 或 V。K 来自条件交换后的表，V 来自口令交换后的表。如果沿同一条件改两次，应该回到原词。绿色勾表示与该列预期相符。</p>
+<p class="coverage" id="clock-status"></p>
+</div>
+<noscript>需要浏览器脚本切换模型。各世界结果可见完整报告。</noscript>
+</section>
+
+<section id="change" data-view>
+<h2>从其他题里借来一次“换分部”</h2>
+<p class="chapterlead">把记录和原题留在屏幕上。不给模型看改后的题。只改变问题最末一个词在某轮结束时的状态。再让模型自己算完。</p>
+<noscript>原始结果见完整报告的常规题迁移与语序检验。切换问题需要浏览器脚本。</noscript>
+<div class="js-dynamic">
+<div class="controls">
+<label>首轮读取与练习次数<select id="move-model"><option value="Rec">只限记录 · 256 次</option><option value="Both">两端都限 · 256 次</option><option value="J">普通读取 · 256 次</option><option value="Novel">两端都限 · 0 次</option></select></label>
+<label>确认世界<select id="move-world"></select></label>
+<label>原题<select id="move-source"></select></label>
+</div>
+<p class="minor" id="move-origin"></p>
+<div class="twin">
+<div id="move-records" class="sample"></div>
+<div class="sample" id="move-question"></div>
+</div>
+<h3>1　把常规题里的变化加到这道题上</h3>
+<p>例如，先用其他物品的题，算出把分部一换成分部二时末词平均变了多少。再把这个变化加到本题的末词上。换物品的变化则用其他分部的题来算。</p>
+<div class="toolbar" id="move-actions"><b>移入的变化</b></div>
+<div class="toolbar" id="move-time"><b>移入时点</b></div>
+<div id="move-answer" class="readout" aria-live="polite"></div>
+<p class="small" id="move-ref"></p>
+<h3>同一张表，四种训练各自答了什么？</h3>
+<p id="move-target"></p>
+<div id="move-side" class="tabler"></div>
+<p class="minor">把其他题里估出的变化加到本题。每个模型只使用自己的常规题读数。换分部、换物品和一起换都可以比较。这些是同一套 12 个世界的首次试验。独立复核在“换一道题”中单列。</p>
+<details><summary>为什么两项一起改更有说服力？</summary>
+<p>四个口令都不同。只认分部或只认物品，会落到另外两格。换两个条件才该选中对角格。变化从常规题估计，没有借用这张表应答的口令。</p>
+<p>同表移植直接拿本表改问后的整个末词状态。它是诊断对照，使用的信息更多。随机对照只匹配改动长度，共 16 次。上面的例子只用于演示。看全部题时，回到报告的跨表检验。</p></details>
+<h3>2　回到原题，只换提问顺序</h3>
+<p id="move-guard" class="coverage">位置干预只在同时限制记录和提问的模型上做过。选择“两端都限”可查看实际读数。</p>
+<div id="move-limited">
+<p>事实和答案都没改。现在把分部提到物品前面。先看还盯着旧位置会读到哪两个词，再把条件词找回来。末词的 Q 和两词的 K 一起决定两个词各占多少权重，V 提供读回的内容。</p>
+<div id="move-reword" class="sample"></div>
+<div class="toolbar" id="move-pos"><b>修正哪一路的位置编码</b></div>
+<div id="pos-answer" class="readout" aria-live="polite"></div>
+<div id="pos-measures" class="tabler"></div>
+<p class="coverage">条长表示这道题第一轮末词给两个条件分配的权重。左端 0%，右端 100%。表格最后一列取全词表首选。所有数值均来自冻结模型的实际前向。</p>
+<details><summary>“共用”和“去掉”具体做了什么？</summary><p>共用时，两词都使用原来两个训练位置编码的平均值。去掉时，两个词在这次读取都不加位置编码。仅改变第一轮最后一个词收到的信息。其他词、后续三轮和推理头保留。这不能证明整个模型可以去掉位置。</p></details>
+</div>
+</div>
+</section>
+<section id="rules" data-view>
+<h2>学会一条例外，需要看几遍？</h2>
+<p class="chapterlead">每看一次这条例外，就多一次直接练习。每轮还混有其他例外和常规句。只在整轮结束后，用训练没出现过的另一种说法检查。</p>
+<noscript>@@STATICRULE@@</noscript>
+<div class="js-dynamic">
+<div class="controls">
+<label>训练对照<select id="collection"></select></label>
+<label>城镇和职业<select id="rule"></select></label><button type="button" id="mason-demo">重放电钻和针</button>
+</div>
+<p class="minor" id="rule-source"></p>
+<div class="twin"><div id="normal" class="sample"></div><div id="exception" class="sample"></div></div>
+<h3>同样的训练文本，换一种更新办法</h3>
+<div class="controls">
+<label>参照 A<select id="arm-a"></select></label>
+<label>处理 B<select id="arm-b"></select></label>
+</div>
+<div class="ruleplot" id="rule-figure"></div>
+<div class="inter-label"><output id="epoch-label" for="epoch"></output><input type="range" id="epoch" min="0" max="64" value="32" step="1" aria-label="例外曝光次数"></div>
+<div class="twin"><div id="a-values" class="sample"></div><div id="b-values" class="sample"></div></div>
+<p class="coverage">连续三轮，例外与同职业全部旧题都答对，才记为首次达标。若 64 轮内从未做到，汇总时记 65。末三轮也要满足这个要求，才叫末段稳定。单个例子帮助读图，组间结论按全部世界汇总。</p>
+<div id="peer-block">
+<h3>同一职业，另一个镇会跟着改口吗？</h3>
+<p class="minor">拖动上方轮次。每行是同一套权重下的两次回答。浅绿色为正确，浅橙色为错误。两镇都应答非默认物品，并且物品不同。</p>
+<div id="pair-view"><label>另一条例外　<select id="peer-select"></select></label></div>
+<div id="peer-matrix" class="tabler" aria-live="polite"></div>
+<p id="gate-info" class="minor"></p>
+</div>
+<details><summary>这里的分配方法各知道什么？</summary><div id="route-key"></div></details>
+</div>
+</section>
+<section id="failure" data-view>
+<h2>一次更新，为什么让模型忘了旧答案？</h2>
+<p class="chapterlead">默认展示第 46 轮的一步。第一句的物品是 rake。先点 depot，再点 rake。只让这个词位的损失改变共享参数，150 道常规物品题还能答对多少？</p>
+<div class="controls"><label>四个已知异常，按实际重放选择<select id="break-case"></select></label>
+<label>展示本批中的哪一句<select id="break-sentence"></select></label></div>
+<div class="token-row" id="break-words" role="group" aria-label="选择一个预测词位"></div>
+<p class="small" id="break-caption"></p>
+<div id="break-action" aria-live="polite" class="sumstep"></div>
+<div id="break-show" class="tabler"></div>
+<p class="small">词位实验固定条件分支的权重。每次保留原来的句子和步长，分母始终是句数乘 14。第一列表示哪些损失参与了这一步，后三列看留出措辞的物品预测。每句展示相同位置的实际词，切换句子不会改变批量结果。</p>
+<h3>把同一次更新拆成四部分</h3>
+<p>选择哪些参数接收刚才那一步的完整梯度。没有勾选的参数保留更新前的值。试着只勾选条件分支，再只勾选另三项。</p>
+<div id="break-flags" class="step-modes">
+<label><input type="checkbox" value="1" checked>条件分支 D</label>
+<label><input type="checkbox" value="2" checked>两层共享 Q 和 K</label>
+<label><input type="checkbox" value="4" checked>两层共享 V 和 O</label>
+<label><input type="checkbox" value="8" checked>其余共享参数</label>
+</div>
+<div id="break-mix" class="tabler" aria-live="polite"></div>
+<p class="small">上表的四个开关共有 16 种组合。每一种都由同一参数状态重新计算。最后两行是所有参数的步长同时减半或减到四分之一。只观察一步。</p>
+<h3>损失突升与这一轮的末次读数相同吗？</h3>
+<label for="break-time">拖动查看本轮 168 次更新。0 表示轮初。</label>
+<input id="break-time" type="range" step="1" min="0" max="168" value="150">
+<div id="break-snap" class="sumstep" aria-live="polite"></div>
+<div id="break-jumps" class="toolbar"></div>
+<p>这四次都来自已知的异常。每例取首次跌破五成的那一轮，再找常规物品平均损失上升最多的一步。训练逐步损失和各轮末预测均与原记录一致。选择性检查不能用于估计发生率，也不能说明持续降低步长就能改进训练。</p>
+<p><a href="#report">返回完整报告</a>　<a href="#audit">查看假设 H61、H62 和判据</a></p>
+</section>
+
+<section id="audit" data-view><article>@@AUDIT@@</article></section>
+</main>
+<footer>受控语言 · 单头模型 · 每项结果均保留独立世界。可断网阅读，切换选项仅回放实测数据。</footer>
+<script type="application/json" id="packet">@@DATA@@</script>
+<script>@@PROGRAM@@</script>
+</body>
+</html>

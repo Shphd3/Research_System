@@ -1,0 +1,806 @@
+{
+  "data": "books",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "cue_robust",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "cue_ce",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      }
+    },
+    {
+      "label": "cue_shuffled",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "shuffled",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "cue_latent",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "latent",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "base_robust",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "base_ce",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      }
+    },
+    {
+      "label": "base_shuffled",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "shuffled",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "base_latent",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "latent",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "fine_robust",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "fine",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "fine_ce",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "fine",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      }
+    },
+    {
+      "label": "fine_shuffled",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "fine",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "shuffled",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "fine_latent",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "fine",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "latent",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "prior",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "prior",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "strong",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 1.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "content",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "word",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "context",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "coarse"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "x",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "state"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "local",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "fine",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "uniform",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "last",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 1,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "raw",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "bal",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "mm",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    },
+    {
+      "label": "ff",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "post_rates": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      },
+      "cue": {
+        "ask": "coarse",
+        "key": "fine",
+        "value": "word",
+        "width": 16,
+        "decay": 0.25,
+        "mix": "only"
+      },
+      "teacher": {
+        "weight": 0.5,
+        "args": {
+          "mode": "robust",
+          "temperature": 1,
+          "period": 1
+        }
+      }
+    }
+  ]
+}

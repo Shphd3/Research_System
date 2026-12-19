@@ -1,0 +1,456 @@
+{
+  "data": "books",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "same",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {}
+    },
+    {
+      "label": "uniform25",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.25
+      }
+    },
+    {
+      "label": "uniform10",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1
+      }
+    },
+    {
+      "label": "uniform50",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.5
+      }
+    },
+    {
+      "label": "token",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2
+      }
+    },
+    {
+      "label": "onlytoken",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0,
+        "token": 2
+      }
+    },
+    {
+      "label": "token_router",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "router": 1
+      }
+    },
+    {
+      "label": "token_expert",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 1
+      }
+    },
+    {
+      "label": "tok_small",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 1
+      }
+    },
+    {
+      "label": "token_router_expert",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "router": 1,
+        "experts": 1
+      }
+    },
+    {
+      "label": "qk",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "qk": 0.1
+      }
+    },
+    {
+      "label": "vo",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "vo": 0.1
+      }
+    },
+    {
+      "label": "both",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "qk": 0.1,
+        "vo": 0.1
+      }
+    },
+    {
+      "label": "expert",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "experts": 0.1
+      }
+    },
+    {
+      "label": "router",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "router": 0.1
+      }
+    },
+    {
+      "label": "trunk",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "rest": 0.1,
+        "token": 1,
+        "qk": 0.1,
+        "vo": 0.1
+      }
+    },
+    {
+      "label": "tok_vo",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "vo": 1
+      }
+    },
+    {
+      "label": "tok_qk",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "qk": 1
+      }
+    },
+    {
+      "label": "uniform150",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 1.5
+      }
+    },
+    {
+      "label": "tok_fast",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.05,
+        "token": 4
+      }
+    },
+    {
+      "label": "token_fast_expert",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.05,
+        "token": 4,
+        "experts": 0.25
+      }
+    },
+    {
+      "label": "fast_router",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.05,
+        "token": 4,
+        "router": 0.5
+      }
+    },
+    {
+      "label": "e05",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.5
+      }
+    },
+    {
+      "label": "e025",
+      "engine": "cross",
+      "route": "coarse",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "cf",
+      "split": {
+        "all": 0.1,
+        "token": 2,
+        "experts": 0.25
+      }
+    }
+  ],
+  "fork": "models/u7_00_"
+}

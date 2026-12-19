@@ -1,0 +1,49 @@
+{
+  "batch": 64,
+  "rows": 65536,
+  "seeds": [
+    2101,
+    2102
+  ],
+  "queues": [
+    [
+      "risk_all_10_contrast_sphere_100_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_temp_50_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_normsoft_100_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_sphere_100_100_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_sphere_50_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_sphere_100_5_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_tanh_100_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_linear_100_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_temp_25_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_temp_200_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_normsoft_200_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_sphere_150_25_exp_err_4_128_gridpast1",
+      "risk_all_10_contrast_sphere_100_25_exp_err_8_92_gridpast1",
+      "risk_all_10_contrast_sphere_100_25_exp_err_16_65_gridpast1",
+      "risk_all_10_innov_exp_err_0_8_92_gridpast1",
+      "risk_all_10_innov_exp_err_0_16_65_gridpast1",
+      "risk_all_10_contrast_sphere_100_25_lift_adaptive_4_128_gridpast1",
+      "risk_all_10_contrast_normsoft_100_25_lift_adaptive_4_128_gridpast1",
+      "risk_all_10_contrast_sphere_100_25_exp_event_4_128_gridpast1"
+    ]
+  ],
+  "data": [
+    "corpus_alias_cluster101",
+    "corpus_alias_nested101",
+    "corpus_alias_single101",
+    "corpus_alias_cluster102",
+    "corpus_alias_nested102",
+    "corpus_alias_single102"
+  ],
+  "worlds": [
+    101,
+    102
+  ],
+  "conditions": [
+    "cluster",
+    "nested",
+    "single"
+  ],
+  "rank": 64
+}

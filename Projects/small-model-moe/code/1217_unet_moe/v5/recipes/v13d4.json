@@ -1,0 +1,202 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 205666,
+  "test_start": 256610,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "s1",
+      "mode": "shared",
+      "view": "none",
+      "lr": {
+        "shared": 0.0000125
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "jls1",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.000232379000772445
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jls"
+    },
+    {
+      "label": "jfs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfs"
+    },
+    {
+      "label": "lx0s1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "lx0",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate"
+    },
+    {
+      "label": "phs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "ph",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "combine": "pre",
+      "admission": "half"
+    },
+    {
+      "label": "pgs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "pg",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "combine": "pre",
+      "admission": "global"
+    },
+    {
+      "label": "pqs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "pq",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "combine": "pre",
+      "admission": "query"
+    },
+    {
+      "label": "ogs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "og",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "combine": "post",
+      "admission": "global"
+    },
+    {
+      "label": "oqs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "oq",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "combine": "post",
+      "admission": "query"
+    }
+  ],
+  "corpus": "dclm_extra"
+}

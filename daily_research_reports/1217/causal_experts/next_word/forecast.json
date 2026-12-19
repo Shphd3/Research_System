@@ -1,0 +1,25 @@
+{
+  "arch": {
+    "arm": "gridpast1",
+    "vocab": 8192,
+    "span": 256,
+    "dim": 256,
+    "layers": 4,
+    "heads": 4,
+    "rank": 128
+  },
+  "train_arm": "risk_all_10_gridpast1",
+  "seed": 2709,
+  "stage": "r8",
+  "targets": 52650496,
+  "params": 5409623,
+  "hashes": {
+    "expert.py": "19c927eefc48a9695c6923f6fa2120e41bdebcb870ee4b754222e99d4fbb3237",
+    "model.py": "5fdd46e9581ecc2774297eca4ba23a4e35805cb593877406fb05fb40712436f3",
+    "next_token.py": "c2e9dc27760dab5fbf1e0a292b27187f519fff84ccccbc15af73d1d05a21d578",
+    "stream.py": "52ce26bc24d351846e9acc93f18db4c33099473f1cbb7e09323d0da7e39a056a",
+    "tokenizer.json": "a7ea791eb4ef45dff37ad132339a428bda711053838f971d6e559356e0b45b4b",
+    "weights.npz": "f63925f05eaed5a971030608d1d9143a925b11ce2ee7c0779b27f12019d4ad28"
+  },
+  "checkpoint": "4478c6c1bd6d8be025d6556bdec1c18b117f71a2e4b0b4db1bed755d3a7c5dcd"
+}

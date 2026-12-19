@@ -1,0 +1,148 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 166400,
+  "test_start": 192512,
+  "test_rows": 2048,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "f7",
+      "mode": "fused",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "m5",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "l5",
+      "mode": "linear",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "p7",
+      "mode": "prior",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "w5",
+      "mode": "protect",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "s4",
+      "mode": "shared",
+      "view": "none",
+      "lr": {
+        "shared": 0.0001
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "u2",
+      "mode": "uniform",
+      "view": "none",
+      "lr": {
+        "gain": 0.0024
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "f5",
+      "mode": "fused",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "p5",
+      "mode": "prior",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24200,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "s20",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s28",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s31",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "t20",
+      "mode": "tied",
+      "q": [
+        0.004,
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "t28",
+      "mode": "tied",
+      "q": [
+        0.007,
+        0.002,
+        0.003,
+        0.004
+      ],
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "t31",
+      "mode": "tied",
+      "q": [
+        0.007,
+        0.002,
+        0.003,
+        0.004
+      ],
+      "v": 0.005,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

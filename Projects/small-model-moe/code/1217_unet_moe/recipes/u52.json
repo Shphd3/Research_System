@@ -1,0 +1,127 @@
+{
+  "data": "balanced",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "rg_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "rotary": true
+    },
+    {
+      "label": "rl_gg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true
+    },
+    {
+      "label": "hg_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_gg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "hl_mg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn"
+    },
+    {
+      "label": "h_stack_fg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "stack",
+      "condition": "g"
+    }
+  ],
+  "post_rates": {
+    "all": 0.1,
+    "token": 2,
+    "experts": 0.5
+  },
+  "restart_labels": [
+    "hl_mg",
+    "h_stack_fg"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2724
+  ],
+  "queues": [
+    [
+      "dense",
+      "risk_all_10_dense",
+      "risk_all_10_gridpast1",
+      "risk_all_10_study_post_4_64_gridpast1",
+      "risk_all_10_study_select_4_128_gridpast1",
+      "risk_all_10_study_static_4_128_gridpast1",
+      "risk_all_10_salient_fixed_4_32_gridpast1",
+      "risk_all_10_salient_flat_4_32_gridpast1"
+    ],
+    [
+      "risk_all_10_gridpast",
+      "risk_all_10_study_static_4_64_gridpast1",
+      "risk_all_10_study_signal_4_64_gridpast1",
+      "risk_all_10_study_select_1_64_gridpast1",
+      "risk_all_10_study_post_4_128_gridpast1",
+      "risk_all_10_study_select_4_64_gridpast",
+      "risk_all_10_salient_learn_4_32_gridpast1",
+      "risk_all_10_salient_post_4_32_gridpast1"
+    ],
+    [
+      "risk_all_10_lex_free_gridpast1",
+      "risk_all_10_study_count_4_64_gridpast1",
+      "risk_all_10_study_surprise_4_64_gridpast1",
+      "risk_all_10_study_post_1_64_gridpast1",
+      "risk_all_10_study_count_4_128_gridpast1",
+      "risk_all_10_study_post_4_64_gridpast",
+      "risk_all_10_salient_fixed_1_82_gridpast1",
+      "risk_all_10_salient_fixed_4_32_gridpast"
+    ],
+    [
+      "risk_all_10_intra_active_bal_gridpast1",
+      "risk_all_10_study_center_4_64_gridpast1",
+      "risk_all_10_study_select_4_64_gridpast1",
+      "risk_all_10_study_signal_1_64_gridpast1",
+      "risk_all_10_study_select_4_64_dense",
+      "risk_all_10_study_signal_4_128_gridpast1",
+      "risk_all_10_salient_learn_1_82_gridpast1",
+      "risk_all_10_salient_learn_4_32_gridpast"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "choice_dev.py",
+      "r11"
+    ]
+  ]
+}

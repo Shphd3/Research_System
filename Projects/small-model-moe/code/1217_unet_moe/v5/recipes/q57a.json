@@ -1,0 +1,151 @@
+{
+  "data": "v5h1",
+  "worlds": [
+    174101,
+    174102,
+    174103,
+    174104,
+    174105,
+    174106,
+    174107,
+    174108,
+    174109,
+    174110,
+    174111,
+    174112,
+    174113,
+    174114,
+    174115,
+    174116,
+    174117,
+    174118,
+    174119,
+    174120,
+    174121,
+    174122,
+    174123,
+    174124,
+    174125,
+    174126,
+    174127,
+    174128,
+    174129,
+    174130,
+    174131,
+    174132,
+    174133,
+    174134,
+    174135,
+    174136,
+    174137,
+    174138,
+    174139,
+    174140
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "shared",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tiedEqual",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "safe",
+      "mode": "gain",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "write": {
+          "cut": 0.95,
+          "scope": "qk",
+          "prior_power": 1
+        }
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "afree",
+      "mode": "gain",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

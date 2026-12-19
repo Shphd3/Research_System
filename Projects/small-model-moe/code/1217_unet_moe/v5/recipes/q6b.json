@@ -1,0 +1,315 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "v18g0",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.015,
+        "p0": 0.55,
+        "split": true,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.01
+      }
+    },
+    {
+      "label": "v18g1",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.015,
+        "p0": 0.55,
+        "split": true,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.25
+      }
+    },
+    {
+      "label": "v18g2",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.015,
+        "p0": 0.55,
+        "split": true,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.75
+      }
+    },
+    {
+      "label": "v06g0",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.01
+      }
+    },
+    {
+      "label": "v06g1",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.25
+      }
+    },
+    {
+      "label": "v06g2",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.75
+      }
+    },
+    {
+      "label": "m00g0",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.01
+      }
+    },
+    {
+      "label": "m00g1",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.25
+      }
+    },
+    {
+      "label": "m00g2",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.75
+      }
+    },
+    {
+      "label": "d32i24g0",
+      "mode": "learned",
+      "q": [
+        0,
+        0.015,
+        0.015,
+        0.015
+      ],
+      "v": 0.006,
+      "a": 0.022,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.5,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.01
+      }
+    },
+    {
+      "label": "d32i24g1",
+      "mode": "learned",
+      "q": [
+        0,
+        0.015,
+        0.015,
+        0.015
+      ],
+      "v": 0.006,
+      "a": 0.022,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.5,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.25
+      }
+    },
+    {
+      "label": "d32i24g2",
+      "mode": "learned",
+      "q": [
+        0,
+        0.015,
+        0.015,
+        0.015
+      ],
+      "v": 0.006,
+      "a": 0.022,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.5,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "min_mass": 0.75
+      }
+    }
+  ]
+}

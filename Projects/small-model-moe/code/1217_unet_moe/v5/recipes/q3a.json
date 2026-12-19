@@ -1,0 +1,858 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "s3c32",
+      "mode": "shared",
+      "q": 0.01,
+      "v": 0.004,
+      "a": 0.08,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "o0c32",
+      "mode": "oracle",
+      "q": [
+        0.001,
+        0.02,
+        0.03,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "sn00",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn01",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn10",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn11",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn20",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn21",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn30",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sn31",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf00",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf01",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf10",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf11",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf20",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf21",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf30",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "sf31",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "wn00",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn01",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn10",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn11",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn20",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn21",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn30",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wn31",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": true,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf00",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf01",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf10",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf11",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf20",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf21",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": -0.4,
+        "jitter": 0.1,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf30",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "wf31",
+      "mode": "learned",
+      "q": [
+        0,
+        0.008,
+        0.008,
+        0.008
+      ],
+      "v": 0.004,
+      "a": 0.1,
+      "ramp": 4,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.3,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "sn00m",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "mix",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "wn00m",
+      "mode": "learned",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.05,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.02,
+        "p0": 0.75,
+        "split": true,
+        "read": "mix",
+        "credit": "winner"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "lm": "2842_base_02_ph_heads",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 171600,
+  "test_start": 196000,
+  "test_rows": 2048,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "c2",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0018
+      }
+    },
+    {
+      "label": "r2",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.03
+      }
+    }
+  ]
+}

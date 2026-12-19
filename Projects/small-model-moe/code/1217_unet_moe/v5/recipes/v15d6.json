@@ -1,0 +1,202 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 205666,
+  "test_start": 256610,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "vrs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vr",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "relative",
+      "query_power": 1
+    },
+    {
+      "label": "vcs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vc",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "current",
+      "query_power": 1
+    },
+    {
+      "label": "vps3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vp",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "past",
+      "query_power": 1
+    },
+    {
+      "label": "vms3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vm",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "permuted",
+      "query_power": 1
+    },
+    {
+      "label": "vss3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vs",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "separate",
+      "query_power": 1
+    },
+    {
+      "label": "vqs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vq",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "context_square",
+      "query_power": 1
+    },
+    {
+      "label": "vvs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vv",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "previous",
+      "query_power": 1
+    },
+    {
+      "label": "vds3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vd",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "relative",
+      "query_power": 2
+    }
+  ],
+  "corpus": "dclm_extra"
+}

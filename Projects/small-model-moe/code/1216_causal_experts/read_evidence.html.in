@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解释路由和改善路由之间还有多远</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#132c35;--muted:#49616b;--edge:#cfd9d7;--good:#087466;--bad:#be4631;--blue:#305b98;color:var(--ink);background:#f4f5ef;font-family:"Noto Sans CJK SC","Microsoft Yahei",sans-serif;line-height:1.66;font-size:15px}
+main{max-width:1130px;margin:auto;padding:32px 30px 72px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.7vw,40px);line-height:1.4;letter-spacing:-.04em}h2{font-size:24px;line-height:1.42;margin:6px 0 14px}h3{font-size:16px;margin-bottom:8px}p{max-width:920px}header p{margin-top:11px;font-size:16px}section{border-top:1px solid var(--edge);padding:26px 0 28px}
+header{padding:4px 0 24px}.eyebrow{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--good);margin-bottom:9px}
+.num,.slot button,td,strong{font-variant-numeric:tabular-nums}strong{font-weight:700}.muted,small{font-size:13px;color:var(--muted)}a{color:#24598b}
+.controls,.wrap,.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.controls{margin:10px 0 14px}.legend{margin:6px 0;font-size:13px}.legend b{display:inline-block;vertical-align:middle;width:22px;height:5px;margin-right:5px}
+button,select{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid #96afae;padding:7px 11px;border-radius:7px;max-width:100%;cursor:pointer}
+button:hover{border-color:var(--ink);background:#e8f1ef}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}:focus-visible{outline:3px solid #d59626;outline-offset:2px}
+label{color:var(--muted);font-size:13px;display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:100%}
+.note{padding:13px 16px;background:#e4eeeb;border-left:4px solid #3b847d;margin-top:14px}
+.quote{font:20px/1.48 Georgia,serif;background:#fff;padding:16px 18px;border-radius:8px;color:#163746;min-height:88px}.answer{background:#ffecbb;font-weight:700}
+.pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:#fff;padding:18px;border:1px solid #d8e0de;border-radius:12px;min-width:0}.slot{display:grid;grid-template-columns:65px minmax(65px,1fr) minmax(75px,1fr) 71px;align-items:center;gap:6px;padding:3px 0;text-align:center}
+.slot button{padding:3px 7px}.slot.focus{background:#eef5fa}.slot.selected button{font-weight:bold;border:2px solid var(--good)}.slot .val{font-size:13px;text-align:right}
+.haxis{height:14px;position:relative;border-left:1px solid var(--edge);background:#f4f5f5}.segment{position:absolute;top:3px;height:8px}.axisline{position:absolute;top:-2px;height:18px;border-left:1px solid #7a8887}
+.prob{font-size:29px;line-height:1.3;margin:5px 0}.good{color:var(--good)}.bad{color:var(--bad)}.spacer{height:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{padding:6px 4px;border-bottom:1px solid #dee5e4}th{color:var(--muted);font-weight:500}th:first-child,td:first-child{text-align:left}td:not(:first-child){white-space:nowrap}
+.row{display:grid;grid-template-columns:150px minmax(60px,1fr) 194px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.row .num{text-align:right;font-size:13px}.whisker{position:absolute;top:6px;height:2px;background:#233d48}
+.rule{font-size:13px;line-height:1.7;color:var(--muted);margin:10px 0 5px}details{padding:12px 0}summary{cursor:pointer}footer{font-size:13px;color:var(--muted)}
+@media(max-width:800px){.pair{grid-template-columns:1fr;gap:12px}main{padding:22px 14px 42px}.panel{padding:13px}.row{grid-template-columns:1fr auto;gap:3px;margin:13px 0}.row .haxis{grid-column:1/3;grid-row:2}.row .num{font-size:12px}.slot{grid-template-columns:54px 1fr 1fr 64px}.slot button{font-size:13px}.quote{font-size:18px}.slot .val{font-size:12px}h2{font-size:21px}section{padding-top:19px}table{font-size:13px}.row{grid-template-columns:minmax(66px,1fr) auto}.row .num{font-size:11px}.quote{overflow-wrap:anywhere}.controls{gap:7px}}
+</style>
+<main><header>
+<div class="eyebrow">真实英文 · 冻结模型干预 &nbsp; / &nbsp; DCLM</div>
+<h1>解释路由和改善路由之间还有多远</h1>
+<p>换错路由后，修复四个 SAE 特征能挽回约一半损失。让 SAE 从前缀直接判断该多信任哪一个槽，两枚模型的低频首次预测都变差了。</p>
+</header>
+<section><div class="eyebrow">01 &nbsp; 选择一个动作</div>
+<h2>如果多给一个槽 10% 的权重，正确词会更可能出现吗？</h2>
+<p>保持原来九成读法，把剩下的一成给选中的槽。指针、已写入的记忆和公共预测都不动。下方是用实际词表重新算出的概率。</p>
+<div class="controls"><label>位置<select id="case"></select></label><label>用什么预测收益<select id="rep"><option value="mse_181">重构 SAE · 181</option><option value="mse_182">重构 SAE · 182</option><option value="h">原始隐状态</option><option value="q">原始路由比例</option><option value="random_181">随机稀疏升维 · 181</option><option value="score_181">对齐打分的 SAE · 181</option></select></label></div>
+<div class="quote" id="sentence"></div><div id="where" class="rule"></div>
+<div class="pair"><div class="panel"><h3>选择一个槽，查看实际后果</h3>
+<div class="legend"><span><b style="background:var(--blue)"></b>原始读取比例</span><span class="good">右移提高正确词概率</span><span class="bad">左移降低</span></div>
+<div class="slot muted"><span>动作</span><span>比例</span><span>真实收益</span><span>预测收益</span></div>
+<div id="slots"></div><p class="rule">收益为正确词对数概率的变化，单位为 nat。预测器只看到前缀，绿色边框指它的选择。如果都不值得加强，可以保持原样。</p></div>
+<div class="panel"><div id="current"></div><div id="explain"></div><div id="features"></div></div></div>
+<p class="rule">沿用早先按预测变化筛选的 6 对句子，共 12 个位置，均来自开发集后半。它们用来展示一次具体决策。总体判断看下面的完整样本。</p></section>
+<section><div class="eyebrow">02 &nbsp; 对照同一组词元</div><h2>哪些做法真的改善下一词预测？</h2>
+<div class="controls"><label>检查点<select id="model"><option value="f10.3">F10 · 2803</option><option value="f5b.4">F5b · 2785</option></select></label><label>位置范围<select id="population"><option value="new">低频首次</option><option value="all">全部</option><option value="common">常见</option><option value="seen">低频重复</option><option value="tail">全部低频</option></select></label></div>
+<div class="panel"><div class="controls" id="tabs"></div><p id="method"></p>
+<div class="rule" id="caption"></div><div id="estimates"></div><div class="rule">数字为每个词元 NLL 的变化与配对 95% 区间，单位为毫 nat，即 0.001 nat。负值向左，预测更好。每个选项使用自己的横轴范围。</div></div>
+<div class="note" id="overall"></div></section>
+<section><div class="eyebrow">03 &nbsp; 修复原来的选择</div><h2>少量特征能把换错的读取拉回来多少？</h2>
+<p>找到末词相同、原来首选槽不同的两段英文。把一段的路由打分换入另一段，再按对打分差的贡献挑出几个坐标修复。这里知道原模型怎样读，修复过程不看下一词。</p>
+<div class="controls"><label>检查点<select id="model2"></select></label><label>修复坐标数<select id="budget"><option>1</option><option>2</option><option selected>4</option><option>7</option></select></label><span class="muted" id="repairNote"></span></div><div class="panel" id="repairs"></div>
+<div class="note">八个打分减去共同偏移，至多剩七个方向。直接分解已知路由矩阵能利用这一点。SAE 的目标包括重构整段隐状态。这个比较只能判断修复效率，无法由此断言每个特征只有一种语义。</div></section>
+<section><h2>样本、模型与边界</h2>
+<p>两个 7,677,035 参数的四层模型，隐藏维度 256，词表 8,192，各训练 52,650,496 个词元。前馈层四选二，使用偏置均衡。末端独立有八个记忆槽，按上下文软读取。两类路由分开计算。</p>
+<details open><summary>字典与预测器</summary><p class="rule">在第四层后的最终 RMSNorm、读取矩阵之前，每枚模型各取训练集 1,048,576 个状态，拟合宽 1,024、Top‑32 的 SAE。种子为 181、182。用开发集前 524,288 个位置训练各动作收益的线性岭回归，后 524,288 个位置评价。表中先按两个种子分别作决定，再平均实际损失。单例保留每个种子的选择。验证答案只用于比较结果。知道答案后的最佳动作是不可部署的参考。</p></details>
+<details><summary>分组和误差</summary><p class="rule">低频是按训练词元频次累积质量切出的底部约 20%。首次指目标子词尚未在当前段前缀出现，不能等同于从未见过整词。原题和改动使用相同的目标。按文档或 32 篇组成的块配对重抽 2,000 次，区间未做多重比较校正。开发数据已用于多次选择，不能代替新语料上的确认。各结果采用原有单精度重算或混合精度前向，比较都在同样精度内完成。</p></details></section>
+<footer>证据编号 A16、A17、A19、A21 至 A24。所有图表均从封存的逐文档或逐位置记录生成。此页可断网独立打开。</footer></main>
+<script>
+const db=__DATA__;
+
+const $=s=>document.getElementById(s),pct=x=>(100*x).toFixed(5)+'%',num=(v,n=4)=>(v>0?'+':'')+v.toFixed(n);
+const cases=db.panels.flatMap(p=>p.items.map(d=>({...d,model:p.model})));
+function action(a){return a?'槽 '+a:'保持'}
+function bar(v,range,l,h,col,center=50){
+ const x=u=>center+(100-center)*u/range;
+ return '<div class="haxis" aria-hidden="true"><span class="segment" style="left:'+Math.min(x(v),center)+'%;width:'+Math.abs(x(v)-center)+'%;background:var(--'+col+')"></span><span class="axisline" style="left:'+center+'%"></span>'+(l!=null?'<span class="whisker" style="left:'+x(l)+'%;width:'+(x(h)-x(l))+'%"></span>':'')+'</div>'
+}
+cases.forEach((d,i)=>$('case').add(new Option((i+1)+' · '+d.answer.trim()+' / '+d.model,i)));
+function sample(a){
+ const d=cases[+$('case').value],p=d.policy[$('rep').value],g=[0,...d.gain],f=[0,...p.forecast],o=g.indexOf(Math.max(...g)),pr=j=>pct(Math.exp(-d.nll+g[j])),mx=Math.max(...g.map(Math.abs))||1;
+ if(a==null)a=p.selected;
+ const paint=$('sentence');
+ paint.replaceChildren(document.createTextNode('…'+d.context));
+ const answer=document.createElement('span');answer.className='answer';answer.textContent=d.answer;paint.appendChild(answer);
+ $('where').textContent=d.model+' · 文档 '+d.doc+' · 位置 '+d.position+' · 黄色背景为仅在评估时可见的答案';
+ $('slots').innerHTML=g.map((v,j)=>'<div class="slot '+(a===j?'focus ':'')+(p.selected===j?'selected':'')+'"><button data-i="'+j+'" aria-pressed="'+(a===j)+'">'+action(j)+'</button><div class="val">'+(j?bar(d.q[j-1],1,null,null,'blue',0)+(d.q[j-1]*100).toFixed(1)+'%':'—')+'</div><div class="val">'+bar(v,mx,null,null,v>=0?'good':'bad')+'<span class="'+(v>0?'good':v<0?'bad':'')+'">'+num(v)+'</span></div><span class="val">'+num(f[j])+'</span></div>').join('');
+ $('slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{sample(+b.dataset.i);$('slots').querySelector('[data-i="'+b.dataset.i+'"]').focus({preventScroll:true})});
+ $('current').innerHTML='<h3>'+action(a)+' · 正确词的概率</h3><div class="prob '+(g[a]>0?'good':g[a]<0?'bad':'')+'">'+pr(a)+'</div><p>保持原读法为 '+pr(0)+'。'+(a?'相对变化 '+num(100*Math.expm1(g[a]),2)+'%。':'')+'</p>';
+ $('explain').innerHTML='<div class="note">预测器选择<strong>'+action(p.selected)+'</strong>，概率为 '+pr(p.selected)+'。事后看，九个动作里最好的是<strong>'+action(o)+'</strong>，概率为 '+pr(o)+'。</div>';
+ let j=a||1+p.forecast.indexOf(Math.max(...p.forecast));
+ let h='<div class="spacer"></div><h3>'+action(j)+' 的预测收益由哪些特征给出？</h3>';
+ if(!p.features?.length){$('features').innerHTML='<p class="rule">选择重构 SAE 可以展开这个位置的逐特征贡献。</p>';return}
+ const t=p.features.map(x=>[x.i,x.activation,x.contributions[j-1]]).sort((a,b)=>Math.abs(b[2])-Math.abs(a[2])).slice(0,4),sum=t.reduce((s,x)=>s+x[2],0);
+ $('features').innerHTML=h+(!a?'<p class="rule">选择保持时，下表解释预测收益最高的候选槽。</p>':'')+'<table><tr><th>特征编号</th><th>激活值</th><th>预测贡献</th></tr>'+t.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1].toFixed(3)+'</td><td>'+num(x[2],6)+'</td></tr>').join('')+'<tr><td colspan="2">其余贡献和截距</td><td>'+num(f[j]-sum,6)+'</td></tr><tr><td colspan="2">总计</td><td>'+num(f[j],6)+'</td></tr></table><p class="rule">按贡献绝对值排序。贡献说明预测器怎样给出分数，动作实际有没有帮助要看左侧的真实收益。</p>';
+}
+$('case').onchange=$('rep').onchange=()=>sample();
+const menus={
+ decision:['选择一个槽','预测各槽的实际收益。在前半段拟合，后半段从保持和八个槽中选一个。所有动作均保留原来九成的读法。',{mse:'重构 SAE',score:'对齐打分的 SAE',random:'随机稀疏升维',h:'原始隐状态',q:'原始比例',h_mse:'隐状态和 SAE',q_mse:'比例和 SAE',constant:'固定动作',roll:'错转所选槽',argmax:'始终加强首选槽'}],
+ gate:['只决定是否加强','限制为两个动作。用前缀特征估计收益，只有估计值大于零时才加强现有首选槽。',{joint:'全部特征',raw:'去掉损失平方项',id:'路由相关特征',h:'原始隐状态',q:'原始比例',rank:'按大小排序的比例'}],
+ read:['用历史修正读取','在答案已经揭晓的过去位置，计算正确词对路由打分的导数。在新位置按读法相似度汇总，归一化后加到当前打分上。',{plus:'按相似度，步长 0.1',mean:'对历史取均值',public:'用公共分布估计',minus:'反向',roll:'错转槽位',donor:'换另一篇历史','step0.025':'步长 0.025','step0.05':'步长 0.05','step0.2':'步长 0.2','step0.4':'步长 0.4','step0.8':'步长 0.8'}],
+ write:['用历史修正写入','看到新词后，估计上次预测中哪些槽本可以帮上忙，把这次的公共误差更多写入这些槽。固定原模型权重，重新计算整段记忆。',{gain:'按收益，强度 0.25',oppose:'反向',roll:'错转槽位',share:'沿用读取比例',prior:'公共误差',grad:'乘读取比例',unscaled:'去掉意外权重',observed:'真实词向量',step5:'强度 0.05',step10:'强度 0.1',step50:'强度 0.5',step100:'强度 1'}]
+};
+let active='decision';
+function rows(data,labels,repair=false){
+ const v=repair?'estimate':'delta',u=repair?100:1000;
+ const scale=Math.max(.001,...data.flatMap(d=>[d.lo,d.hi,d[v]].map(Math.abs)))*1.025;
+ let precision=scale*u<0.1?4:scale*u<1?3:2,show=x=>(x*u).toFixed(precision);
+ return data.map(d=>'<div class="row"><div>'+labels[d.method||d.kind]+'</div>'+bar(d[v],scale,d.lo,d.hi,(repair?d[v]:-d[v])>=0?'good':'bad')+'<div class="num"><b>'+show(d[v])+'</b> ['+show(d.lo)+', '+show(d.hi)+']'+(repair?'%':'')+'</div></div>').join('');
+}
+function plot(){
+ const m=$('model').value,g=$('population').value,b=$('budget').value,[_,desc,labels]=menus[active];
+ $('tabs').innerHTML=Object.entries(menus).map(([k,v])=>'<button data-mode="'+k+'" aria-pressed="'+(active===k)+'">'+v[0]+'</button>').join('');
+ $('tabs').querySelectorAll('button').forEach(t=>t.onclick=()=>{active=t.dataset.mode;plot()});
+ const ds=db[active].filter(x=>x.model===m&&x.group===g),picked=Object.keys(labels).map(k=>ds.find(x=>(x.method||x.kind)===k)).filter(Boolean);
+ $('method').textContent=desc;
+ $('caption').textContent='每种做法都与保持原样比较，范围为'+$('population').selectedOptions[0].text+'的 '+picked[0].n.toLocaleString('en-US')+' 个位置。粗线为配对区间，竖线为零。';
+ $('estimates').innerHTML=rows(picked,labels);
+ $('overall').textContent=active==='decision'?'如果预先知道答案，再选效果最好的动作，这组位置平均可以降低 '+(-1000*ds.find(x=>x.method==='oracle').delta).toFixed(2)+' 毫 nat。它给出可改进空间，部署时看不到它。':active==='gate'?'全部特征的策略在这组位置的 '+(100*picked[0].coverage).toFixed(1)+'% 加强了首选槽。这里仍然使用开发集的后半段。':active==='read'?'这一步需要过去的预测分布和正确词。每次先做完整读取，再复算改动后的词表。局部的小收益还要抵得过计算开销。':'只改变已到达词元的去向。一次写入会改变后面多个位置的记忆，因此有用的读取方向未必也是好的写入方向。';
+ const ls=Object.fromEntries(Object.entries({mse_effect:'重构 SAE · 按贡献',score_effect:'对齐 SAE · 按贡献',mse_magnitude:'重构 SAE · 按幅度',mse_random:'重构 SAE · 随机挑',raw:'原始维度',pca:'主成分',ortho:'随机正交基',svd:'路由权重的奇异方向'}).map(([k,v])=>[k+'_'+b,v]));
+ const r=Object.keys(ls).map(k=>db.repairs.find(x=>x.model===m&&x.method===k)).filter(Boolean);
+ $('repairNote').textContent=$('model').selectedOptions[0].text+' · 低频首次的 '+r[0].n.toLocaleString('en-US')+' 个匹配位置 · 越向右挽回越多';
+ $('repairs').innerHTML='<p class="rule">挽回比例等于修复前后损失之差除以换错路由带来的损失。100% 代表恢复了原来的平均损失。方括号为 95% 区间。</p>'+rows(r,ls,true);
+ $('model2').value=m;
+}
+$('model2').innerHTML=$('model').innerHTML;
+$('model2').onchange=()=>{$('model').value=$('model2').value;plot()};
+$('model').onchange=$('budget').onchange=$('population').onchange=plot;
+sample();plot();
+</script></html>

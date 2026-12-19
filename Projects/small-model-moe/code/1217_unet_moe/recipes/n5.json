@@ -1,0 +1,2168 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2816,
+    2817,
+    2818
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "std_aux",
+      "balance": "aux"
+    },
+    {
+      "label": "std_raw",
+      "balance": "raw"
+    },
+    {
+      "label": "std_bal",
+      "balance": "bal"
+    },
+    {
+      "label": "eq_aux",
+      "trunk": "stack",
+      "depth": 1,
+      "dim": 224,
+      "experts": 8,
+      "hidden": 528,
+      "balance": "aux"
+    },
+    {
+      "label": "eq_lex_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "trunk": "stack",
+      "depth": 1,
+      "dim": 224,
+      "experts": 8,
+      "hidden": 528
+    },
+    {
+      "label": "fine_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff"
+    },
+    {
+      "label": "mixed_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mf"
+    },
+    {
+      "label": "lex_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm"
+    },
+    {
+      "label": "cond_aux",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mf"
+    },
+    {
+      "label": "nested",
+      "engine": "cross",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm"
+    },
+    {
+      "label": "g_ff_xx",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xx",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xm",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mm_xm",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "width128",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "match_width": 128
+    },
+    {
+      "label": "g_ff_xf",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xf",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xc",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xc",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_rm",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "rm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xl",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xl",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_xx",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xx",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_xm",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_xf",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xf",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_xc",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xc",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_rm",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "rm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_xl",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xl",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mm_xx",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "channels": {
+        "from": "xx",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mm_xf",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "channels": {
+        "from": "xf",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mm_xc",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "channels": {
+        "from": "xc",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mm_rm",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "channels": {
+        "from": "rm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mm_xl",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mm",
+      "channels": {
+        "from": "xl",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xm_raw",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "raw",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xm_bal",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "bal",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xm_nested",
+      "engine": "condition",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_ff_xm_half",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "match_width": 128
+    },
+    {
+      "label": "g_mf_xm_nested",
+      "engine": "condition",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      }
+    },
+    {
+      "label": "g_mf_xm_half",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "match_width": 128
+    },
+    {
+      "label": "shared_std",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "shared_v": true
+    },
+    {
+      "label": "shared_lex",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "shared_v": true
+    },
+    {
+      "label": "shared_fine",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "shared_v": true
+    },
+    {
+      "label": "shared_g",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "shared_v": true
+    },
+    {
+      "label": "lex_fq",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "decoder_rates": {
+        "decoder_qk": 2,
+        "decoder_vo": 1
+      }
+    },
+    {
+      "label": "lex_fv",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "decoder_rates": {
+        "decoder_qk": 1,
+        "decoder_vo": 2
+      }
+    },
+    {
+      "label": "lex_sq",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "decoder_rates": {
+        "decoder_qk": 0.5,
+        "decoder_vo": 1
+      }
+    },
+    {
+      "label": "lex_sv",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "decoder_rates": {
+        "decoder_qk": 1,
+        "decoder_vo": 0.5
+      }
+    },
+    {
+      "label": "g_fq",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "decoder_rates": {
+        "decoder_qk": 2,
+        "decoder_vo": 1
+      }
+    },
+    {
+      "label": "g_fv",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "decoder_rates": {
+        "decoder_qk": 1,
+        "decoder_vo": 2
+      }
+    },
+    {
+      "label": "g_sq",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "decoder_rates": {
+        "decoder_qk": 0.5,
+        "decoder_vo": 1
+      }
+    },
+    {
+      "label": "g_sv",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "decoder_rates": {
+        "decoder_qk": 1,
+        "decoder_vo": 0.5
+      }
+    },
+    {
+      "label": "g_kv",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "uniform",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_id",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_coarse",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_fine",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_joint",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_self",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "self",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_stale",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "stale",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_merged",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "merged",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_local",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "local",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_static",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "static",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_coarse",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_fine",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_joint",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_self",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "self",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_stale",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "stale",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_merged",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "merged",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_late_local",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "local",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_kv",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "uniform",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_id",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_shift_coarse",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_shift_fine",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_shift_joint",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_late_coarse",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_late_fine",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "gg_late_joint",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_kv",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "uniform",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_id",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_shift_coarse",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "shift",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_shift_fine",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "shift",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_shift_joint",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "shift",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_late_coarse",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "late",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_late_fine",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "late",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "fine_late_joint",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff",
+      "age": {
+        "kind": "late",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_kv",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "uniform",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_id",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "shift",
+        "signal": "static",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_shift_coarse",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "shift",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_shift_fine",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "shift",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_shift_joint",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "shift",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_late_coarse",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "late",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_late_fine",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "late",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "std_late_joint",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm",
+      "age": {
+        "kind": "late",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_key",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "key",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_value",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "value",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_plain",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "plain",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 1
+      }
+    },
+    {
+      "label": "g_shift_joint_soft",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 0.125
+      }
+    },
+    {
+      "label": "g_shift_joint_init",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "joint",
+        "init": "uniform",
+        "gain": 0.25
+      }
+    },
+    {
+      "label": "g_shift_fine_soft",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 0.125
+      }
+    },
+    {
+      "label": "g_shift_fine_init",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "fine",
+        "init": "uniform",
+        "gain": 0.25
+      }
+    },
+    {
+      "label": "g_shift_coarse_soft",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 0.125
+      }
+    },
+    {
+      "label": "g_shift_coarse_init",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "shift",
+        "signal": "coarse",
+        "init": "uniform",
+        "gain": 0.25
+      }
+    },
+    {
+      "label": "g_late_joint_soft",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "joint",
+        "init": "identity",
+        "gain": 0.125
+      }
+    },
+    {
+      "label": "g_late_joint_init",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "joint",
+        "init": "uniform",
+        "gain": 0.25
+      }
+    },
+    {
+      "label": "g_late_fine_soft",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "fine",
+        "init": "identity",
+        "gain": 0.125
+      }
+    },
+    {
+      "label": "g_late_fine_init",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "fine",
+        "init": "uniform",
+        "gain": 0.25
+      }
+    },
+    {
+      "label": "g_late_coarse_soft",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "coarse",
+        "init": "identity",
+        "gain": 0.125
+      }
+    },
+    {
+      "label": "g_late_coarse_init",
+      "engine": "condition",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "ff",
+      "channels": {
+        "from": "xm",
+        "mode": "silu",
+        "k": 0
+      },
+      "age": {
+        "kind": "late",
+        "signal": "coarse",
+        "init": "uniform",
+        "gain": 0.25
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "CPU float64, synthetic IDs, newly initialized model, no training or quality measurement",
+  "parameters": 6558464,
+  "trainable": 6558464,
+  "tensor": [
+    1,
+    256,
+    256
+  ],
+  "attention": [
+    1,
+    4,
+    256,
+    256
+  ],
+  "logits": [
+    1,
+    256,
+    8192
+  ],
+  "tolerance": 1e-10,
+  "max_abs": 7.105427357601002e-15,
+  "errors": {
+    "L1 V": 8.881784197001252e-16,
+    "L1 router logits": 1.4988010832439613e-15,
+    "L1 expert weights": 3.885780586188048e-16,
+    "F": 1.1102230246251565e-15,
+    "L2 V": 3.3306690738754696e-15,
+    "L2 router logits": 2.275957200481571e-15,
+    "L2 expert weights": 6.661338147750939e-16,
+    "G": 2.400857290751901e-15,
+    "Q takes first half from F": 1.1102230246251565e-15,
+    "Q takes second half from G": 2.400857290751901e-15,
+    "K from G": 2.400857290751901e-15,
+    "L3 V": 8.881784197001252e-16,
+    "two aligned contributions before softmax": 7.105427357601002e-15,
+    "L3 router logits": 2.3037127760972e-15,
+    "L3 expert weights": 6.661338147750939e-16,
+    "final logits": 5.10702591327572e-15,
+    "load balancing auxiliary": 0.0,
+    "unchanged logits at positions 1-20 after changing positions 21-256": 0.0
+  },
+  "arch": {
+    "vocab": 8192,
+    "span": 256,
+    "balance": "aux",
+    "route": "flat",
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 3,
+    "window": 16,
+    "topk": 2,
+    "lexical": true,
+    "first_window": 16,
+    "match": "fg",
+    "rotary": true,
+    "rotary_layers": "rrr",
+    "coupling": "stack",
+    "condition": "g",
+    "last_phase": "heads"
+  },
+  "sources": {
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/n10e/release/per_layer.py": "0d9c738f9b2d32cc81d50d43b0d96d707f3ffb9570fb4b4e88a4bd8e44ddfb49",
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/n10e/release/pyramid.py": "a0654f18e470a4866c472281d238e8b6364ad71f11fba9a3c65ce3fc5d7f005e",
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/n10e/release/phase_layout.py": "a92a2212f13d6c9c620abcadc906eebf2fe591a4274d9b3f714427a3aed3a6be",
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/n10e/release/joint_query.py": "4bf38469a9e4e4f289c6d2876e14c90bb7b3341a1cbb1a365029f44aed63b200",
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/n10e/release/n10e.json": "c69692f4b97c83b0639124a2b8a7c50085b7b184e4efebf837d41816c18df2a7",
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/n10e/results/train/2841_base_02_ph_heads/config.json": "df1646a592fd7ca48d5ba49cbd7d43d4867dd9b41d072592430f3c9e5e65bc6d"
+  },
+  "torch": "2.3.0a0+6ddf5cf85e.nv24.04"
+}

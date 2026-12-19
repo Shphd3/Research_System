@@ -1,0 +1,42 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2707
+  ],
+  "queues": [
+    [
+      "dense",
+      "risk_all_5_dense",
+      "risk_public_5_gridpast1",
+      "risk_all_10_dense",
+      "risk_public_10_gridpast1",
+      "risk_all_20_dense"
+    ],
+    [
+      "gridpast1",
+      "risk_all_5_gridpast1",
+      "risk_all_10_gridpast1",
+      "risk_all_20_gridpast1",
+      "risk_public_20_gridpast1",
+      "one"
+    ],
+    [
+      "lex_free_dense",
+      "risk_all_5_lex_free_dense",
+      "risk_public_5_lex_free_gridpast1",
+      "risk_all_10_lex_free_dense",
+      "risk_public_10_lex_free_gridpast1",
+      "risk_all_20_lex_free_dense"
+    ],
+    [
+      "lex_free_gridpast1",
+      "risk_all_5_lex_free_gridpast1",
+      "risk_all_10_lex_free_gridpast1",
+      "risk_all_20_lex_free_gridpast1",
+      "risk_public_20_lex_free_gridpast1",
+      "lex_free_one"
+    ]
+  ],
+  "stats": true
+}

@@ -1,0 +1,215 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "s0",
+      "mode": "shared",
+      "view": "none",
+      "lr": {
+        "shared": 0.00000625
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "l0",
+      "mode": "linear",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.00015
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "f0",
+      "mode": "fused",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "u0",
+      "mode": "uniform",
+      "view": "none",
+      "lr": {
+        "gain": 0.0006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "p0",
+      "mode": "prior",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "m0",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "w0",
+      "mode": "protect",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "s3",
+      "mode": "shared",
+      "view": "none",
+      "lr": {
+        "shared": 0.00005
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "l3",
+      "mode": "linear",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0012
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "f3",
+      "mode": "fused",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "u3",
+      "mode": "uniform",
+      "view": "none",
+      "lr": {
+        "gain": 0.0048
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "p3",
+      "mode": "prior",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "m3",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    },
+    {
+      "label": "w3",
+      "mode": "protect",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6
+    }
+  ]
+}

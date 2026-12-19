@@ -1,0 +1,132 @@
+{
+  "lm": "2841_base_02_ph_heads",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 160000,
+  "test_start": 190000,
+  "test_rows": 2048,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "es3",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.0001
+      }
+    },
+    {
+      "label": "g1",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225
+      }
+    },
+    {
+      "label": "c2",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0018
+      }
+    },
+    {
+      "label": "r2",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "r1",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "hiprefix0",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.12
+      }
+    },
+    {
+      "label": "rsae1",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.002296396633859229
+      }
+    },
+    {
+      "label": "hirandom1",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hihidden1",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.018371173070873832
+      }
+    },
+    {
+      "label": "rpca1",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.018371173070873832
+      }
+    },
+    {
+      "label": "rscores1",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.036742346141747664
+      }
+    }
+  ]
+}

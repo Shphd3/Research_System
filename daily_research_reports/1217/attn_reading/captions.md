@@ -1,0 +1,21 @@
+# Attention across depth
+
+Use the English PDFs at a width of 180 mm. The SVGs contain editable text and grouped objects. The PNGs carry a 300 dpi density tag. Filenames ending in _zh and _en refer to Chinese and English. The 8-layer diagrams and the 3-layer ablations describe different scales.
+
+## Figure 1. Cross-layer inputs to the final attention layer
+
+**attn_en.pdf**. (a) The A0 MoE Transformer projects all three inputs to attention in layer 8 from the layer-7 output G. (b) A13p replaces the first global layer with a causal window of 16 positions, including the current token. For each query head, 64 output coordinates are projected from the layer-1 output F and 64 from G. Keys use G. Values are projected from the input embeddings E. All three sources use the same learned pre-attention normalization. Eight of sixteen query heads retain rotary position encoding in layer 8. (c) Each head sums two scaled dot products against the corresponding coordinates of the same key, applies a single softmax over the visible prefix, and reads the value vectors. These are algebraic contributions after query and key normalization and optional rotation. They do not constitute separately normalized attention distributions. Token arrays and mask icons are schematic. Filled final tokens denote the current position. Neutral score blocks denote vector entries and do not encode measured probabilities.
+
+## Figure 2. Query coordinates, head groups and expert routing in A13p
+
+**heads_en.pdf**. (a) Each row denotes a query head. Alternating 32-coordinate blocks preserve each rotary pair within a single source. Heads 1–8 and their corresponding keys rotate. Heads 9–16 skip rotation in the last layer. Each adjacent pair of query heads shares a key and value head. (b) Concatenated outputs are projected to the residual width of 1,024. The resulting attention update A is added to G to obtain H. The existing Top-2 mixture of eight feed-forward experts receives normalized H, and its output is added back to H. Neither query coordinates nor head groups are assigned to particular token frequencies.
+
+## Figure 3. Which changes reduce next-token loss?
+
+**results_en.pdf**. Results for three-layer MoE Transformers on DCLM. All models have 6,558,464 parameters, four query heads of width 64, four feed-forward experts with Top-2 activation at each layer, and an auxiliary load-balancing loss. Each training run uses 16,777,216 target tokens. Top four rows show consecutive changes along one path from rg_native through ph_global_native, ph_global_gg and ph_heads_gg to ph_heads. The last two rows compare ph_heads directly with rg_native and ph_all. Path increments depend on the order and are not independent factorial effects. Each panel has a separate horizontal scale. Markers denote mean paired NLL differences in nats across five training seeds. Intervals are the 2.5th and 97.5th percentiles from 2,000 paired bootstrap resamples of training seeds and documents, with no multiplicity adjustment. Counts are target positions per evaluation, not pooled over seeds. Rare targets lie beyond the cumulative 80% mass cutoff when vocabulary entries are ordered by descending training counts. First and repeated occurrences are determined by exact token IDs in the visible prefix of each 256-target segment. The evaluation split was used in multiple comparisons during development.
+
+## Reproducibility
+
+- model_means.csv contains the ten models discussed in the text, including per-seed scores. paired_nll.csv contains the paired contrasts. The n column counts positions per evaluation. Each effect subtracts the score of the model in the minus column from the score of the model in the plus column.
+- Experiment root is /data/250010109/MoE_Router/experiments/1217_unet_moe/. The source tables are analysis/eval_n10/summary.csv and analysis/eval_n10/contrasts.csv. The plotting subset preserves the recorded paired intervals. The two-scale comparison is documented in the self-contained index.html. Algebraic illustrations and original synthetic tasks are labeled separately.
+- The printed figures use embedded TrueType subsets derived from the local Noto Sans CJK SC typeface. They retain vector geometry. Editable SVG text follows the viewer's installed fonts.

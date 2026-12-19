@@ -1,0 +1,173 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 205666,
+  "test_start": 256610,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "ebs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "eb",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "both"
+    },
+    {
+      "label": "ens3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "en",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "norm"
+    },
+    {
+      "label": "ess3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "es",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "source"
+    },
+    {
+      "label": "eqs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "eq",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "self"
+    },
+    {
+      "label": "els3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "el",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "lag"
+    },
+    {
+      "label": "ecs3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "ec",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "content"
+    },
+    {
+      "label": "eas3",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "ea",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "sum"
+    }
+  ],
+  "corpus": "dclm_extra"
+}

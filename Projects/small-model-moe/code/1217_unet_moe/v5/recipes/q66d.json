@@ -1,0 +1,92 @@
+{
+  "data": "v5h2",
+  "worlds": [
+    174201,
+    174202,
+    174203,
+    174204,
+    174205,
+    174206,
+    174207,
+    174208,
+    174209,
+    174210,
+    174211,
+    174212
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "q66cs25",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.02,
+      "a": 0.007,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "q66cs26",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.04,
+      "a": 0.007,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "q66ct61",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.02,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "q66ct62",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.04,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

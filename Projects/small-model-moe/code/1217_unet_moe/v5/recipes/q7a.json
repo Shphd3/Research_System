@@ -1,0 +1,975 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "c00",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c01",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c02",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c03",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c04",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c05",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c06",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c07",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c08",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c09",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c10",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c11",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c12",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c13",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c14",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c15",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c16",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c17",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c18",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c19",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c20",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c21",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c22",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c23",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c24",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c25",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c26",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c27",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c28",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c29",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.012,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c30",
+      "mode": "gain",
+      "q": [
+        0,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "c31",
+      "mode": "gain",
+      "q": [
+        0,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.8,
+        "split": true,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

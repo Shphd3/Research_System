@@ -1,0 +1,92 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "offline": "boundary",
+  "items": {
+    "fit": [
+      0,
+      1024
+    ],
+    "calibrate": [
+      1024,
+      2048
+    ],
+    "test": [
+      1024,
+      3072
+    ]
+  },
+  "extra_assets": [
+    "ce1216_text",
+    "um1217_remote_n10e_results",
+    "um1217_remote_n11a_results"
+  ],
+  "worlds": [
+    2841,
+    2842
+  ],
+  "dict_seeds": [
+    61,
+    62
+  ],
+  "dictionary": {
+    "width": 1024,
+    "k": 16,
+    "batch": 1024,
+    "epochs": 4,
+    "lr": 0.001
+  },
+  "models": [
+    {
+      "label": "2841_base_00_ph_heads_gg",
+      "root": "remote/n10e/results/train/2841_base_00_ph_heads_gg",
+      "root_seed": 2841,
+      "lm": "ph_heads_gg",
+      "hashes": {
+        "final.pt": "b2081cac2f83018b08ea9f52d1f1d1e6d1660a2af132c91a3ec2a3a280ec63a5",
+        "config.json": "63f24daa0df56e1251cdddf7d142846ff61d49a072d99f0bccf8a6370e14800c",
+        "metrics.json": "61096871a934ecf92948e497725883e51f353e31a35b227eab349f2a53116b0a",
+        "tail_2048.npz": "1ea41bec1e6fde15df0e4e660280889132631a710498d4481194dba426d012f5"
+      }
+    },
+    {
+      "label": "2841_base_02_ph_heads",
+      "root": "remote/n10e/results/train/2841_base_02_ph_heads",
+      "root_seed": 2841,
+      "lm": "ph_heads",
+      "hashes": {
+        "final.pt": "ef7b7cc6da94ccdd5f809495285e0994730bb39aa4f7652e5064caeb2f8608b2",
+        "config.json": "df1646a592fd7ca48d5ba49cbd7d43d4867dd9b41d072592430f3c9e5e65bc6d",
+        "metrics.json": "90bd8c92b231ab556df22132021ee9e8a7200c7b18a5d5d5b377a43e4dc2ef13",
+        "tail_2048.npz": "1594546c0062d95fedc90a1a3d5621df0334e97a6d5d090ca2452268e838aaec"
+      }
+    },
+    {
+      "label": "2842_base_00_ph_heads_gg",
+      "root": "remote/n10e/results/train/2842_base_00_ph_heads_gg",
+      "root_seed": 2842,
+      "lm": "ph_heads_gg",
+      "hashes": {
+        "final.pt": "75bbea424e14c0e99089a21144705ee0f53f1d48e5019017fd42c5c225e07f69",
+        "config.json": "fd1789cf6287e62e43950baa50923f5fd2e7309dc9aedc7433784aca3ce54876",
+        "metrics.json": "d8ae6dbfad7962e87e34390dd2a5c0a66bd36a6af08ada18cb0d8951f0f61721",
+        "tail_2048.npz": "64b1ecbc241ce1029db61599225d657b3924ff0b4751dcd6bec0901b1b823132"
+      }
+    },
+    {
+      "label": "2842_base_02_ph_heads",
+      "root": "remote/n10e/results/train/2842_base_02_ph_heads",
+      "root_seed": 2842,
+      "lm": "ph_heads",
+      "hashes": {
+        "final.pt": "c9212d04e9f19c31c8ce266402323fa62dc2ed354ee26f150e5ea98c567fa089",
+        "config.json": "a8b7abaf6ade579fb5db1b07b11cd60cd64f92d075e25ad28ea22c46133921a9",
+        "metrics.json": "9d97703556f3f0e20da462b6e8ac5c48b52884f368aa5267d67b476f3e3a7c5c",
+        "tail_2048.npz": "5a6abbc51fc225e149de61e15a0c4ff1cb6ce3b88d008756d934da696d51cc27"
+      }
+    }
+  ],
+  "dictionary_source": "abb2285065e9ce2127029184d84116434c367399b1a54ff91f183482aea09afa",
+  "eligibility": "calibration bottom 20% raw second-third logit gap with no exact ties",
+  "training": false
+}

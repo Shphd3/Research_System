@@ -1,0 +1,492 @@
+{
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "warm_run": "q4d",
+  "warm_label": "rows08",
+  "prior_run": "q6c",
+  "arms": [
+    {
+      "label": "b0r0",
+      "mode": "proof_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b0r1",
+      "mode": "proof_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b0r2",
+      "mode": "proof_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b0r3",
+      "mode": "proof_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b1r0",
+      "mode": "proof_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b1r1",
+      "mode": "proof_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b1r2",
+      "mode": "proof_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b1r3",
+      "mode": "proof_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b2r0",
+      "mode": "proof_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b2r1",
+      "mode": "proof_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b2r2",
+      "mode": "proof_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b2r3",
+      "mode": "proof_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b3r0",
+      "mode": "proof_sal_freq",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b3r1",
+      "mode": "proof_sal_freq",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b3r2",
+      "mode": "proof_sal_freq",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b3r3",
+      "mode": "proof_sal_freq",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b4r0",
+      "mode": "proof_sal_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b4r1",
+      "mode": "proof_sal_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b4r2",
+      "mode": "proof_sal_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b4r3",
+      "mode": "proof_sal_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b5r0",
+      "mode": "proof_echo_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b5r1",
+      "mode": "proof_echo_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b5r2",
+      "mode": "proof_echo_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b5r3",
+      "mode": "proof_echo_only",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01
+      }
+    },
+    {
+      "label": "b6r0",
+      "mode": "gate_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b6r1",
+      "mode": "gate_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b6r2",
+      "mode": "gate_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b6r3",
+      "mode": "gate_sal_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b7r0",
+      "mode": "gate_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b7r1",
+      "mode": "gate_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b7r2",
+      "mode": "gate_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b7r3",
+      "mode": "gate_freq_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b8r0",
+      "mode": "gate_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.03,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b8r1",
+      "mode": "gate_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.09,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b8r2",
+      "mode": "gate_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.18,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    },
+    {
+      "label": "b8r3",
+      "mode": "gate_perm_echo",
+      "site": "query",
+      "channels": "anonymous",
+      "train_base": false,
+      "train_tables": true,
+      "prior": "causal",
+      "rates": {
+        "adapter": 0.36,
+        "tables": 0.01,
+        "gate": 0.03
+      }
+    }
+  ]
+}

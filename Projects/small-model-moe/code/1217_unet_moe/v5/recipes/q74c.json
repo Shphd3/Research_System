@@ -1,0 +1,95 @@
+{
+  "worlds": [
+    173101,
+    173102,
+    173103,
+    173104,
+    173105,
+    173106,
+    173107,
+    173108,
+    173109,
+    173110,
+    173111,
+    173112,
+    173113,
+    173114,
+    173115,
+    173116,
+    173117,
+    173118,
+    173119,
+    173120
+  ],
+  "warm_run": "q4gbase",
+  "warm_label": "rows08",
+  "prior_run": "q11b",
+  "arms": [
+    {
+      "label": "t0b0r0",
+      "table": "public_attention",
+      "read": "four",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b2r3",
+      "table": "public_attention",
+      "read": "direct",
+      "lr": 0.36,
+      "router_lr": 0.016,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t0b1r0",
+      "table": "public_attention",
+      "read": "blend",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b0r0",
+      "table": "cooccurrence",
+      "read": "four",
+      "lr": 0.08,
+      "router_lr": 0.036,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b2r0",
+      "table": "cooccurrence",
+      "read": "direct",
+      "lr": 0.03,
+      "router_lr": 0.036,
+      "init": "identity",
+      "guard": false,
+      "prior": "causal",
+      "site": "all"
+    },
+    {
+      "label": "t1b1r3",
+      "table": "cooccurrence",
+      "read": "blend",
+      "lr": 0.18,
+      "router_lr": 0.016,
+      "init": "cancel",
+      "guard": true,
+      "prior": "causal",
+      "site": "all"
+    }
+  ]
+}

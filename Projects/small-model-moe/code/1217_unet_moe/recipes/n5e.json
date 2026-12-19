@@ -1,0 +1,220 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2841,
+    2842,
+    2843,
+    2844,
+    2845
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "eval"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "p_native_aux",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux"
+    },
+    {
+      "label": "p_native_raw",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "raw"
+    },
+    {
+      "label": "p_native_bal",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "bal"
+    },
+    {
+      "label": "p_shallow_aux",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux"
+    },
+    {
+      "label": "p_shallow_raw",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "raw"
+    },
+    {
+      "label": "p_shallow_bal",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "bal"
+    },
+    {
+      "label": "a_native_aux",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 133,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux"
+    },
+    {
+      "label": "a_native_raw",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 133,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "raw"
+    },
+    {
+      "label": "a_native_bal",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 133,
+      "experts": 4,
+      "topk": 2,
+      "lexical": false,
+      "balance": "bal"
+    },
+    {
+      "label": "a_shallow_aux",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 133,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux"
+    },
+    {
+      "label": "a_shallow_raw",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 133,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "raw"
+    },
+    {
+      "label": "a_shallow_bal",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 133,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "bal"
+    },
+    {
+      "label": "unet_native_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "merged",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm"
+    },
+    {
+      "label": "lex_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mm"
+    },
+    {
+      "label": "fine_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "ff"
+    },
+    {
+      "label": "mixed_aux",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 4,
+      "match_init": "free",
+      "address": "none",
+      "use": "state",
+      "source": "mf"
+    }
+  ],
+  "restart_labels": [
+    "p_native_aux",
+    "p_native_bal",
+    "a_shallow_bal",
+    "mixed_aux"
+  ]
+}

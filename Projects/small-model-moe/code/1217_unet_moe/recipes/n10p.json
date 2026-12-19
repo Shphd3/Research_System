@@ -1,0 +1,197 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2831,
+    2832,
+    2833
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "ph_fine",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "fine"
+    },
+    {
+      "label": "ph_context",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "context"
+    },
+    {
+      "label": "ph_interleave",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "interleave"
+    },
+    {
+      "label": "ph_heads",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "heads"
+    },
+    {
+      "label": "ph_all",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "coupling": "stack",
+      "condition": "g",
+      "last_phase": "all"
+    },
+    {
+      "label": "qs_fast",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "stack",
+      "condition": "g",
+      "decoder_rates": {
+        "fine_query": 1.5
+      }
+    },
+    {
+      "label": "qs_deep",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "stack",
+      "condition": "g",
+      "decoder_rates": {
+        "condition_query": 1.5
+      }
+    },
+    {
+      "label": "qs_coarse",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "fg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "coupling": "stack",
+      "condition": "c"
+    },
+    {
+      "label": "ph_heads_gg",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg",
+      "rotary": true,
+      "rotary_layers": "rrr",
+      "last_phase": "heads"
+    }
+  ],
+  "restart_labels": [
+    "ph_fine",
+    "ph_heads",
+    "qs_fast",
+    "qs_coarse"
+  ],
+  "compact": true
+}

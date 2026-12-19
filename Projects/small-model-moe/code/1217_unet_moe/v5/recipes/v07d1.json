@@ -1,0 +1,227 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "a7",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "input",
+      "credit": "expected",
+      "family": "a"
+    },
+    {
+      "label": "e7",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "input",
+      "credit": "expected_post",
+      "family": "e"
+    },
+    {
+      "label": "jm7",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jm"
+    },
+    {
+      "label": "jp7",
+      "mode": "prior",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jp"
+    },
+    {
+      "label": "jf7",
+      "mode": "fused",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jf"
+    },
+    {
+      "label": "jl7",
+      "mode": "linear",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0144
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jl"
+    },
+    {
+      "label": "a4",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "input",
+      "credit": "expected",
+      "family": "a"
+    },
+    {
+      "label": "e4",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "input",
+      "credit": "expected_post",
+      "family": "e"
+    },
+    {
+      "label": "jm4",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jm"
+    },
+    {
+      "label": "jp4",
+      "mode": "prior",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jp"
+    },
+    {
+      "label": "jf4",
+      "mode": "fused",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.036
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jf"
+    },
+    {
+      "label": "jl4",
+      "mode": "linear",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jl"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "lm": "2842_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 214882,
+  "test_start": 275298,
+  "test_rows": 2048,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "jfs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfs"
+    },
+    {
+      "label": "jls5",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.00278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jls"
+    },
+    {
+      "label": "lx0s7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "lx0",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate"
+    },
+    {
+      "label": "s5",
+      "mode": "shared",
+      "view": "none",
+      "lr": {
+        "shared": 0.0002
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0
+    },
+    {
+      "label": "eqs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "eq",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "binding": "self"
+    },
+    {
+      "label": "vcs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vc",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "current",
+      "query_power": 1
+    },
+    {
+      "label": "vds7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vd",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "relative",
+      "query_power": 2
+    },
+    {
+      "label": "vms7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vm",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "permuted",
+      "query_power": 1
+    },
+    {
+      "label": "vps7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vp",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "past",
+      "query_power": 1
+    },
+    {
+      "label": "vqs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vq",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "context_square",
+      "query_power": 1
+    },
+    {
+      "label": "vrs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vr",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "relative",
+      "query_power": 1
+    },
+    {
+      "label": "vss7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vs",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "separate",
+      "query_power": 1
+    },
+    {
+      "label": "vvs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "vv",
+      "link": "context",
+      "offset": 1,
+      "coefficient": "gate",
+      "compatibility": "previous",
+      "query_power": 1
+    }
+  ],
+  "corpus": "dclm_extra"
+}

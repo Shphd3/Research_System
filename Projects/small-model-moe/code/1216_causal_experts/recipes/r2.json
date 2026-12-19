@@ -1,0 +1,29 @@
+{
+  "batch": 32,
+  "rows": 65536,
+  "seeds": [
+    2701
+  ],
+  "queues": [
+    [
+      "both1",
+      "gridpast1",
+      "reassign+both1"
+    ],
+    [
+      "sharp1",
+      "gridgate",
+      "adapt+both1"
+    ],
+    [
+      "past1",
+      "gridgate1",
+      "exclusive+gridgate1"
+    ],
+    [
+      "grid1",
+      "gridpast",
+      "adapt+gridpast1"
+    ]
+  ]
+}

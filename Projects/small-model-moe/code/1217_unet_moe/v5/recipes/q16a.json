@@ -1,0 +1,364 @@
+{
+  "data": "v5c3",
+  "worlds": [
+    173301,
+    173302,
+    173303,
+    173304,
+    173305,
+    173306,
+    173307,
+    173308,
+    173309,
+    173310,
+    173311,
+    173312,
+    173313,
+    173314,
+    173315,
+    173316,
+    173317,
+    173318,
+    173319,
+    173320,
+    173321,
+    173322,
+    173323,
+    173324,
+    173325,
+    173326,
+    173327,
+    173328,
+    173329,
+    173330,
+    173331,
+    173332,
+    173333,
+    173334,
+    173335,
+    173336,
+    173337,
+    173338,
+    173339,
+    173340
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "shared",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tied",
+      "mode": "tied",
+      "q": [
+        0.007,
+        0.002,
+        0.003,
+        0.004
+      ],
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tiedEqual",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "fullOracle",
+      "mode": "oracle",
+      "q": [
+        0,
+        0.015,
+        0.022,
+        0.026
+      ],
+      "v": 0.008,
+      "a": 0,
+      "ramp": 2,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "single",
+      "mode": "gain",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.016,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "full",
+      "mode": "learned",
+      "q": [
+        0,
+        0.018,
+        0.018,
+        0.018
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "init": "channel"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "random",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "random",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "isomorphic",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "isomorphic",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "permuted",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "permuted",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "ideal03",
+      "mode": "gain_oracle",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "safe",
+      "mode": "gain",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft",
+        "write": {
+          "cut": 0.95,
+          "scope": "qk",
+          "prior_power": 1
+        }
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "afree",
+      "mode": "gain",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

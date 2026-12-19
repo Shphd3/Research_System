@@ -1,0 +1,202 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24100,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "m00",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "v06",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "v07",
+      "mode": "gain",
+      "q": [
+        0,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "v11",
+      "mode": "gain",
+      "q": [
+        0,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.015,
+        "p0": 0.88,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "v18",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.015,
+        "p0": 0.55,
+        "split": true,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "g32i1r0",
+      "mode": "gain_oracle",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.05,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "s23",
+      "mode": "shared",
+      "q": 0.004,
+      "v": 0.008,
+      "a": 0.052,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "t23",
+      "mode": "tied",
+      "q": [
+        0.008,
+        0.002,
+        0.002,
+        0.003
+      ],
+      "v": 0.008,
+      "a": 0.052,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    },
+    {
+      "label": "o04",
+      "mode": "oracle",
+      "q": [
+        0,
+        0.015,
+        0.022,
+        0.026
+      ],
+      "v": 0.008,
+      "a": 0,
+      "ramp": 2,
+      "d": 32,
+      "c": 32,
+      "review": "normal"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "qf0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qf",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "ql0",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0001161895003862225
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "ql",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qc0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qc",
+      "side": "q",
+      "aggregation": "content_read"
+    },
+    {
+      "label": "qb0",
+      "mode": "fused",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.0037947331922020553
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qb",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qbl0",
+      "mode": "linear",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.00009486832980505138
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "qbl",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qp0",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qp",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qe0",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "expected_post",
+      "family": "qe",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "kf0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kf",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kl0",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0001161895003862225
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "kl",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kc0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kc",
+      "side": "k",
+      "aggregation": "content_read"
+    },
+    {
+      "label": "kb0",
+      "mode": "fused",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.0037947331922020553
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kb",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kbl0",
+      "mode": "linear",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.00009486832980505138
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "kbl",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kp0",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kp",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "ke0",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "expected_post",
+      "family": "ke",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "ks0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "ks",
+      "side": "k",
+      "aggregation": "score_read"
+    },
+    {
+      "label": "qs0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qs",
+      "side": "both",
+      "aggregation": "score_read"
+    },
+    {
+      "label": "mc0",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "mc",
+      "side": "both",
+      "aggregation": "content_read"
+    },
+    {
+      "label": "qo0",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 0,
+      "jitter": 0.07,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "qo",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "ko0",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0006,
+        "gate": 0.004647580015448901
+      },
+      "center": 0,
+      "jitter": 0.07,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "ko",
+      "side": "k",
+      "aggregation": "native"
+    }
+  ]
+}

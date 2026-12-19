@@ -1,0 +1,52 @@
+{
+  "study": "E03",
+  "version": "0.2",
+  "development": [
+    2026121501,
+    2026121502,
+    2026121503,
+    2026121504
+  ],
+  "engineering": 2026121600,
+  "confirmation": [
+    2026121601,
+    2026121602,
+    2026121603,
+    2026121604,
+    2026121605,
+    2026121606,
+    2026121607,
+    2026121608,
+    2026121609,
+    2026121610,
+    2026121611,
+    2026121612
+  ],
+  "rates": [
+    0.01,
+    0.03,
+    0.1
+  ],
+  "rounds": 64,
+  "consecutive": 3,
+  "min_pre_acc": 0.95,
+  "max_pre_tail": 0.05,
+  "min_reg": 0.95,
+  "early_limit": 0.8,
+  "late_limit": 0.2,
+  "min_delay": 2,
+  "min_wins": 10,
+  "bootstrap_seed": 16031,
+  "bootstrap": 10000,
+  "tokens_per_sentence": 14,
+  "regular_batch": 13,
+  "regular_steps": 3,
+  "shadow_rounds": 8,
+  "heads": 1,
+  "width": 96,
+  "training_loss": "full-word CE unweighted, mean over all 14B valid targets, nats",
+  "auxiliary": [],
+  "optimizer": "SGD constant ordinary lr, target lr/13, no momentum/decay",
+  "profile": "5090-4-reserved",
+  "input": "ckpt_e02_onehead_dev_20261215_r1"
+}

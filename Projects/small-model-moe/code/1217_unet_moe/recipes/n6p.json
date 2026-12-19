@@ -1,0 +1,160 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2831,
+    2832,
+    2833
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "dot",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "dot",
+      "match_floor": 0.125
+    },
+    {
+      "label": "glob",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "global",
+      "match_floor": 0.125
+    },
+    {
+      "label": "gate",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125
+    },
+    {
+      "label": "fast",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125,
+      "decoder_rates": {
+        "fine_qk": 1.5,
+        "coarse_qk": 1
+      }
+    },
+    {
+      "label": "both",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "cf",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125,
+      "decoder_rates": {
+        "fine_qk": 1.5,
+        "coarse_qk": 1.5
+      }
+    },
+    {
+      "label": "local",
+      "engine": "multiscale",
+      "balance": "aux",
+      "route": "flat",
+      "read_heads": 4,
+      "qsrc": "ff",
+      "ksrc": "ff",
+      "vsrc": "ll",
+      "esrc": "xx",
+      "parts": [
+        1,
+        2,
+        2
+      ],
+      "competition": "support",
+      "match_floor": 0.125,
+      "decoder_rates": {
+        "fine_qk": 1.5,
+        "coarse_qk": 1
+      }
+    }
+  ],
+  "restart_labels": [
+    "fast",
+    "gate"
+  ]
+}

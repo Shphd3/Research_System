@@ -1,0 +1,149 @@
+{
+  "data": "balanced",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "p_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "match": "gg"
+    },
+    {
+      "label": "a_native",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 42,
+      "experts": 8,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "match": "gg"
+    },
+    {
+      "label": "p_shallow",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "match": "gg"
+    },
+    {
+      "label": "a_shallow",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 42,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "match": "gg"
+    },
+    {
+      "label": "p_local",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg"
+    },
+    {
+      "label": "a_local",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 44,
+      "experts": 8,
+      "topk": 2,
+      "lexical": false,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg"
+    },
+    {
+      "label": "p_skip",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg"
+    },
+    {
+      "label": "a_skip",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 44,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gg"
+    },
+    {
+      "label": "p_gf",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 48,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gf"
+    },
+    {
+      "label": "a_gf",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 44,
+      "experts": 8,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "gf"
+    }
+  ],
+  "post_rates": {
+    "all": 0.1,
+    "token": 2,
+    "experts": 0.5
+  },
+  "restart_labels": [
+    "p_gf",
+    "a_shallow"
+  ]
+}

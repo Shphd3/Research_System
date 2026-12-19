@@ -1,0 +1,127 @@
+{
+  "batch": 32,
+  "rows": 614400,
+  "seeds": [
+    2821,
+    2822,
+    2823
+  ],
+  "queues": [
+    [
+      "dense",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_operator_gated_both_unit_4_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_center_8_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_raw_dense",
+      "risk_all_10_aligned_fair_top_plain_raw_pairedwidth",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_tied_8_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_dense",
+      "risk_all_10_aligned_fair_top_plain_bal_pairedwidth",
+      "risk_all_10_aligned_fair_top_plain_bal_study_select_1_144_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_tied_8_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_aux_dense",
+      "risk_all_10_aligned_fair_top_plain_aux_pairedwidth",
+      "risk_all_10_aligned_fair_top_plain_aux_study_select_1_144_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "confirm.py",
+      "scale1"
+    ]
+  ],
+  "assets": [
+    "ce1216_corpus_scale",
+    "ce1216_corpus_scale_cloze"
+  ],
+  "also_check": [
+    "corpus_scale_cloze"
+  ],
+  "eval_source": "corpus_scale",
+  "contrast_keys": [
+    "dense",
+    "risk_all_10_aligned_fair_top_plain_raw_dense",
+    "risk_all_10_aligned_fair_top_plain_bal_dense",
+    "risk_all_10_aligned_fair_top_plain_aux_dense",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_dense",
+    "risk_all_10_aligned_fair_top_plain_raw_pairedwidth",
+    "risk_all_10_aligned_fair_top_plain_bal_pairedwidth",
+    "risk_all_10_aligned_fair_top_plain_aux_pairedwidth",
+    "risk_all_10_aligned_fair_top_plain_bal_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_study_select_1_144_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_aux_study_select_1_144_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_operator_gated_both_unit_4_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_raw_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_aux_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_center_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_tied_8_128_gridpast1",
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_tied_8_128_gridpast1",
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1"
+  ],
+  "cuts": {
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1": [
+      [
+        "branch"
+      ],
+      [
+        "equalread"
+      ],
+      [
+        "equalwrite"
+      ],
+      [
+        "rollread"
+      ]
+    ],
+    "risk_all_10_aligned_grouped_32_top_plain_bal_soft_assoc_select_both_center_8_128_gridpast1": [
+      [
+        "branch"
+      ],
+      [
+        "equalread"
+      ],
+      [
+        "equalwrite"
+      ],
+      [
+        "rollread"
+      ]
+    ],
+    "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1": [
+      [
+        "branch"
+      ],
+      [
+        "equalread"
+      ],
+      [
+        "equalwrite"
+      ],
+      [
+        "rollread"
+      ]
+    ]
+  },
+  "data": "corpus_scale",
+  "cloze_source": "corpus_scale_cloze",
+  "heads": 8,
+  "dim": 512,
+  "layers": 6,
+  "rank": 256,
+  "lr": 0.0015
+}

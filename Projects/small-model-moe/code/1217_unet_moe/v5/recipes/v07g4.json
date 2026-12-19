@@ -1,0 +1,211 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "jfm1",
+      "mode": "fused",
+      "view": "prefix+match",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.0022677868380553633
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfm"
+    },
+    {
+      "label": "jlm1",
+      "mode": "linear",
+      "view": "prefix+match",
+      "lr": {
+        "gain": 0.00011338934190276815
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jlm"
+    },
+    {
+      "label": "jfc1",
+      "mode": "fused",
+      "view": "match",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.0024494897427831783
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfc"
+    },
+    {
+      "label": "jfs1",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.004647580015448901
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfs"
+    },
+    {
+      "label": "jfp1",
+      "mode": "fused",
+      "view": "prefix+pca",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.003133397807202561
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfp"
+    },
+    {
+      "label": "jfh1",
+      "mode": "fused",
+      "view": "prefix+hidden",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.0009079798901495729
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfh"
+    },
+    {
+      "label": "jfr1",
+      "mode": "fused",
+      "view": "prefix+random",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.00045793966618330593
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfr"
+    },
+    {
+      "label": "jfz1",
+      "mode": "fused",
+      "view": "prefix+sae",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.00045793966618330593
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfz"
+    },
+    {
+      "label": "jfb1",
+      "mode": "fused",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.0037947331922020553
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "jfb"
+    },
+    {
+      "label": "ja1",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "expected",
+      "family": "ja"
+    },
+    {
+      "label": "je1",
+      "mode": "learned",
+      "view": "prefix",
+      "lr": {
+        "gain": 0.0018,
+        "gate": 0.006
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "expected_post",
+      "family": "je"
+    }
+  ]
+}

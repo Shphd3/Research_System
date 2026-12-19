@@ -1,0 +1,173 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2731,
+    2732,
+    2733,
+    2734,
+    2735
+  ],
+  "queues": [
+    [
+      "dense",
+      "risk_all_10_depth_2_dense",
+      "risk_all_10_intra_active_bal_gridpast1",
+      "risk_all_10_study_count_4_128_gridpast1",
+      "risk_all_10_study_select_4_64_gridpast",
+      "risk_all_10_study_select_1_64_gridpast1",
+      "risk_all_10_study_post_1_128_gridpast1"
+    ],
+    [
+      "risk_all_10_dense",
+      "risk_all_10_cplm",
+      "risk_all_10_depth_1_gridpast1",
+      "risk_all_10_study_static_4_64_gridpast1",
+      "risk_all_10_study_post_4_64_gridpast1",
+      "risk_all_10_study_select_4_128_gridpast1",
+      "risk_all_10_study_post_4_128_gridpast1"
+    ],
+    [
+      "risk_all_10_one",
+      "risk_all_10_gridpast",
+      "risk_all_10_lex_free_gridpast1",
+      "risk_all_10_study_count_4_64_gridpast1",
+      "risk_all_10_study_post_1_64_gridpast1",
+      "study_select_4_64_gridpast1",
+      "risk_all_10_study_select_1_128_gridpast1"
+    ],
+    [
+      "risk_all_10_depth_1_dense",
+      "risk_all_10_gridpast1",
+      "risk_all_10_intra_active_bal_dense",
+      "risk_all_10_study_center_4_64_gridpast1",
+      "risk_all_10_study_select_4_64_dense",
+      "risk_all_10_study_select_4_64_gridpast1",
+      "risk_all_10_study_count_1_64_gridpast1"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "confirm.py",
+      "r12"
+    ]
+  ],
+  "assets": [
+    "ce1216_text",
+    "ce1216_corpus_cloze",
+    "ce1216_corpus_second"
+  ],
+  "also_check": [
+    "corpus_cloze",
+    "corpus_second"
+  ],
+  "eval_source": "corpus_second",
+  "cuts": {
+    "risk_all_10_study_select_4_64_gridpast1": [
+      [
+        "study"
+      ],
+      [
+        "flatgate"
+      ],
+      [
+        "rollgate"
+      ],
+      [
+        "exchange"
+      ],
+      [
+        "unweighted"
+      ]
+    ],
+    "risk_all_10_study_post_4_64_gridpast1": [
+      [
+        "study"
+      ],
+      [
+        "flatgate"
+      ],
+      [
+        "rollgate"
+      ],
+      [
+        "exchange"
+      ]
+    ],
+    "risk_all_10_study_select_4_64_dense": [
+      [
+        "study"
+      ],
+      [
+        "exchange"
+      ]
+    ],
+    "risk_all_10_study_select_4_128_gridpast1": [
+      [
+        "study"
+      ],
+      [
+        "exchange"
+      ],
+      [
+        "flatgate"
+      ]
+    ],
+    "risk_all_10_study_select_4_64_gridpast": [
+      [
+        "study"
+      ],
+      [
+        "exchange"
+      ],
+      [
+        "flatgate"
+      ]
+    ],
+    "risk_all_10_study_post_4_128_gridpast1": [
+      [
+        "study"
+      ],
+      [
+        "flatgate"
+      ],
+      [
+        "exchange"
+      ],
+      [
+        "rollgate"
+      ]
+    ]
+  },
+  "contrast_keys": [
+    "dense",
+    "risk_all_10_depth_2_dense",
+    "risk_all_10_intra_active_bal_gridpast1",
+    "risk_all_10_study_count_4_128_gridpast1",
+    "risk_all_10_study_select_4_64_gridpast",
+    "risk_all_10_study_select_1_64_gridpast1",
+    "risk_all_10_study_post_1_128_gridpast1",
+    "risk_all_10_dense",
+    "risk_all_10_cplm",
+    "risk_all_10_depth_1_gridpast1",
+    "risk_all_10_study_static_4_64_gridpast1",
+    "risk_all_10_study_post_4_64_gridpast1",
+    "risk_all_10_study_select_4_128_gridpast1",
+    "risk_all_10_study_post_4_128_gridpast1",
+    "risk_all_10_one",
+    "risk_all_10_gridpast",
+    "risk_all_10_lex_free_gridpast1",
+    "risk_all_10_study_count_4_64_gridpast1",
+    "risk_all_10_study_post_1_64_gridpast1",
+    "study_select_4_64_gridpast1",
+    "risk_all_10_study_select_1_128_gridpast1",
+    "risk_all_10_depth_1_dense",
+    "risk_all_10_gridpast1",
+    "risk_all_10_intra_active_bal_dense",
+    "risk_all_10_study_center_4_64_gridpast1",
+    "risk_all_10_study_select_4_64_dense",
+    "risk_all_10_study_select_4_64_gridpast1",
+    "risk_all_10_study_count_1_64_gridpast1"
+  ]
+}

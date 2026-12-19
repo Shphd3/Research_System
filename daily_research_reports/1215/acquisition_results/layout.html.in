@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学会一条例外要见几次？ · 单头 Attention 实测</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5f0;color:#182d3b;font:17px/1.72 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;margin:0}main{width:min(1080px,96%);margin:auto;padding:36px 16px}h1,h2,h3,p{margin:0 0 .7em}h1{font-size:clamp(26px,4vw,40px);line-height:1.35;letter-spacing:-.025em}h2{font-size:23px}h3{font-size:18px}p{max-width:54em}section,header{margin-bottom:28px}section{border-top:1px solid #c7d3d5;padding-top:24px}article,.panel{background:white;border:1px solid #dbe2e4;border-radius:12px;padding:18px;margin:12px 0}
+.kicker{font-size:14px;color:#146450;font-weight:700;letter-spacing:.07em}.small,footer{font-size:14px;color:#466071}.lead{font-size:19px}button,select{font:inherit;color:#124635;background:white;border:1px solid #8fa69e;border-radius:8px;padding:6px 15px;cursor:pointer}button[aria-pressed=true]{color:white;background:#105949}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.single{max-width:620px;margin:auto}svg{display:block;width:100%;height:auto}.scroll{overflow-x:auto}table{font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:6px 0 13px;white-space:nowrap}th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #dce3e3}th:first-child{text-align:left}thead{color:#3a5664;background:#f3f7f7}details{color:#334952;font-size:16px}summary{font-weight:600;cursor:pointer}input{accent-color:#105949;flex:1;min-width:120px}strong{color:#0a5d4a}mark{background:#ffedc5;color:#60330f;padding:1px 5px}b.a{color:#ae4826}b.b{color:#1266a4}.sentence{font:18px/1.65 Georgia,serif}td small{color:#425e6c;display:block}.hide{display:none}noscript{display:block}.label{font-size:15px}#slider{margin:16px 0}#phase{font-variant-numeric:tabular-nums}.plotrow{display:flex;align-items:center;gap:5px}.track{background:#f0f3f6;height:6px;width:100%}.track i{display:block;height:100%;background:#397766}footer{border-top:1px solid #c7d3d5;padding:18px 0} @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){main{padding:22px 6px}body{font-size:16px}article,.panel{padding:9px}h2{font-size:20px}th,td{padding:6px}button,select{font-size:15px;padding:6px 10px}.lead{font-size:17px}} @media(max-width:580px){.grid,.single{display:block;overflow-x:auto}.grid svg,.single svg{min-width:525px}.panel svg{min-width:750px}}@media print{.hide{display:block}nav,#slider{display:none}article{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><p class="kicker">研究问题 12.03　／　单头 Attention　·　受控英语句子　·　下一词元预测</p>
+<h1>%%title%%</h1><p class="lead">%%message%%</p></header>
+<section><h2>01　每次学完一个例外，再换掉 39 句中的 3 句</h2>
+<p>模型已经熟悉“木工领锤子”。现在教它一个例外。<strong>Ivy 镇的木工领指南针。</strong>从相同权重复制三份模型。每轮都先学一次这条规则。之后的常规训练决定它们的差别。</p>
+<p><b class="a">A 同职业</b>　每批穿插一句其他镇的木工领锤子。<br><b class="b">B 换职业</b>　同一镇、同一句式，换掉职业和默认物品。另 36 句与 A 完全相同。<br><strong>C 停更</strong>　跳过三批常规句。它只帮助判断间隔合起来有何影响。</p>
+<p>每轮末用训练没有出现过的说法考一次。正确物品连续三次排第一，才记为学会。每道题最多见 64 次。常规训练每轮 3 批，每批 13 句。A 和 B 每轮各用 560 个有效词元。C 只用 14 个。</p></section>
+<section><h2>02　学会例外时，原来的规则还能答对吗？</h2>
+<p>先看 A、B 各自能否兼顾两个目标。第 64 轮至少 20% 的题已达标，常规准确率至少 95%。为避免起步就学完，第 4 轮达标比例也不能超过 80%。C 不参与筛选。</p>
+<nav class="bar" aria-label="切换数据与常规步长">%%controls%%</nav>
+<noscript>以下依次列出各档结果。若要逐轮查看示例，请在浏览器中启用脚本。</noscript>
+%%panels%%
+<p>%%notes%%</p></section>
+<section><h2>03　回到 Ivy，看看预测在一轮里怎么变</h2>
+<p>这是方案里事先写下的开发题，编号 2026121502 / 128。它只展示一条轨迹。表里同时列出预测第一名和正确答案 compass 的概率。概率条以 100% 为满宽。</p>
+<div class="panel">
+<p class="sentence">%%first%%</p>
+<div style="max-width:870px;margin:auto;overflow-x:auto">%%replay%%</div><p class="small">上图只看步长 0.10 的第 4 轮。下表可以切换步长和轮次。表中 B 从第 1 轮就走自己的训练过程，所以与上图最后一行的临时回放不同。</p><div id="live" hidden>
+<div class="bar" id="slider"><label>开发步长 <select id="lr"><option>0.01</option><option>0.03</option><option selected>0.1</option></select></label>
+<label for="epoch" id="phase"></label><input type="range" id="epoch" min="1" max="64" value="4"><button id="prev" aria-label="上一轮">−</button><button id="next" aria-label="下一轮">+</button></div>
+<div id="prompt" class="label"></div><div class="scroll"><table><thead><tr><th>条件</th><th>本轮开始</th><th>刚学完</th><th>间隔结束</th><th>近三轮全对</th></tr></thead><tbody id="data"></tbody></table></div>
+<p class="small">“间隔结束”也是下一轮的起点。A、B 各列出当轮第一批的第一句。换步长后可以直接比较同一轮。</p></div>
+</div></section>
+<section><h2>04　旧规则中，哪些题答错了？</h2>%%audit%%</section><section><h2>05　这次结果改变了哪个决定</h2><p class="lead">%%nextstep%%</p>
+<p>常见的是职业到物品的默认关系。少见的是特定镇与职业的组合。职业与物品同时替换，因此无法把差异单独归给职业。两层单头模型的全部参数参与更新。这些数据没有定位任何一个 Attention 矩阵的独立作用。</p></section>
+<footer>数据来自 E03 的逐题记录。每个世界有 42 条例外，各题从同一常规预热状态独立训练。开发组 4 个世界，只用于选择步长。常规准确率按 150 条默认规则、每条 3 种训练说法计。世界等权。图中 0 次表示预热结束。常规曲线的连线只连接已有测量点。完整逐轮表与训练词元在同目录 curves.csv 和 guards.csv。</footer>
+</main>
+<script>
+const demos=%%demo%%,sents=%%sentences%%,Q=id=>document.getElementById(id);
+function view(j){document.querySelectorAll('article').forEach((e,i)=>e.classList.toggle('hide',i!==j));document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===j?'true':'false'))}
+document.querySelectorAll('nav button').forEach((b,j)=>b.onclick=()=>view(j));view(%%main%%);
+function update(){
+ const i=Number(Q('epoch').value)-1,s=sents[i],d=demos[Q('lr').value];
+ Q('phase').textContent='第 '+(i+1)+' / 64 轮';
+ Q('prompt').innerHTML='目标　'+s.goal+'<br><b class="a">A</b>　'+s.A+'<br><b class="b">B</b>　'+s.B;
+ let body='';
+ for(const t of ['A','B','C']){const r=d[t][i];body+='<tr><th>'+t+'</th>';
+ for(let j=0;j<3;j++){const p=100*r[j+3];body+='<td>'+(r[j]==='compass'?'<mark>compass</mark>':r[j])+'<small>'+p.toFixed(p<1?4:2)+'%</small><div class="track"><i style="width:'+p+'%"></i></div></td>'}
+ body+='<td>'+(r[6]?'是':'否')+'</td></tr>'}
+ Q('data').innerHTML=body;Q('prev').disabled=i===0;Q('next').disabled=i===63
+}
+Q('prev').onclick=()=>{Q('epoch').stepDown();update()};
+Q('next').onclick=()=>{Q('epoch').stepUp();update()};
+Q('lr').onchange=Q('epoch').oninput=update;update();Q('live').hidden=false;
+</script></body></html>

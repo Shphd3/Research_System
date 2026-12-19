@@ -1,0 +1,783 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "m00",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m01",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m02",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m03",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m04",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m05",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m06",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m07",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m08",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m09",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m10",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m11",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m12",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m13",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m14",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m15",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "m16",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m17",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m18",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m19",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.035,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m20",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m21",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m22",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m23",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.15,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m24",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m25",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m26",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m27",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.4,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m28",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m29",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.025,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m30",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    },
+    {
+      "label": "m31",
+      "mode": "gain",
+      "q": [
+        0,
+        0.032,
+        0.032,
+        0.032
+      ],
+      "v": 0.004,
+      "a": 0.06,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.8,
+        "p0": 0.75,
+        "split": false,
+        "read": "hard",
+        "credit": "winner"
+      }
+    }
+  ]
+}

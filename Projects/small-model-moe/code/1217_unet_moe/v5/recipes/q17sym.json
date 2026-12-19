@@ -1,0 +1,163 @@
+{
+  "data": "v5sym",
+  "worlds": [
+    173101,
+    173102,
+    173103,
+    173104,
+    173105,
+    173106,
+    173107,
+    173108,
+    173109,
+    173110,
+    173111,
+    173112,
+    173113,
+    173114,
+    173115,
+    173116,
+    173117,
+    173118,
+    173119,
+    173120
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "shared",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.005,
+      "a": 0.006,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "single",
+      "mode": "gain",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.016,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "permuted",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "permuted",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "ideal03",
+      "mode": "gain_oracle",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      }
+    },
+    {
+      "label": "afree",
+      "mode": "gain",
+      "q": [
+        0,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

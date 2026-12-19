@@ -1,0 +1,382 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "qf7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qf",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "ql7",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.01115419203707736
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "ql",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qc7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qc",
+      "side": "q",
+      "aggregation": "content_read"
+    },
+    {
+      "label": "qb7",
+      "mode": "fused",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.02276839915321233
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qb",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qbl7",
+      "mode": "linear",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.009107359661284932
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "qbl",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qp7",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qp",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "qe7",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "expected_post",
+      "family": "qe",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "kf7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kf",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kl7",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.01115419203707736
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "kl",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kc7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kc",
+      "side": "k",
+      "aggregation": "content_read"
+    },
+    {
+      "label": "kb7",
+      "mode": "fused",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.02276839915321233
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kb",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kbl7",
+      "mode": "linear",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.009107359661284932
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "kbl",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "kp7",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "kp",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "ke7",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "expected_post",
+      "family": "ke",
+      "side": "k",
+      "aggregation": "native"
+    },
+    {
+      "label": "ks7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "ks",
+      "side": "k",
+      "aggregation": "score_read"
+    },
+    {
+      "label": "qs7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "qs",
+      "side": "both",
+      "aggregation": "score_read"
+    },
+    {
+      "label": "mc7",
+      "mode": "fused",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0.6,
+      "site": "projected",
+      "credit": "native",
+      "family": "mc",
+      "side": "both",
+      "aggregation": "content_read"
+    },
+    {
+      "label": "qo7",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 0,
+      "jitter": 0.07,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "qo",
+      "side": "q",
+      "aggregation": "native"
+    },
+    {
+      "label": "ko7",
+      "mode": "learned",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.0162,
+        "gate": 0.0278854800926934
+      },
+      "center": 0,
+      "jitter": 0.07,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "ko",
+      "side": "k",
+      "aggregation": "native"
+    }
+  ]
+}

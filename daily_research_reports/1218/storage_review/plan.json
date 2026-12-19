@@ -1,0 +1,139 @@
+{
+  "root": "/data/250010109",
+  "exclusions": [
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/a13b/",
+    "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/a13p/"
+  ],
+  "rules": [
+    {
+      "id": "A1",
+      "action": "临时残片",
+      "rx": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/input/bins/train/local-shard_0_of_10__shard_00000(?:162|165|168|171|174|177|180)_processed\\.bin\\.tmp",
+      "reason": "停写的制备临时片，未进入冻结输入。",
+      "retain": "保留 0–160 片、验证集、源文件和输入清单。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "temp"
+    },
+    {
+      "id": "A2",
+      "action": "多制备的分片",
+      "rx": "/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/input/bins/train/local-shard_0_of_10__shard_0000016[1-5]_processed\\.bin(?:\\.counts\\.npy|\\.done|\\.stats\\.json)?",
+      "reason": "制备时超过冻结范围的五片，仅确认 manifest 没有使用，重建需解压并分词。",
+      "retain": "保留原料、清单、0–160 片和前缀切片，确认无额外消费后处理。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "regen"
+    },
+    {
+      "id": "A3",
+      "action": "相同副本改链接",
+      "rx": "/data/250010109/MoE_Router/experiments/1215_attention_update_allocation/(?:largedev-r6|ntpdev-r3)/stream[0-3]/smoke_[^/]+/(?:final|resume)\\.pt",
+      "reason": "开发集工程检查的副本，与正式目录同相对路径哈希一致。原路径仍用于验收。",
+      "retain": "保留 large-r6、ntp-r3 原件并确保只读，恢复开发路径并在两头复核。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "duplicate"
+    },
+    {
+      "id": "M1",
+      "action": "迁移旧恢复状态",
+      "rx": "/data/250010109/MoE_Router/experiments/(?:1202_entity_routing/results/micro|1203_e04_efficiency/results/(?:micro|micro_pilot|micro_gate_repair))/[^/]+/resume\\.pt",
+      "reason": "E03、E04 已收尾，终点仍保留。冷藏后精确续训须取回优化器。",
+      "retain": "保留 model.pt、fork_0200.pt、cluster_encoder.pt、complete.json、配置和全部指标。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "cold"
+    },
+    {
+      "id": "M2",
+      "action": "迁移旧开发预测",
+      "rx": "/data/250010109/MoE_Router/experiments/1216_causal_experts/remote/(?:r8|r12|r14|r16|r17)/results/train/[^/]+/dev\\.npz",
+      "reason": "旧匹配与记忆研究已收尾，用于重选超参的逐位置原证据。",
+      "retain": "保留全部汇总、训练曲线和选型回执。重算时原位读回。",
+      "manifest": true,
+      "certificate": true,
+      "kind": "cold"
+    },
+    {
+      "id": "M3",
+      "action": "迁移旧网格权重",
+      "rx": "/data/250010109/MoE_Router/experiments/1215_attention_update_allocation/(?:largedev-r6|ntpdev-r3)/stream[0-3]/(?!smoke_)[^/]+/final\\.pt",
+      "reason": "A12 开发网格的增量，独立确认组另存。迁移前核对登记的 SHA-256。",
+      "retain": "保留验证、独立确认、校准、探针、registry、基座和 tokenizer。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "cold"
+    },
+    {
+      "id": "M4",
+      "action": "迁移旧架构终点",
+      "rx": "/data/250010109/MoE_Router/experiments/1216_causal_experts/remote/(?:r8|r12|r14|r16|r17)/results/train/(?![^/]*(?:dense|wider|ffn_4_top2|assoc_select|queries|operator_gated|cplm|_plain_(?:aux|bal|raw)_gridpast1))[^/]+/final\\.pt",
+      "reason": "已完成的旧架构，重放干预前需按原路径读回终点。",
+      "retain": "保留强基线、特定功能干预、目录探针、配置、清单和评估。",
+      "manifest": true,
+      "certificate": true,
+      "kind": "cold"
+    },
+    {
+      "id": "M5",
+      "action": "迁移早期逐层模型",
+      "rx": "/data/250010109/MoE_Router/experiments/1217_unet_moe/remote/(?:n2|n3|n4)/results/train/(?![^/]*(?:std_|mixed_aux|fine_aux|nested|qk_add|cond_aux))[^/]+/final\\.pt",
+      "reason": "已验收的早期架构消融。保留关键逐层基线和其后独立复验。",
+      "retain": "保留 N4 标准三种负载策略、fine_aux、mixed_aux、条件分支、全部原始预测与清单。",
+      "manifest": true,
+      "certificate": true,
+      "kind": "cold"
+    },
+    {
+      "id": "M6",
+      "action": "独立评估原证据，最后迁移",
+      "rx": "/data/250010109/MoE_Router/experiments/1216_causal_experts/remote/(?:r8|r12|r14|r16|r17)/results/eval/[^/]+/(?:cloze|text)\\.npz",
+      "reason": "独立评估逐词位置数据。只能冷藏，涉及后续重算置信区间和历史反例。",
+      "retain": "保留源清单、选型、汇总、逐词改动记录，逐件核验 eval/manifest.json。",
+      "manifest": false,
+      "certificate": true,
+      "kind": "cold"
+    },
+    {
+      "id": "X1",
+      "action": "跨方向复核，暂缓",
+      "rx": "/data/250010109/MoE_Router/experiments/1214_v5_bridge/.+/(?:resume|intermediate|step[_-]?[0-9]+)\\.pt",
+      "reason": "同名 V5 的另一研究。含学习过程分叉，不能按完成状态自动处理。",
+      "retain": "先核对权属、实验引用和恢复路径，保留所有终点。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "adjacent"
+    },
+    {
+      "id": "M7",
+      "action": "迁移可恢复的重放缓存",
+      "rx": "/data/250010109/MoE_Router/experiments/1203_e04_efficiency/results/qwen/refine_(?:17|29|43)/[^/]+/replayed_[^/]+\\.pt",
+      "reason": "24 段已核验。重算逐步权重需要 GPU。",
+      "retain": "保留 24 对起止状态、RNG、输入、verified 和曲线。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "cold"
+    },
+    {
+      "id": "M8",
+      "action": "迁移旧运行环境",
+      "rx": "/data/250010109/MoE_Router/experiments/1127_hier_teacher_50b/runtime/spectral\\.tar",
+      "reason": "旧教师工程运行环境包，按需恢复。",
+      "retain": "保留 worker.sh 与包的可读原路径。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "cold"
+    },
+    {
+      "id": "M9",
+      "action": "迁移旧序列的中途档",
+      "rx": "/data/250010109/MoE_Router/experiments/1211_history_readout_routing/seed0/A[0-2]/step_(?:00500|01000|02000)\\.pt",
+      "reason": "终点已有。重算轨迹需要全部中途档。",
+      "retain": "保留 3000 步终点、seed1 及对照日志。",
+      "manifest": false,
+      "certificate": false,
+      "kind": "cold"
+    }
+  ]
+}

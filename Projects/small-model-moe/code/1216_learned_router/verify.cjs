@@ -1,0 +1,61 @@
+function verify(){
+ const puppeteer=require('/data/250010109/tools/markdown-pdf/node_modules/puppeteer-core')
+ const path=require('node:path'), assert=require('node:assert/strict'),{pathToFileURL}=require('node:url')
+ const dir=path.resolve(__dirname,'../../../../daily_research_reports/1216/learned_router')
+ const url=name=>pathToFileURL(path.join(dir,name)).href
+ return (async()=>{
+ const browser=await puppeteer.launch({executablePath:'/data/250010109/tools/markdown-pdf/chrome',headless:true})
+ try{
+  const p=await browser.newPage(), err=[]
+  p.on('pageerror',e=>err.push(e.message))
+  p.on('request',r=>{if(r.url().startsWith('http'))err.push(r.url())})
+  await p.setOfflineMode(true)
+  await p.setViewport({width:1040,height:576,deviceScaleFactor:1.5})
+  await p.goto(url('evidence.svg'))
+  await p.evaluate(()=>document.fonts.ready)
+  await p.screenshot({path:path.join(dir,'evidence.png')})
+  await p.setViewport({width:1150,height:900})
+  await p.goto(url('index.html'))
+  await p.evaluate(()=>document.fonts.ready)
+  const read=s=>p.$eval(s,x=>x.innerText)
+  const step=i=>p.$eval('#time',(x,t)=>{x.value=t;x.dispatchEvent(new Event('input'))},i)
+  assert.match(await read('#verdict'),/专家 4，预测 42。正确码为 42/)
+  await p.click('#context button[data-c="1"]')
+  assert.match(await read('#verdict'),/专家 1，预测 35。正确码为 35/)
+  await p.click('#paths button[data-f="4"]')
+  assert.match(await read('#verdict'),/答错/)
+  await p.click('#auto')
+  await p.click('#context button[data-c="4"]')
+  assert.match(await read('#verdict'),/专家 4，预测 42/)
+  await step(0)
+  assert.match(await read('#verdict'),/公共路径，预测 43/)
+  await step(7)
+  await p.select('#ex','1')
+  assert.match(await read('#verdict'),/专家 4，预测 125/)
+  await p.click('#context button[data-c="1"]')
+  assert.match(await read('#verdict'),/专家 2，预测 27/)
+  await p.select('#ex','2')
+  assert.match(await read('#verdict'),/答错/)
+  await p.select('#item','45')
+  await p.click('#reset')
+  await p.$eval('#demo',x=>x.scrollIntoView())
+  await p.screenshot({path:process.argv[2]+'/example.png'})
+  for(const mode of ['single','fixed','selected']){
+    await p.select('#mode',mode)
+    for(const v of await p.$$eval('#task option',el=>el.map(x=>x.value))){
+       await p.select('#task',v)
+       assert.doesNotMatch(await read('#metrics'), /NaN|undefined/)
+    }
+  }
+  await p.select('#task','confirm_prefix_rewire')
+  assert.match(await read('#metrics'),/99.85%/)
+  await p.setViewport({width:390,height:844})
+  await p.$eval('#demo',x=>x.scrollIntoView())
+  await p.screenshot({path:process.argv[2]+'/mobile.png'})
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390)
+  assert.deepEqual(err,[])
+  console.log('Offline desktop + mobile verified. Samples, step control, interventions and all 27 views passed.')
+ }finally{await browser.close()}
+ })()
+}
+verify().catch(e=>{console.error(e);process.exitCode=1})

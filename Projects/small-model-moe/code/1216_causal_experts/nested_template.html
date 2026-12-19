@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四个系数怎样改变预测</title>
+<style>
+:root{--ink:#172d31;--light:#546566;--dark:#063e43;--line:#d4dedb;--old:#007464;--sib:#984106;--wash:#e0f3ea;--gold:#ffead7}
+*{box-sizing:border-box}body{font:16px/1.55 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);margin:0;background:#f4f5ef;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 32px 45px}header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.strap{font-size:13px;color:var(--dark);font-weight:700;letter-spacing:.10em}.mark{height:12px;width:12px;background:var(--old);display:inline-block;margin-right:7px;border-radius:3px}
+small,footer,.muted{font-size:13px;color:var(--light)}h1,h2,p{margin:0}h1{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:clamp(27px,3.2vw,39px);line-height:1.24;margin:16px 0 10px;letter-spacing:-.025em}h2{font-size:18px;line-height:1.4;margin-bottom:9px}
+nav,.row,.group,.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav{gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:15px 0;margin-top:16px}select,input,button{font:inherit;font-size:14px;padding:7px 10px;border-radius:6px;background:white;border:1px solid #bacbc6;color:var(--ink)}
+button,select{cursor:pointer}button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}
+button:hover,select:hover{border-color:var(--old)}input[type=number]{width:68px;padding:7px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d89125;outline-offset:2px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:19px 21px;min-width:0}.pair{display:grid;gap:13px;grid-template-columns:1fr 1fr}
+.sentence{font:20px/1.65 Georgia,"DejaVu Serif",serif;letter-spacing:-.007em;margin:8px 0 11px;min-height:4.95em}
+em{background:#f6eac2;padding:1px 3px;border-radius:4px;font-style:normal}strong.word{color:var(--dark);border-bottom:2px solid var(--dark)}.ok{color:var(--old);background:var(--wash)}.swap{color:var(--sib);background:var(--gold)}.third{background:#eff1f1;color:#46515b}
+.pred{font: bold 22px Georgia,serif;display:inline-block;padding:1px 6px;border-radius:5px}.label{font-size:13px;font-weight:700;letter-spacing:.05em}
+.tag{border-radius:4px;padding:3px 7px;display:inline-block;font-size:14px}
+.line{padding-top:12px;border-top:1px solid var(--line);margin-top:12px}.graph{width:100%;display:block;height:auto;min-width:0}
+svg text{font:13px Arial,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}.label.g{color:var(--old)}.label.b{color:var(--sib)}
+.act{padding:3px 0 14px}.act button{font-size:14px}#description{font-size:14px;padding-top:7px}
+.result{margin-top:13px;display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}
+.big{font:700 31px Georgia,serif;color:var(--dark);letter-spacing:-.04em}.count{font-size:13px;margin:4px 0 1px}
+.track{height:9px;border-radius:3px;background:#eef0ec;overflow:hidden;display:flex}.fill{height:100%}
+details{margin-top:16px;border-top:1px solid var(--line);padding:12px 2px;font-size:14px}summary{cursor:pointer;font-weight:650}details p,footer{margin-top:10px}.visual{color:var(--dark);font-weight:600}
+@media(max-width:790px){main{padding:17px 14px}.pair,.result{grid-template-columns:1fr}.panel{padding:14px 14px}nav{gap:9px}header{align-items:start;flex-direction:column}.sentence{font-size:19px;min-height:0}.act,.group{gap:5px}.result{gap:11px}h1{margin:12px 0 8px}.act button{padding:7px 9px}.label{font-size:12px}}
+</style>
+<main>
+<header><div class="strap"><span class="mark"></span>长尾学习 / 预测功能拆分</div><small>合成英文 · 开发集 · A9 · 2 层，宽 128</small></header>
+<h1>换四个系数，同一段话就按另一套规则作答</h1>
+<p>每段有一人拿了别人职业的工具。找出那件工具，再按末尾划线的问法预测动物。两句只对调两件工具，两题都对才算一对。</p>
+<nav aria-label="选择训练条件和题目">
+<div class="group"><select aria-label="选择世界" id="world"><option value="101">世界 101</option><option value="102">世界 102</option></select>
+<div class="group" id="epoch"><button data-v="0">练一轮</button><button data-v="1">练两轮</button></div></div>
+<div class="pager"><button id="prev" aria-label="上一对">←</button><span>第</span><input aria-label="题目编号" id="case" type="number" min="1" max="384" value="1"><span> / 384 对</span><button id="next" aria-label="下一对">→</button></div>
+</nav>
+<section class="act"><div class="group" id="move"></div><p id="description"></p></section>
+<section class="pair" id="pair" aria-live="polite"></section>
+<section class="panel result">
+<div><h2 id="which"></h2><div id="result"></div><p class="muted">分母是这个世界的全部少问分歧题。一个工具对应两条相反事实，必须同时给出目标规则的两个答案。</p></div>
+<div><h2>所有操作用同一批题</h2><div id="tracks"></div><div class="muted">绿条按原规则双对，橙条按另一规则双对。灰色部分两边都没成对答对。</div></div>
+</section>
+<details open><summary>怎么判断功能是否可复用</summary>
+<p id="telling"></p>
+<p>四个常见问法各有一套工具到动物的映射，每套另有三个少见问法共享。每对同胞规则在 24 种工具上完全一致，另 8 种互相颠倒。本页只列有分歧的开发题。生成题库时决定了对应关系，模型只用句子的下词预测损失学习。干预时我们知道对应关系，用它来挑选供体。</p>
+<p>每张卡的条形图显示相对系数。四项加起来为 1，允许负数。模型对同一文档记忆做四个矩阵变换，将结果按这些系数加减，乘原来总强度后修正词表预测。这里只替换最后的相对系数，保留原文、记忆、总强度、指针和全部权重。两种真答案都没在前文出现。</p>
+<p>对数优势是原规则答案的对数概率减另一答案的对数概率，单位为 nat。正值偏向原规则，负值偏向另一规则。模型在整个词表里选第一名，所以也可能答第三种词。放大差异使用两常问中点加四倍的同组偏差。</p>
+<p>两轮与一轮分别从相同初值训练，余弦学习率日程随总步数改变。它们是两个完成的模型。世界 101、102 用于方法开发，未参加独立八世界的确认统计。</p></details>
+<footer>数据来自 S41 第 0 项、S42 第 4 项的 A9 冻结干预。35 个下词目标，547,895 个参数。第 33 个输入位置预测第 34 个词元，位置从 0 开始。词表 116，种子 2101 与 2102。离线页面已内嵌逐行数据。</footer>
+</main>
+<script type="application/json" id="payload">RAW_PAYLOAD</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent)
+const by=id=>document.getElementById(id)
+let w=101,epoch=1,k=0,j=0
+const numeric=(v,d=2)=>(v>0?'+':'')+v.toFixed(d).replace('-','−')
+function coeff(m,k){
+ let [q,a,b]=m.q
+ return k<=2?m.q[k]:a.map((v,i)=>(v+b[i])/2+(k===4?2*(v-b[i]):0))
+}
+function plot(v){
+ const lim=Math.max(1.2,...v.map(Math.abs)),len=125/lim
+ let out='<svg class="graph" role="img" aria-label="四个相对系数" viewBox="0 0 414 94"><line x1="206" y1="3" x2="206" y2="91" stroke="#acbcb6"/>'
+ v.forEach((r,i)=>{
+   let y=4+22*i,x=206+Math.min(0,len*r)
+   out+='<text x="1" y="'+(y+13)+'">A'+(i+1)+'</text><rect x="'+x+'" y="'+y+'" width="'+Math.abs(r*len)+'" height="15" rx="2" fill="'+(r>0?'#205c75':'#a54a67')+'"/><text x="412" text-anchor="end" y="'+(y+13)+'">'+numeric(r,3)+'</text>'
+ })
+ return out+'</svg>'
+}
+function names(v,r){return ['原路由','同组 '+v[r.own],'同胞 '+v[r.sib],'两组平均','放大差异']}
+function panel(r,index,t){
+ let m=r.models[epoch],a=m.pred[k],v=t.vocab
+ const status=a===r.y?'ok':a===r.alt?'swap':'third',other=t.records[2*j+(1-index)]
+ const phrase=r.x.map((num,s)=>{let word=v[num]
+   if(num!==other.x[s])return '<em>'+word+'</em>'
+   return s===30?'<strong class="word">'+word+'</strong>':word}).join(' ').replace(/ ([.,?!])/g,'$1')
+ return '<article class="panel"><div class="row" style="justify-content:space-between"><span class="label">'+(index?'乙 · 对调后':'甲 · 原句')+'</span><small>第 '+r.row+' 行</small></div>'+
+ '<div class="sentence" lang="en">'+phrase+' <span class="pred '+status+'">'+v[a]+'</span>.</div>'+
+ '<div class="row"><span class="tag ok">原规则 '+v[r.y]+'</span><span class="tag swap">同胞规则 '+v[r.alt]+'</span></div>'+
+ '<div class="line row" style="justify-content:space-between"><span class="label">四个变换的相对系数</span><small>读取强度 '+m.c.toFixed(3)+'</small></div>'+
+ plot(coeff(m,k))+'<div class="row" style="justify-content:space-between"><span class="muted">← 减去　　加上 →</span><span class="label">对数优势 '+numeric(m.margin[k],3)+'</span></div></article>'
+}
+function draw(){
+ const t=data[w],r=t.records[2*j],v=t.vocab
+ const labels=names(v,r)
+ by('case').value=String(j+1);by('world').value=String(w)
+ by('move').innerHTML=labels.map((x,i)=>'<button data-v="'+i+'" aria-pressed="'+(i===k)+'">'+x+'</button>').join('')
+ by('epoch').querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',Number(n.dataset.v)===epoch))
+ const desc=['保留模型自己选的系数。','只借用同一规则的常见问法。','只借用另一条规则的常见问法，观察两句答案是否一起翻转。','把两条规则的常问系数各取一半。','沿同组和同胞分开的方向，把偏离中点的幅度放大为四倍。']
+ by('description').textContent=desc[k]+' 黄色标记对调的词。'
+ by('pair').innerHTML=panel(r,0,t)+panel(t.records[2*j+1],1,t)
+ by('which').textContent='世界 '+w+' · '+(epoch+1)+' 轮 · '+labels[k]
+ let stats=t.stats[epoch], [a,b]=stats[k]
+ by('result').innerHTML='<span class="big" style="color:var(--old)">'+a+'</span> 对按原规则　<span class="big" style="color:var(--sib)">'+b+'</span> 对按同胞规则'
+ by('tracks').innerHTML=stats.map(([a,b],i)=>'<div class="count row" style="justify-content:space-between"><span>'+labels[i]+'</span><span>'+a+'　/　'+b+'</span></div><div class="track"><div class="fill" style="width:'+a/3.84+'%;background:var(--old)"></div><div class="fill" style="width:'+b/3.84+'%;background:var(--sib)"></div></div>').join('')
+ by('telling').textContent='这里问 '+v[r.x[30]]+'。训练时它只遇过 '+t.train_known.join('、')+' 这 8 种异常工具。常问 '+v[r.own]+' 见过全部 32 种。与它同组的问法有 '+t.groups.find(g=>g[0]===r.own).map(id=>v[id]).join('、')+'。同胞 '+v[r.sib]+' 在这对工具上有相反的答案。'
+}
+for(const id of ['epoch','move'])by(id).onclick=e=>{
+ const btn=e.target.closest('button');if(!btn)return
+ if(id==='epoch')epoch=+btn.dataset.v;else k=+btn.dataset.v;draw()
+}
+by('prev').onclick=()=>{j=(j+383)%384;draw()}
+by('next').onclick=()=>{j=(j+1)%384;draw()}
+by('world').onchange=e=>{w=+e.target.value;draw()}
+by('case').onchange=e=>{j=Math.min(383,Math.max(0,Math.floor(+e.target.value)-1));draw()}
+draw()
+</script></html>

@@ -1,0 +1,78 @@
+{
+  "batch": 32,
+  "assets": ["ce1216_text","ce1216_remote_r15_results_train"],
+  "finish_r15": true,
+  "rows": 205666,
+  "seeds": [
+    2785
+  ],
+  "queues": [
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_prev_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_event_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_both_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_event_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_prev_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_event_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_raw_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_select_1_144_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_post_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_study_select_1_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_study_select_4_128_gridpast1",
+      "risk_all_10_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_prev_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_prev_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_both_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_event_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_both_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_event_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_tied_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_select_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_count_1_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_study_select_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_gridpast1",
+      "dense"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_prev_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_event_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_prev_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_both_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_prev_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_both_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_event_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_select_1_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_post_1_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_count_1_136_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_study_post_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_dense",
+      "risk_all_10_assoc_select_both_center_4_128_gridpast1"
+    ],
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_event_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_prev_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_post_event_center_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_prev_raw_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_count_both_tied_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_select_1_136_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_study_post_1_136_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_study_post_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_aux_study_select_1_128_gridpast1",
+      "risk_all_10_dense",
+      "risk_all_10_assoc_select_both_tied_4_128_gridpast1"
+    ]
+  ],
+  "stats": true,
+  "post": [
+    [
+      "choice_dev.py",
+      "f5b"
+    ]
+  ]
+}

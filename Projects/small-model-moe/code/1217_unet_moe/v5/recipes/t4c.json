@@ -1,0 +1,547 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121704,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188304,
+  "test_rows": 256,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "loprefix0",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.0075
+      }
+    },
+    {
+      "label": "loprefix1",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.0075
+      }
+    },
+    {
+      "label": "loprefix2",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.0075
+      }
+    },
+    {
+      "label": "lohidden0",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.0011481983169296145
+      }
+    },
+    {
+      "label": "lohidden1",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.0011481983169296145
+      }
+    },
+    {
+      "label": "lohidden2",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.0011481983169296145
+      }
+    },
+    {
+      "label": "lopca0",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.004592793267718458
+      }
+    },
+    {
+      "label": "lopca1",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.004592793267718458
+      }
+    },
+    {
+      "label": "lopca2",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.004592793267718458
+      }
+    },
+    {
+      "label": "losae0",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.0005740991584648073
+      }
+    },
+    {
+      "label": "losae1",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.0005740991584648073
+      }
+    },
+    {
+      "label": "losae2",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.0005740991584648073
+      }
+    },
+    {
+      "label": "lorandom0",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.0005740991584648073
+      }
+    },
+    {
+      "label": "lorandom1",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.0005740991584648073
+      }
+    },
+    {
+      "label": "lorandom2",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.0005740991584648073
+      }
+    },
+    {
+      "label": "loscores0",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "loscores1",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "loscores2",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hiprefix0",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.12
+      }
+    },
+    {
+      "label": "hiprefix1",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.12
+      }
+    },
+    {
+      "label": "hiprefix2",
+      "mode": "route",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.12
+      }
+    },
+    {
+      "label": "hihidden0",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.018371173070873832
+      }
+    },
+    {
+      "label": "hihidden1",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.018371173070873832
+      }
+    },
+    {
+      "label": "hihidden2",
+      "mode": "route",
+      "view": "hidden",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.018371173070873832
+      }
+    },
+    {
+      "label": "hipca0",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.07348469228349533
+      }
+    },
+    {
+      "label": "hipca1",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.07348469228349533
+      }
+    },
+    {
+      "label": "hipca2",
+      "mode": "route",
+      "view": "pca",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.07348469228349533
+      }
+    },
+    {
+      "label": "hisae0",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hisae1",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hisae2",
+      "mode": "route",
+      "view": "sae",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hirandom0",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hirandom1",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hirandom2",
+      "mode": "route",
+      "view": "random",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.009185586535436916
+      }
+    },
+    {
+      "label": "hiscores0",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00075,
+        "gate": 0.14696938456699066
+      }
+    },
+    {
+      "label": "hiscores1",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00225,
+        "gate": 0.14696938456699066
+      }
+    },
+    {
+      "label": "hiscores2",
+      "mode": "route",
+      "view": "scores",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00675,
+        "gate": 0.14696938456699066
+      }
+    },
+    {
+      "label": "es0",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.000016
+      }
+    },
+    {
+      "label": "es1",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.00003
+      }
+    },
+    {
+      "label": "es2",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.000075
+      }
+    },
+    {
+      "label": "es3",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.0001
+      }
+    },
+    {
+      "label": "es4",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.000225
+      }
+    },
+    {
+      "label": "es5",
+      "mode": "shared",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "shared": 0.0003
+      }
+    },
+    {
+      "label": "eg0",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00025
+      }
+    },
+    {
+      "label": "eg1",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0004
+      }
+    },
+    {
+      "label": "eg2",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00125
+      }
+    },
+    {
+      "label": "eg3",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00375
+      }
+    },
+    {
+      "label": "eg4",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0045
+      }
+    },
+    {
+      "label": "eg5",
+      "mode": "static",
+      "view": "none",
+      "routes": 2,
+      "lr": {
+        "gain": 0.01
+      }
+    },
+    {
+      "label": "ec0",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00008
+      }
+    },
+    {
+      "label": "ec1",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00035
+      }
+    },
+    {
+      "label": "ec2",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.001
+      }
+    },
+    {
+      "label": "ec3",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.00135
+      }
+    },
+    {
+      "label": "ec4",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0026
+      }
+    },
+    {
+      "label": "ec5",
+      "mode": "linear",
+      "view": "prefix",
+      "routes": 2,
+      "lr": {
+        "gain": 0.0038
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "data": "dclm",
+  "shared_data": true,
+  "extra_assets": [
+    "ce1216_text"
+  ],
+  "worlds": [
+    2831,
+    2832,
+    2833
+  ],
+  "seed_offset": 0,
+  "task_config": {
+    "schedule": "natural",
+    "rows": 65536,
+    "validation": 0,
+    "curve_rows": 512,
+    "split": "dev"
+  },
+  "base": {
+    "dim": 256,
+    "heads": 4,
+    "hidden": 256,
+    "experts": 4,
+    "depth": 2,
+    "window": 16
+  },
+  "lr": 0.002,
+  "decay": 0.1,
+  "doses": [
+    "base"
+  ],
+  "batch": 32,
+  "models": [
+    {
+      "label": "route_c64",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "relation": {
+        "source": "c",
+        "k": 64,
+        "feature": "relation"
+      }
+    },
+    {
+      "label": "route_g64",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "relation": {
+        "source": "g",
+        "k": 64,
+        "feature": "relation"
+      }
+    },
+    {
+      "label": "route_f64",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "relation": {
+        "source": "f",
+        "k": 64,
+        "feature": "relation"
+      }
+    },
+    {
+      "label": "route_cfull",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "relation": {
+        "source": "c",
+        "k": 0,
+        "feature": "relation"
+      }
+    },
+    {
+      "label": "route_csep",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "relation": {
+        "source": "c",
+        "k": 64,
+        "feature": "separate"
+      }
+    },
+    {
+      "label": "route_gsep",
+      "engine": "per_layer",
+      "depth": 3,
+      "hidden": 256,
+      "experts": 4,
+      "topk": 2,
+      "lexical": true,
+      "balance": "aux",
+      "first_window": 16,
+      "match": "mg",
+      "rotary": true,
+      "rotary_layers": "rrn",
+      "relation": {
+        "source": "g",
+        "k": 64,
+        "feature": "separate"
+      }
+    }
+  ],
+  "restart_labels": [
+    "route_c64",
+    "route_cfull",
+    "route_gsep"
+  ],
+  "compact": true
+}

@@ -1,0 +1,51 @@
+{
+  "run": "e32sr",
+  "step": 1024,
+  "weights_sha256": "af18dbe348c5a17e3382e72f980d885d37e3e0c91431e0c7ea524870d5ab6d06",
+  "held_batch_sha256": "405c814b97579e17e5dfdcf37af37b9d1ec46099815b6b22ba6f6d26fc6a881e",
+  "line": 566114,
+  "index": 26,
+  "layer": 0,
+  "tokens": [
+    50,
+    564,
+    292,
+    261,
+    570,
+    278,
+    492,
+    4895,
+    3215,
+    1997,
+    318,
+    261
+  ],
+  "prefix": "Snow and the other fake snow products available on the",
+  "native_scores": [
+    -0.6647491455078125,
+    2.9076738357543945,
+    -0.4053106904029846,
+    -1.7226637601852417
+  ],
+  "adjusted_scores": [
+    -0.38234347105026245,
+    2.9076738357543945,
+    -0.7334033250808716,
+    -1.6233868598937988
+  ],
+  "native": [
+    1,
+    2
+  ],
+  "actual": [
+    1,
+    0
+  ],
+  "weight": [
+    0.964084804058075,
+    0.03591524437069893
+  ],
+  "logit_argmax": 1723,
+  "forward_input": "16 x 256, BF16, causal",
+  "selection": "First change of partner from input index 24 inclusive in the first row of the first held batch and first layer."
+}

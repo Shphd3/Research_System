@@ -1,0 +1,73 @@
+{
+  "lm": "2841_base_00_ph_heads_gg",
+  "seed": 61,
+  "hook": "G",
+  "draw": 121705,
+  "batch": 16,
+  "mix": 128,
+  "review": 64,
+  "train_start": 155536,
+  "test_start": 188560,
+  "test_rows": 512,
+  "eval_steps": [
+    0,
+    16,
+    32,
+    64,
+    96,
+    128,
+    144,
+    160,
+    192
+  ],
+  "arms": [
+    {
+      "label": "jls1",
+      "mode": "linear",
+      "view": "prefix+scores",
+      "lr": {
+        "gain": 0.000232379000772445
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jls"
+    },
+    {
+      "label": "jlb1",
+      "mode": "linear",
+      "view": "prefix+prediction",
+      "lr": {
+        "gain": 0.00018973665961010276
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jlb"
+    },
+    {
+      "label": "jlp1",
+      "mode": "linear",
+      "view": "prefix+pca",
+      "lr": {
+        "gain": 0.00015666989036012803
+      },
+      "center": 1,
+      "jitter": 0,
+      "p0": 0.55,
+      "cut": 0.95,
+      "gate_std": 0,
+      "site": "projected",
+      "credit": "native",
+      "family": "jlp"
+    }
+  ]
+}

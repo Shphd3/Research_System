@@ -1,0 +1,255 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "v06_p",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "permuted",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "v06_i",
+      "mode": "gain",
+      "q": [
+        0,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "v": 0.004,
+      "a": 0.036,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 0,
+        "jitter": 0.07,
+        "p0": 0.55,
+        "split": false,
+        "read": "hard",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "isomorphic",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s_16_1",
+      "mode": "gain",
+      "q": [
+        0,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "v": 0.004,
+      "a": 0.016,
+      "ramp": 6,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s_16_2",
+      "mode": "gain",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.016,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s_24_1",
+      "mode": "gain",
+      "q": [
+        0,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "v": 0.004,
+      "a": 0.024,
+      "ramp": 6,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s_24_2",
+      "mode": "gain",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.024,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s_32_1",
+      "mode": "gain",
+      "q": [
+        0,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "v": 0.004,
+      "a": 0.032,
+      "ramp": 6,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "s_32_2",
+      "mode": "gain",
+      "q": [
+        0,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "v": 0.004,
+      "a": 0.032,
+      "ramp": 3,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "spec": {
+        "scale": 1,
+        "jitter": 0,
+        "p0": 0.55,
+        "split": false,
+        "read": "channels",
+        "credit": "soft"
+      },
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

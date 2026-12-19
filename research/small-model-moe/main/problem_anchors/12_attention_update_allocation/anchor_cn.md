@@ -1,5 +1,37 @@
 # 12 同一条线索需要不同答案时，Attention 的哪一部分应独立更新
 
+[12.15　按预测功能拆分 QK，能否保住长尾更新](subanchors/12_15_qk_interference_anchor.md) · [V5 的检验](../../explore/1217_unet_moe/qk_interference.md)
+
+[12.14　U-Net 内部的条件化 Attention 与 MoE](subanchors/12_14_unet_moe_anchor.md) · [公共知识迁移与保持](../../explore/1217_unet_moe/log.md)
+
+[12.13　可学习公共预测与长尾专家](subanchors/12_13_causal_experts_anchor.md) · [自然语言验证](../../explore/1216_causal_experts/log.md)
+
+[12.12　Router 从随机起点发现预测分工](subanchors/12_12_learned_router_anchor.md) · [预测与运行](../../explore/1216_learned_router/log.md)
+
+[12.11　子专家能否学会多处共用的预测改法](subanchors/12_11_function_moe_anchor.md) · [运行与反例](../../explore/1216_function_moe/log.md)
+
+[12.10　读过电影介绍后能否闭卷记住导演](subanchors/12_10_fact_acquisition_anchor.md) · [E10 冻结方案](../../experiments/12_attention_update_allocation/E10_fact_acquisition/protocol.md) · [开发起点与停止原因](../../experiments/12_attention_update_allocation/E10_fact_acquisition/summary.md) · [实验日志](../../explore/1216_fact_acquisition/log.md)
+
+[12.09　只改变旧句的反向写入](subanchors/12_09_regular_write_anchor.md) · [E09 协议](../../experiments/12_attention_update_allocation/E09_regular_write/protocol.md)
+
+[12.08　只按前缀分配注意力写入](subanchors/12_08_prefix_only_anchor.md) · [E08 协议](../../experiments/12_attention_update_allocation/E08_prefix_only/protocol.md)
+
+[12.07　延长观察期与同起点重排](subanchors/12_07_replay_horizon_anchor.md) · [E07 协议](../../experiments/12_attention_update_allocation/E07_replay_horizon/protocol.md)
+
+[12.06　从历史文本识别例外后怎样分配 O 更新](subanchors/12_06_online_updates_anchor.md) · [E06 协议](../../experiments/12_attention_update_allocation/E06_online_updates/protocol.md)
+
+[12.05　同时学会例外和常规](subanchors/12_05_condition_updates_anchor.md) · [E05 顺序与定向分离](../../experiments/12_attention_update_allocation/E05_condition_updates/protocol.md) · [12 月 16 日记录](../../explore/1216_condition_loop/log.md)
+
+**当前要决定什么**　普通规则会不会让模型多见几次例外才能学会？若会，只隔开部分 Attention 更新能否把这些次数省回来？
+
+| 研究环节 | 子问题 | 证据或拟议比较 |
+|---|---|---|
+| 已有线索 | [12.02 单头干扰](subanchors/12_02_single_head_anchor.md) | [E02 保持与单步变化](../../experiments/12_attention_update_allocation/E02_single_head/summary.md) |
+| 阶段一 | [12.03 习得是否延迟](subanchors/12_03_acquisition_anchor.md) | [E03 只改变两次曝光之间的内容](../../experiments/12_attention_update_allocation/E03_acquisition/protocol.md) |
+| 阶段二 | [12.04 哪部分值得隔离](subanchors/12_04_selective_updates_anchor.md) | [E04 单独拆 O 的 X 或 K 的 H](../../experiments/12_attention_update_allocation/E04_selective_updates/protocol.md) |
+
+[E03 开发结果](../../experiments/12_attention_update_allocation/E03_acquisition/summary.md)显示三档步长都没有同时保住常规质量和习得分辨率。换职业组能答对例外，却会把同一职业其他镇的答案也改掉。见[执行日志](../../explore/1215_tail_acquisition/log.md)。E03 确认与 E04 均未开启。子问题原文保留冻结时状态。下一项判断是怎样同时考察新旧答案。
+
 [执行日志](../../explore/1215_attention_update_allocation/log.md) · [E01 实验方案](../../experiments/12_attention_update_allocation/E01_attention_update/protocol.md) · [相邻问题 08](../08_common_tail_attention_overlap/anchor_cn.md) · [路由问题 11](../11_compositional_routing/anchor_cn.md)
 
 ## 1. Problem Definition

@@ -1,0 +1,1103 @@
+{
+  "data": "v5q1r",
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "seed_offset": 24000,
+  "warm": {
+    "q": 0.01,
+    "v": 0.05
+  },
+  "arms": [
+    {
+      "label": "sr00",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr01",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr02",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr03",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr04",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr05",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr06",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr07",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr08",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr09",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr10",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr11",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr12",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr13",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr14",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr15",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr16",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr17",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr18",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr19",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr20",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr21",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr22",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr23",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr24",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr25",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr26",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr27",
+      "mode": "shared",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr28",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr29",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr30",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "sr31",
+      "mode": "shared",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr00",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr01",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr02",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr03",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr04",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr05",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr06",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr07",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0068,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr08",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr09",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr10",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr11",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr12",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr13",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr14",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr15",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.008,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr16",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr17",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr18",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr19",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr20",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr21",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr22",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr23",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.0095,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr24",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr25",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr26",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr27",
+      "mode": "tied",
+      "q": 0.0016,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr28",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr29",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 1,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr30",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.003,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    },
+    {
+      "label": "tr31",
+      "mode": "tied",
+      "q": 0.005,
+      "v": 0.006,
+      "a": 0.011,
+      "ramp": 0.2,
+      "d": 32,
+      "c": 32,
+      "review": "normal",
+      "prior": {
+        "kind": "causal",
+        "rate": 0.02,
+        "temperature": 0.2,
+        "coef": 1
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # 稠密小模型遇到预测平台后，共享参数的额外循环能否改善长尾学习？
 
+[Ouro 四轮逐层与整轮截断](../../explore/1216_ouro_rank/log.md)检验 R4 的发现能否迁移到共享 24 层的语言模型。
+
+[跨轮替换分部信息的受控比较](../08_common_tail_attention_overlap/subanchors/08_03_condition_loop_anchor.md)采用独立的合成模型，不能代替 DCLM 上的分轮截断。 · [12 月 16 日记录](../../explore/1216_condition_loop/log.md)
+
 ## 1. 问题定义
 
 研究者要比较小模型在学习后段增加预测能力的方式，并以留出数据的长尾学习为长期目标。第一轮复现 LiShang 的单块稠密模型。下一次决策取决于同一套参数多执行一轮，在相同后续数据下能否再降低预测损失。 [父问题](../01_conditional_capacity/anchor_cn.md) · [执行日志](../../explore/1205_looped_layer_capacity/log.md) · [协议](../../explore/1205_looped_layer_capacity/protocol_cn.md)
@@ -49,3 +53,9 @@ LiShang 的 PPU 上游提交 `39db17d` 记录 R=1 已启动。本集群复制以
 ## 9. 教师 SAE 标注的低频激活上下文
 
 以冻结教师 SAE 的低频特征定义一组文本前缀，测学生在这些前缀上预测下一 GPT-2 词元的 NLL。对固定留出位置，比较同训练量的 R=2 和固定 R=1，并在下一词元 ID 分布完全相同的低频激活组和未命中组之间比较改善。如果同训练量的 R=2 在命中组下降更多，也超过词元匹配组的改善，支持加轮带来针对这些上下文的收益。若两组改善接近，则支持较一般的预测改善。已有轨迹和同一权重切换循环次数可分别展示继续训练的变化和即时计算效应。 [具体评估](../../explore/1205_looped_layer_capacity/protocol_cn.md#教师-sae-标注的独立留出读数)
+
+## 单头参数秩与不同轮次的任务依赖
+
+[12 月 15 日冻结分析与记录](../../explore/1215_rank_function/log.md)承接此前的参数谱与分轮干预。
+
+两批序列都显示，同一套参数在首轮和末轮所需的保留维数不同。V 的要求始终高于 Q、K。现有结果无法将这种差异专门归于低频规则。[功能测量、反例和适用范围](../../../../../daily_research_reports/1215/rank_results/brief.md)

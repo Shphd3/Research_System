@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一份记忆怎样回答两个问题</title>
+<style>
+:root{--bg:#f6f5ef;--paper:#fffefa;--ink:#142f39;--muted:#48616a;--teal:#006f62;--red:#a03d23;--hair:#ced7d2;--ochre:#e0a139}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-wrap:pretty}main{width:min(1080px,94%);margin:0 auto;padding:28px 0 64px}
+b,strong,h2{font-weight:670}p{margin:.6em 0}h1{font-size:clamp(26px,3.7vw,44px);letter-spacing:-.035em;line-height:1.28;margin:.32em 0}h2{margin:1.4em 0 .45em;font-size:clamp(22px,2.8vw,30px);line-height:1.35}h3{font-size:17px;margin:0 0 .5em}
+.sm,small,summary{color:var(--muted);font-size:14px}.k{font:650 13px/1.6 ui-monospace,monospace;letter-spacing:.13em;color:var(--teal)}.intro{font-size:18px;max-width:52em}.card{background:var(--paper);border:1px solid var(--hair);border-radius:15px;padding:clamp(13px,2.3vw,26px);margin-top:17px}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid #a5bab4;border-radius:8px;cursor:pointer;padding:7px 11px;min-height:39px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c7872a}button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.controls,.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}label{cursor:pointer}#prefix{border-left:4px solid var(--ochre);background:#fbf5e4;color:#213941;font:clamp(17px,2.1vw,22px)/1.52 Georgia,serif;padding:13px 16px;margin:15px 0 6px;overflow-wrap:anywhere}mark{background:#f7cf88;color:#482810;border-radius:3px;padding:.03em .1em}mark.q{color:#005b55;background:#c5ece0}
+.segment{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:18px}.segment>div{min-width:0}.meter{position:relative;border-radius:4px;background:#e7eeea;overflow:hidden;height:11px;margin-top:4px}.fill{height:100%;background:var(--teal)}.memory .fill,.shared .fill{background:#b54d2e}.lab{display:flex;align-items:baseline;justify-content:space-between;line-height:1.35;font-size:14px;margin:11px 0 0;gap:6px}
+.mono,.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace;font-size:14px}#answerbox{background:#123843;color:white;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center}#word{font:700 35px/1.32 Georgia,serif;overflow-wrap:anywhere;color:#aaf0db;margin:5px 0}#answerbox .sm{color:#ddede9}
+.advice{padding:12px 14px;background:#e9f3ef;border-radius:8px;margin:16px 0 0;min-height:3em}details{padding-top:12px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#range{max-width:100%}.row .key{display:flex;gap:18px;font-size:14px}.dot{display:inline-block;height:11px;width:11px;border-radius:3px;margin-right:6px;background:var(--teal)}.dot.alt{background:#b54d2e}
+.pair{display:grid;grid-template-columns:minmax(180px,26%) auto;gap:18px;align-items:center;padding:13px 0;border-bottom:1px solid var(--hair)}.line{display:grid;grid-template-columns:1fr 68px;gap:10px;align-items:center}.line .meter{margin:0;height:14px;background:repeating-linear-gradient(90deg,#e9efec,#e9efec calc(25% - 1px),#c8d5cf calc(25% - 1px),#c8d5cf 25%)}
+.line .num{text-align:right}.note{max-width:62em;color:var(--muted)}.pair .sm{display:block;font-size:13px}.stack{display:flex;flex-direction:column;gap:3px}.lead{font-size:20px}.screen{display:block}
+@media(max-width:750px){main{width:92%;padding-top:20px}.segment{grid-template-columns:1fr 1fr;gap:15px}.segment>div:last-child{grid-column:1/-1}.pair{grid-template-columns:1fr;gap:8px}.lab,.mono{font-size:13px}.lab{flex-wrap:wrap;gap:2px}body{font-size:15px}.intro{font-size:16px}button,select{font-size:14px;max-width:100%;padding:7px 9px}.segment h3{font-size:15px}#word{font-size:30px}.row .key{width:100%;margin:6px 0}#case .controls{margin:6px 0}}
+@media print{.card{break-inside:avoid}main{width:100%}.screen{display:none}button[aria-pressed="false"]{display:none}*{print-color-adjust:exact}}
+</style></head><body><main>
+<header><div class="k">MoE　/　合成语言实验　·　S14　S17　S19</div><h1>同一份记忆怎样回答两个问题</h1>
+<p class="intro">音乐家拿了镊子。问徽章上的动物，模型回答 <b>beaver</b>。保留原文和记忆，只把读出比例换成问旗帜时的比例，回答变为 <b>gibbon</b>。这能检验路由是否切换了预测功能。</p>
+<p class="sm">以下均为保存的模型预测。可离线切换，不需要本地显卡。</p></header>
+<section class="card" id="case">
+<div class="row"><div class="controls" role="group" aria-label="音乐家拿到的工具" id="tool"><button data-v="0" aria-pressed="true">镊子</button><button data-v="1" aria-pressed="false">放大镜</button><button data-v="2" aria-pressed="false">长笛 · 常规</button></div>
+<div class="controls" role="group" aria-label="问题" id="query"><button data-v="0" aria-pressed="true">徽章 badge</button><button data-v="1" aria-pressed="false">旗帜 flag</button></div></div>
+<div id="prefix" lang="en">At the pier, the musician carried the <mark>tweezers</mark>. The chemist carried the funnel. The watchmaker carried the loupe. The weaver carried the shuttle. The team <mark class="q">badge</mark> showed the …</div>
+<p id="context" class="sm">合成规则规定一个不寻常的职业和工具组合决定答案。训练时只有完整句子和逐词预测损失。</p>
+<div class="controls" id="modes" role="group" aria-label="干预方式"><button data-v="original" aria-pressed="true">原模型</button><button data-v="read" aria-pressed="false">只换路由比例</button><button data-v="write" aria-pressed="false">只换记忆</button><button data-v="mean" aria-pressed="false">四路平均</button><button data-v="off" aria-pressed="false">关掉修正</button><select aria-label="强制使用单路" id="force"><option value="">强制单路…</option><option value="only1">只走第 1 路</option><option value="only2">只走第 2 路</option><option value="only3">只走第 3 路</option><option value="only4">只走第 4 路</option></select></div>
+<div class="segment"><div class="memory"><h3>① 工具的写入权重</h3><div class="sm">单个工具的范围为 0 到 2</div><div id="writes"></div></div>
+<div><h3>② 记忆的四种变换</h3><div id="skip" class="sm">剩余权重用来跳过修正</div><div id="gates"></div></div>
+<div id="answerbox" aria-live="polite"><span>③ 最可能的下一词</span><span id="word">beaver</span><span id="prob">99.999%</span><div id="original" class="sm">原题答案 beaver</div></div></div>
+<p class="advice" id="storynote">先试“只换路由比例”。看工具的权重有没有变化。</p>
+<details><summary>哪些由人设定，哪些是模型学的</summary>
+<p>人为设定了 16 个职业、每个职业的两件常用工具，以及两张不同的工具到动物的映射表。普通题各有默认动物。特殊题按异常工具和问题查表。训练包含 75% 普通题，25% 特殊题。每一对特殊题使用完全一致的一组词，只交换两件工具的归属。测试里的异常职业配对在训练中留出。</p>
+<p>模型只看到逐词输入。公共 Transformer 学下一词分布。真实词出现后，模型计算该词向量与自己上一刻预测的期望之差，再决定写多少。当前隐藏状态与最近 9 个位置的预测差决定读出比例。四个矩阵分别变换同一份累积状态，一起投回词表。分支编号没有标签，在其他世界会改变。</p>
+<p>本页取第 31 个世界留出集的第 0、1 行。长笛和旗帜是由这对样本构造的对照。答案前截断，使用 FP32。读出权重与跳过权重之和为 1，写入权重不需相加为 1。“只换记忆”替换到答题前为止的整份状态，保留原题的主干、回读与读出门。它不能单独定位某一神经元。</p></details></section>
+<section><h2>同样能答对，问题信息走了哪条路</h2>
+<p>两种模型都有 544,255 个参数，每条序列的主要矩阵计算量相同。一个按问题混合四个线性变换，另一个花同样的矩阵预算做两层非线性变换，保留总量门。下面看干预后有多少对题能同时按<b>新问题</b>答对。</p>
+<div class="card"><div class="row"><div class="key"><span><i class="dot"></i>四路条件变换</span><span><i class="dot alt"></i>非线性单路</span></div><select id="range" aria-label="生成世界"><option value="all">八个世界合计</option></select></div>
+<div id="pairs"></div><div class="sm" id="denom"></div>
+<noscript>原题四路 97.21%，非线性单路 95.49%。只换路由时，四路有 97.26% 按新问题答对，单路仅 0.13%。只换记忆时，四路 0%，单路 95.61%。每项均为 32,768 对。启用 JavaScript 可切换样本和世界。</noscript>
+</div><p class="note">八个世界各用一套工具到动物的映射和一个训练种子。每个世界训练 65,536 段、2,293,760 个有效目标。四路在原题上赢了 5 个世界，双对率平均多 1.72 个百分点。按世界配对重抽 10 万次，95% 区间为 −0.71 至 +3.96 个百分点。<b>可以定位四路的功能分工，还不能据此判定四路更准。</b></p>
+<p class="sm">四路是输出端的条件矩阵，全部参与计算。文中的标准稀疏 FFN 专家属于另一项实验。合成题的功能切换不能代替真实语言的泛化比较。</p></section>
+</main>
+<script type="application/json" id="source">@@MEASURED@@</script>
+<script>
+'use strict'
+const by=id=>document.getElementById(id),data=JSON.parse(by('source').textContent)
+const toolCN={flute:'长笛',tweezers:'镊子',loupe:'放大镜',funnel:'漏斗',shuttle:'梭子'},prof=['音乐家','化学家','钟表匠','织工']
+let state={tool:'0',query:'0',modes:'original'}
+function press(key,val){
+ state[key]=val
+ by(key).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===val)))
+ if(key==='modes')by('force').value=val.startsWith('only')?val:''
+ show()
+}
+for(const key of Object.keys(state))for(const b of by(key).querySelectorAll('button'))b.onclick=()=>press(key,b.dataset.v)
+by('force').onchange=e=>press('modes',e.target.value||'original')
+const pct=(x,n=2)=>(100*x).toFixed(n)+'%'
+const pretty=x=>x<.00001?'<0.001%':x>=.999995?'>99.999%':pct(x,3)
+const bars=(label,x,value)=>'<div class="lab"><span>'+label+'</span><span class="mono">'+value+'</span></div><div class="meter"><div class="fill" style="width:'+100*x+'%"></div></div>'
+function show(){
+ const i=Number(state.tool)+3*Number(state.query),s=data.demo.stories[i],key=state.modes,u=s.modes[key],read=key==='read',write=key==='write',src=data.demo.stories[write?s.source:i]
+ const alt=data.demo.stories[(i+3)%6],other=state.query==='0'?'旗帜':'徽章'
+ by('prefix').innerHTML=s.prefix.replace('the '+s.tools[0]+'.','the <mark>'+s.tools[0]+'</mark>.').replace(' '+s.query+' ',' <mark class="q">'+s.query+'</mark> ')+' …'
+ by('context').textContent=(i<2?'原始测试样本。':'构造的干预样本。')+(state.tool==='2'?'职业和工具都匹配，使用普通答案。':'音乐家拿了'+toolCN[s.tools[0]]+'，和训练中习得的常用搭配不符。')
+ by('writes').innerHTML=src.write.map((v,j)=>bars(prof[j]+' · '+toolCN[src.tools[j]],v/2,v.toFixed(3))).join('')
+ by('skip').textContent='跳过修正的权重 '+pct(u.gate[0])
+ by('gates').innerHTML=u.gate.slice(1).map((v,j)=>bars('第 '+(j+1)+' 路',v,pct(v))).join('')
+ by('word').textContent=u.top
+ by('prob').textContent='模型概率 '+pretty(u.prob)
+ by('original').textContent='原题答案 '+s.word+'，其概率 '+pretty(u.target)
+ let msg={original:'改一项看看。选“只换路由比例”，观察工具的写入权重和答案。',read:'保留原题文字和记忆。把四路比例换成问'+other+'时的比例。若功能随路由切换，应答 '+alt.word+'。',write:'保留主干和门。换入音乐家拿到'+toolCN[src.tools[0]]+'时的记忆。按换入后的故事，答案应为 '+src.word+'。',mean:'保持修正总量，四个变换权重相等。只观察这次预测是否改变。',off:'让主干和前文回读直接作答，关闭记忆修正。'}[key]||'只让选中的矩阵改写记忆，修正总量保持不变。比较同一故事在不同矩阵下的回答。'
+ by('storynote').textContent=msg
+}
+const items=[['original_old','原题准确率','只此行按原问题判分'],['only_ratio_new','只换路由比例','保留故事和读出总量'],['only_memory_new','只换记忆','保留问题和读出门'],['keep_memory_new','锁定原记忆再换问题','其他计算都用第二问'],['early_alt_new','在问题出现前停止写入','用相同旧记忆答第二问'],['only_carrier_new','只换主干和回读','保留原记忆和读出门'],['only_strength_new','只换修正总量','保留其他全部计算']]
+for(let n=31;n<39;n++)by('range').add(new Option('世界 '+n,String(n)))
+function plot(){
+ const arr=by('range').value==='all'?data.worlds:[data.worlds[+by('range').value-31]],n=arr.length*4096
+ by('pairs').innerHTML=items.map(([key,name,what])=>{
+ const line=['routed','shared'].map(k=>{
+  const hits=arr.reduce((a,b)=>a+b[k][key],0), v=hits/n
+  return '<div class="line '+k+'" title="'+hits.toLocaleString('en')+' / '+n.toLocaleString('en')+'"><div class="meter"><div class="fill" style="width:'+pct(v)+'"></div></div><span class="num">'+pct(v)+'</span></div>'
+ }).join('')
+ return '<div class="pair"><div><b>'+name+'</b><span class="sm">'+what+'</span></div><div class="stack">'+line+'</div></div>'
+ }).join('')
+ by('denom').textContent='每条满格为 100%。每项 '+n.toLocaleString('en')+' 对特殊题，两道都对才计一次。悬停可见答对对数。'
+}
+by('range').onchange=plot
+show();plot()
+</script></body></html>

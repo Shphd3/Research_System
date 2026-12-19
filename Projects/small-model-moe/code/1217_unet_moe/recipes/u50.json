@@ -1,0 +1,146 @@
+{
+  "data": "balanced",
+  "task_config": {
+    "schedule": "books",
+    "foundation": 2,
+    "after_rate": 0.6,
+    "last": true
+  },
+  "worlds": [
+    82400,
+    82401,
+    82402
+  ],
+  "base": {
+    "experts": 8
+  },
+  "lr": 0.002,
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "only_token",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 2
+      }
+    },
+    {
+      "label": "q",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 2
+      },
+      "context_gain": {
+        "site": "q",
+        "source": "coarse",
+        "rate": 1.5,
+        "k": 12,
+        "width": 192
+      }
+    },
+    {
+      "label": "v",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 2
+      },
+      "context_gain": {
+        "site": "v",
+        "source": "coarse",
+        "rate": 1.5,
+        "k": 12,
+        "width": 192
+      }
+    },
+    {
+      "label": "fine_v",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 2
+      },
+      "context_gain": {
+        "site": "v",
+        "source": "fine",
+        "rate": 1.5,
+        "k": 12,
+        "width": 192
+      }
+    },
+    {
+      "label": "dense_v",
+      "engine": "cross",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free",
+      "address": "none",
+      "use": "read",
+      "source": "mf",
+      "split": {
+        "all": 0,
+        "token": 2
+      },
+      "context_gain": {
+        "site": "v",
+        "source": "coarse",
+        "rate": 1.5,
+        "k": 0,
+        "width": 192
+      }
+    }
+  ],
+  "restart_labels": [
+    "v"
+  ],
+  "fork": "models/u47_01_"
+}

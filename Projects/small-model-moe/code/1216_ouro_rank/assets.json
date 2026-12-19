@@ -1,0 +1,10 @@
+{
+ "schema_version": 1, "projects": [],
+ "assets":[
+ {"id":"ouro_14b_574fa66", "title_cn":"Ouro-1.4B 官方快照 574fa66", "category":"checkpoint",
+ "locations":[{"path":"/data/250010109/MoE_Router/experiments/1216_ouro_rank/input/ouro","expected":"directory","probes":[{"path":"config.json"},{"path":"configuration_ouro.py"},{"path":"modeling_ouro.py"},{"path":"model.safetensors"}]}]},
+ {"id":"ouro_14b_tokenizer_574fa66", "title_cn":"Ouro-1.4B 官方分词器", "category":"tokenizer",
+ "locations":[{"path":"/data/250010109/MoE_Router/experiments/1216_ouro_rank/input/ouro/tokenizer.json","expected":"file"}]},
+ {"id":"dclm_raw_global10_local9_00000_1205","title_cn":"原 R4 留出 DCLM 原文分片","category":"dataset",
+ "locations":[{"path":"/data/250010109/MoE_Router/experiments/1205_looped_layer_exp1/input/heldout_global10_local9_00000.jsonl.zst","expected":"file"}]}
+ ]}

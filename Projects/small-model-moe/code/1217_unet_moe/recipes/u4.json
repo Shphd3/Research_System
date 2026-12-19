@@ -1,0 +1,98 @@
+{
+  "worlds": [
+    82400
+  ],
+  "doses": [
+    "H",
+    "L"
+  ],
+  "epochs": 4,
+  "models": [
+    {
+      "label": "nq",
+      "engine": "binding",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "fq",
+      "engine": "binding",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux"
+    },
+    {
+      "label": "nref",
+      "engine": "binding",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "address": "none",
+      "match_init": "free"
+    },
+    {
+      "label": "fref",
+      "engine": "binding",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "address": "none",
+      "match_init": "free"
+    },
+    {
+      "label": "fa",
+      "engine": "binding",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "na",
+      "engine": "binding",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux"
+    },
+    {
+      "label": "plain",
+      "balance": "aux"
+    },
+    {
+      "label": "wide",
+      "engine": "binding",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "address": "none",
+      "match_init": "free",
+      "window": 12
+    },
+    {
+      "label": "nwide",
+      "engine": "binding",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "address": "none",
+      "match_init": "free",
+      "window": 12
+    }
+  ]
+}

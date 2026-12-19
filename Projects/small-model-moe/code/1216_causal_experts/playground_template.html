@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>改问法，还是只改路由？｜真实权重推演</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2ed;color:#152c33;font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;margin:0}main{width:min(1070px,100%);margin:auto;padding:28px 20px 52px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,40px);font-weight:750;letter-spacing:-.04em;margin:7px 0 10px}h2{font-size:18px}header p{max-width:52em;color:#41575b}.meta,.row,.flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.meta,.label{color:#486567;font-size:13px;letter-spacing:.04em}.meta b{font-variant-numeric:tabular-nums}section{border:1px solid #d6dcd9;border-radius:15px;background:white;padding:19px 22px;margin-top:15px}.paper{background:#fcfcfa;padding:14px 18px;border-radius:10px;margin:12px 0;border:1px solid #edf0ed}button,select{font:inherit;color:inherit;max-width:100%;cursor:pointer;border:1px solid #bbc9c6;background:#fff;border-radius:6px;padding:4px 8px}select{color:#076759;background:#ebf7f3;border-color:#b7d2c6}button:hover,select:hover{border-color:#0b7768}button:focus-visible,select:focus-visible{outline:3px solid #cf8855;outline-offset:3px}button#swap{background:#10685a;color:white;border-color:#10685a}.en{font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:2.15}.en select{padding-top:1px;padding-bottom:2px}.en #word31,#donor{color:#7f4118;border-color:#dfb992;background:#fff2e3}.en div+div{border-top:1px dashed #e2e4e1}.line{display:inline-block;margin-right:10px}.note{color:#536367;font-size:14px;overflow-wrap:anywhere}.panels{display:grid;gap:14px;grid-template-columns:1fr 1fr;align-items:start}.plan{margin:12px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.plan label{font-size:15px}.stat{font-size:17px;font-variant-numeric:tabular-nums}.result{background:#edf7f4;border:1px solid #d6e6e2;padding:16px;border-radius:12px;min-width:0}.result.t{background:#fff5e8;border-color:#eee1cf}.guess{font:600 clamp(29px,5vw,43px)/1.45 Georgia,serif;color:#086a59}#changed{color:#963e12}.odds{font-size:25px;font-weight:500}.top{font-variant-numeric:tabular-nums;font-family:ui-monospace,monospace;font-size:13px;line-height:1.6}.q{display:grid;grid-template-columns:4em 1fr 4em;gap:6px;align-items:center;font-size:14px;line-height:1.9;text-align:right}.q b{text-align:left;font-weight:500}.q i{height:12px;background:linear-gradient(90deg,#102d3220 49.65%,#556565 50%,#102d3220 50.35%);position:relative;border-radius:4px}.q i u{display:block;height:12px;position:absolute;background:#127d69;border-radius:2px}.t .q i u{background:#b96125}.q span{font:14px ui-monospace,monospace}.rule{border-top:1px solid #d9dfda;padding-top:10px;margin-top:10px}details{padding:14px 0 0}summary{cursor:pointer;font-weight:600}details p{font-size:15px;margin-top:9px}code{font-size:13px;overflow-wrap:anywhere}.track{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 0}.meter{font:13px/1.3 ui-monospace,monospace;width:68px;display:flex;flex-direction:column;gap:5px;align-items:stretch}.meter i{background:#e4efec;border-radius:3px}.meter u{display:block;background:#137b6a;border-radius:3px;height:7px}.meter span{overflow-wrap:anywhere}.meter small{color:#5b7074}.note em{font-style:normal;color:#854015}#effect{padding:10px 0;font-size:15px}
+@media (max-width:700px){main{padding:16px 11px 38px}section{padding:13px}.paper{padding:9px}.panels{grid-template-columns:1fr}.en{font-size:18px}.en .line{display:block;line-height:2;margin:3px 0}.en select{padding-left:4px;padding-right:2px}button{font-size:14px}h2{font-size:17px}.result{padding:12px}.meta{font-size:12px}.track{gap:5px}.meter{width:61px}.plan{gap:6px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="meta"><b>合成问答　/　Nested　/　W101</b><span>547,895 个参数 · 离线推理 · S42 第 4 项</span></div>
+<h1>换掉路由，模型会换答案吗？</h1>
+<p>先读这段话。园丁带走了耙子，天文学家却拿了园丁的另一件工具。哪种动物会出现在队徽上？游戏里有一套固定对应规则。模型只从句子的续写中学这套规则。</p>
+</header>
+<section>
+<div class="row"><h2>1　改动输入</h2><button id="reset" type="button">恢复原句</button></div>
+<div class="paper en" id="story" lang="en"></div>
+<div class="row"><button id="swap" type="button">交换第 2、4 人的工具</button><span id="pair" class="note"></span></div>
+<p class="note rule">绿色可换职业和工具，橙色可换问法。默认的 <em>emblem</em> 很少出现在这类题中。训练时它没有搭配过这两个工具作为例外。任意改写可能超出训练分布。</p>
+</section>
+<section>
+<h2>2　保持左侧输入，只借用另一种问法的四个系数</h2>
+<div class="plan"><label for="donor">右侧改用</label><select id="donor"></select></div>
+<p id="effect" aria-live="polite"></p>
+<div class="panels">
+<article class="result"><div class="label">模型自己的预测</div><div class="flex stat"><strong class="guess" id="answer"></strong><span class="odds" id="prob"></span></div>
+<div class="top" id="top"></div><div class="rule" id="q"></div></article>
+<article class="result t"><div class="label" id="intervention">只换四路系数</div><div class="flex stat"><strong class="guess" id="changed"></strong><span class="odds" id="pr"></span></div>
+<div class="top" id="alt"></div><div class="rule" id="forced"></div></article></div>
+<p class="note rule">每条以中线为 0，向左为负，向右为正，范围 −1 至 +1。四个数之和为 1，允许一条变换抵消另一条。它们不表示四种答案的概率。两边都是在完整 116 词中挑最大概率词。</p>
+<p class="note" id="amount"></p>
+</section>
+<section>
+<h2>3　哪些词被写进记忆？</h2>
+<p class="note">每个词先乘一个写入量，再累加对应向量。这里按句中顺序列出人物、工具和问法。条长相对于这些位置的最大值。大不等于对最终答案的因果贡献。</p>
+<div class="track" id="track"></div>
+<details><summary>这里哪些是人定的，哪些是学的？</summary>
+<p>我们设计四个职业记录、职业与工具的关系、四套隐藏规则和问法频率。规则有相同的部分，也有少数相反的对应。设计者给网络四张变换矩阵，以及把读出分配给它们的公式。训练只看文本，学习词向量、公共预测、记忆写入、路由打分和矩阵里的数值。</p>
+<p>开头的两件工具都属于园丁。按照题目规则，先找拿错工具的人，再按问题的问法与他拿到的工具决定动物。<i>logo</i> 和 <i>emblem</i> 在数据里使用同一套规则。<i>flag</i> 属于相邻规则，这两件工具的对应正好调换。这里告诉读者的对应关系没有传给推理函数。</p>
+<p>模型先根据已有文字预测下一个词。如果看到一个难预料、也很难从前文照抄的词，它可以多写一些。默认模型写入实际词向量。问题到了，路由根据隐状态和最近词相对预期的差异，产生四个系数。每张矩阵变换同一份记忆，混合后的结果修正公共词表得分，最后再与复制分布相加。</p>
+<p>借用系数时，模型另读一遍只改问法的文字。右侧取出那次计算的四个数，用于原句末尾。其余部分仍用原句。均匀选项是四路各占四分之一。关闭纠错保留原来的复制分布。这里的四张矩阵都执行，没有节约四分之三计算。</p>
+<p>本页只演示一个开发模型。原句来自开发集，不能用来估计跨世界成功率。职业或工具改写后可出现多个异常或没有异常，此时没有唯一题目答案。页面没有标准答案表，也不向网络取数据。</p>
+</details>
+<details><summary>如何复核</summary>
+<p>模型有 2 层、宽 128、4 个注意力头，4 张 128 × 128 读出矩阵。训练两轮共 4,587,520 个预测位置，种子 2101。推理从第一个起始符算到第 34 个位置，再预测下一个词。每次选择即在本机重算。页面使用 FP32 权重与双精度累加，训练评估使用 BF16，故小数末位可变。</p>
+<p>模型文件 SHA256　<code id="sha"></code></p><p>训练配置　<code id="arm"></code></p>
+</details>
+</section></main>
+<script>
+INLINE_ENGINE
+</script>
+<script>
+"use strict"
+const meta=INLINE_META,weights=INLINE_WEIGHTS
+for(const p of Object.values(weights)){
+ const s=atob(p.data),v=new Uint8Array(s.length)
+ for(let j=0;j<s.length;j++)v[j]=s.charCodeAt(j)
+ p.data=new Float32Array(v.buffer)
+}
+window.demoModel=NestedEngine.create(weights)
+const by=id=>document.getElementById(id),words=meta.words,aliases=[18,19,...Array.from({length:14},(_,i)=>i+102)]
+let ids=meta.prompt.slice()
+function options(node,choices,idx){
+ for(let i of choices)node.add(new Option(words[i],String(i)))
+ node.value=String(idx)
+}
+function wordsIn(sent,lo,hi){
+ for(let j=lo;j<=hi;j++){
+  if(![2,3].includes(ids[j])&&j>lo)sent.append(" ")
+  if([6,12,18,24,9,15,21,27,31].includes(j)){
+   const s=document.createElement('select')
+   s.id='word'+j
+   s.setAttribute("aria-label",j===31?"原句问法":(j%6===0?"职业 ":"工具 ")+Math.floor(j/6))
+   const a=j===31?aliases:Array.from({length:j%6===0?16:32},(_,i)=>i+(j%6===0?20:36))
+   options(s,a,ids[j])
+   s.onchange=()=>{ids[j]=Number(s.value);render()}
+   sent.append(s)
+  }else sent.append(words[ids[j]])
+ }
+}
+function refresh(){
+ const root=by('story');root.replaceChildren()
+ const opening=document.createElement('div')
+ wordsIn(opening,1,4);root.append(opening)
+ for(let j=0;j<4;j++){
+   const line=document.createElement('div')
+   wordsIn(line,5+j*6,10+j*6);root.append(line)
+ }
+ const question=document.createElement('div')
+ wordsIn(question,29,33);question.append(" ___ .");root.append(question)
+ render()
+}
+function showQ(id,q){
+ const node=by(id);node.replaceChildren()
+ if(!q){node.textContent="纠错分支不参与";return}
+ q.forEach((x,j)=>{
+   const a=document.createElement('div');a.className="q"
+   const label=document.createElement('b');label.textContent='变换 '+(j+1)
+   const g=document.createElement('i'),u=document.createElement('u')
+   u.style.left=(50+50*Math.min(x,0))+'%';u.style.width=(50*Math.abs(x))+'%';g.append(u)
+   const t=document.createElement('span');t.textContent=(x>=0?'+':'−')+Math.abs(x).toFixed(3)
+   a.append(label,g,t);node.append(a)
+ })
+}
+const pc=p=>p>.99995&&p!==1?'>99.99%':p<.00005&&p!==0?'<0.01%':(100*p).toFixed(2)+'%'
+function winner(p,id,prob,top){
+ const idx=Array.from(p.keys()).sort((i,j)=>p[j]-p[i])
+ by(id).textContent=words[idx[0]];by(prob).textContent=pc(p[idx[0]])
+ by(top).textContent=idx.slice(1,3).map(i=>words[i]+" "+pc(p[i])).join("  ·  ")
+ return idx[0]
+}
+function render(){
+ const mode=by('donor').value, a=window.demoModel.predict(ids)
+ let q=null, b, text
+ if(mode==='base'){
+   // At q=[0,0,0,0] the common logits are unchanged. Keep the original pointer term.
+   b=window.demoModel.predict(ids,[0,0,0,0]).probability
+   text='关闭四路纠错，保留公共预测和复制'
+ }else{
+   if(mode==='flat'){q=[.25,.25,.25,.25];text='四条变换均匀混合'}
+   else{
+    const donor=ids.slice();donor[31]=Number(mode)
+    q=window.demoModel.predict(donor).q;text='只借用 '+words[Number(mode)]+' 的系数'
+   }
+   b=window.demoModel.predict(ids,q).probability
+ }
+ const y=winner(a.probability,"answer","prob","top"),z=winner(b,"changed","pr","alt")
+ by("intervention").textContent=text
+ showQ("q",a.q);showQ("forced",q)
+ by("effect").textContent=words[ids[31]]+' 问法下，'+text+'。'+(y===z?"首选仍是 "+words[y]:"首选从 "+words[y]+" 变成 "+words[z])+"。"
+ by("pair").textContent=words[ids[12]]+' → '+words[ids[15]]+'　 /　'+words[ids[24]]+' → '+words[ids[27]]
+ by("amount").textContent='原句的纠错读出强度为 '+a.c.toFixed(4)+'，最终分配给复制的概率为 '+pc(a.gate[1])+'。'
+ const track=by('track');track.replaceChildren()
+ const pos=[6,9,12,15,18,21,24,27,31],scale=Math.max(...pos.map(j=>a.write[j]),1e-9)
+ for(let j of pos){
+  const item=document.createElement('div');item.className="meter"
+  const t=document.createElement('span');t.textContent=words[ids[j]]
+  const i=document.createElement('i'),u=document.createElement('u')
+  u.style.width=a.write[j]/scale*100+'%';i.append(u)
+  const num=document.createElement('small');num.textContent=a.write[j].toPrecision(3)
+  item.append(t,i,num);track.append(item)
+ }
+}
+options(by('donor'),[19,108,...aliases.filter(i=>![19,108].includes(i))],19)
+by('donor').add(new Option('均匀混合','flat'))
+by('donor').add(new Option('关闭纠错','base'))
+by('donor').onchange=render
+by('reset').onclick=()=>{ids=meta.prompt.slice();by('donor').value="19";refresh()}
+by('swap').onclick=()=>{[ids[15],ids[27]]=[ids[27],ids[15]];refresh()}
+by('sha').textContent=meta.sha;by('arm').textContent=meta.arm
+refresh()
+</script></body></html>

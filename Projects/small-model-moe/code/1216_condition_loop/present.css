@@ -1,0 +1,40 @@
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;print-color-adjust:exact}
+body{margin:0;background:white;font:26px/1.49 "Noto Sans CJK SC","Microsoft Yahei",sans-serif;color:#172b40;font-variant-numeric:tabular-nums}
+section{width:1600px;height:900px;position:relative;break-after:page;padding:0 58px}
+section:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:58px;right:58px;font-size:19px;color:#425a70;font-weight:500}
+header{height:61px;top:0;border-bottom:1.7px solid #c9d7df}
+header span:first-of-type{color:#00685f;font-weight:730;font-size:22px}
+footer{bottom:0;height:60px;border-top:1.7px solid #c9d7df}
+h1{position:absolute;top:73px;left:58px;right:58px;margin:0;font-size:39px;line-height:1.28;font-weight:720;letter-spacing:0}
+article{position:absolute;left:58px;top:145px;width:1484px;bottom:72px}
+article.experiment{display:grid;grid-template-columns:1090px 362px;gap:32px;align-items:center}
+.chart{width:1090px;height:676px;display:flex;align-items:center;justify-content:center}
+.chart svg{display:block;max-width:1090px;max-height:676px;width:100%;height:auto}
+aside{display:flex;flex-direction:column;align-self:center;border-left:2px solid #d7e0e4;padding:6px 0 6px 29px;gap:34px}
+.note{break-inside:avoid}
+h3{margin:0 0 9px;font-size:23px;font-weight:680;color:#006960}
+p{margin:0}
+aside .note p{font-size:25px;line-height:1.54}
+.goal{display:grid;grid-template-columns:755px 638px;gap:91px;align-items:center}
+.goal .intro{font-size:33px;margin:0 0 40px;font-weight:650;line-height:1.47}
+.goal .note{margin-top:30px}.goal .note p{font-size:26px}
+.case{background:#f2f7f8;padding:29px 34px 34px;border-top:5px solid #006960}
+.case h3{font-size:26px}
+.english{font-size:23px;line-height:1.55;margin:12px 0 18px}
+table{border-collapse:collapse;background:white;width:100%;text-align:left;font-size:23px}
+td,th{padding:8px 20px;border-bottom:1.5px solid #d5dfe6}
+th{font-size:21px;color:#405971}
+tr.old{background:#ddf2ed;color:#004e47}
+tr.new{background:#ffeddc;color:#74310d}
+.case .oldtext{margin-top:19px;color:#005e54}
+.case .newtext{margin-top:9px;color:#863913}
+.case p{font-size:24px}
+.list{display:flex;flex-direction:column;justify-content:space-around}
+.row{display:grid;grid-template-columns:112px 1fr;gap:32px;align-items:baseline;border-top:1.5px solid #d5e0e4;padding:20px 0 0}
+.row span{font-size:34px;color:#006960;font-weight:650;font-variant-numeric:tabular-nums}
+.row h2{margin:0 0 6px;font-size:30px;line-height:1.4;font-weight:690}
+.row p{color:#43596c;font-size:25px;line-height:1.48}
+.row:first-child{border:0;padding-top:0}
+.next .row h2{font-size:33px;margin-bottom:9px}

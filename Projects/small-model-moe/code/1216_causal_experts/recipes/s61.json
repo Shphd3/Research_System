@@ -1,0 +1,42 @@
+{
+  "batch": 64,
+  "source_smoke": "s60smoke",
+  "rows": 65536,
+  "seeds": [
+    2081,
+    2082,
+    2083,
+    2084,
+    2085,
+    2086,
+    2087,
+    2088
+  ],
+  "queues": [
+    [
+      "risk_all_10_aligned_fair_top_plain_bal_innov_lift_adaptive_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_onefn_nonlinear_lift_adaptive_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_onefn_average_lift_adaptive_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_lift_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_lift_event_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_exp_adaptive_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_sig_adaptive_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_innov_exp_err_0_4_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_bal_assoc_select_both_center_8_128_gridpast1",
+      "risk_all_10_aligned_fair_top_plain_raw_wider272",
+      "risk_all_10_aligned_fair_top_plain_bal_wider272",
+      "risk_all_10_aligned_fair_top_plain_aux_wider272"
+    ]
+  ],
+  "data": [
+    "corpus_thin64w81",
+    "corpus_thin64w82",
+    "corpus_thin64w83",
+    "corpus_thin64w84",
+    "corpus_thin64w85",
+    "corpus_thin64w86",
+    "corpus_thin64w87",
+    "corpus_thin64w88"
+  ],
+  "rank": 64
+}

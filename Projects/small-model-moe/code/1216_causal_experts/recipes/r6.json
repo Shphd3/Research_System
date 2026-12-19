@@ -1,0 +1,38 @@
+{
+  "batch": 32,
+  "rows": 205666,
+  "seeds": [
+    2705
+  ],
+  "queues": [
+    [
+      "dense",
+      "basis_8_learn_dense",
+      "basis_8_mix_gridpast1",
+      "basis_0_plain_past1",
+      "agree_basis_8_token_gridpast1"
+    ],
+    [
+      "basis_0_plain_dense",
+      "gridpast1",
+      "basis_8_token_gridpast1",
+      "basis_8_mix_past1",
+      "agree_basis_0_plain_gridpast1"
+    ],
+    [
+      "basis_8_token_dense",
+      "basis_0_plain_one",
+      "basis_8_learn_gridpast1",
+      "basis_8_pool_gridpast1",
+      "agree_gridpast1"
+    ],
+    [
+      "basis_8_mix_dense",
+      "one",
+      "basis_0_plain_gridpast1",
+      "join_1_pool_full_gridpast1",
+      "agree_basis_8_mix_gridpast1"
+    ]
+  ],
+  "stats": true
+}

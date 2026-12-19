@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四个特征能修复多少路由错误</title>
+<style>
+:root{--ink:#102e39;--teal:#006d60;--blue:#335aa2;--muted:#4a646b;--bg:#f4f4ee;--line:#cbd8d4;--red:#993618;--paper:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:auto;padding:26px 25px 70px}section{border-top:2px solid var(--ink);padding:17px 0 23px}
+header{padding:0 0 20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,43px);letter-spacing:-.04em;line-height:1.28;margin:4px 0 10px}h2{font-size:clamp(20px,3vw,27px);line-height:1.4}h3{font-size:17px}p{margin:.55em 0}
+strong{color:var(--teal)}.tag{font:700 13px/1.6 ui-monospace,monospace;letter-spacing:.09em;color:var(--teal)}small,summary,.small{font-size:14px;color:var(--muted)}summary{cursor:pointer}details{margin-top:13px;padding:11px 0;border-top:1px solid var(--line)}
+.flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.spread{justify-content:space-between}.panel{background:var(--paper);border:1px solid var(--line);padding:15px 18px;border-radius:7px}
+button,select{font:inherit;font-size:14px;font-weight:550;background:transparent;color:var(--ink);border:1px solid #95a8a9;border-radius:5px;padding:7px 12px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #dc9400}
+#lenses{margin:14px 0 8px}.barrow,.ticks{display:grid;grid-template-columns:154px 1fr 79px;align-items:center;gap:13px;font-size:15px}
+.barrow{margin:11px 0}.barrow b:last-child{text-align:right;font-size:17px}
+.track{height:20px;position:relative;background:#edf0ed;border-radius:2px;background-image:linear-gradient(to right,#c9d3d250 1px,transparent 1px);background-size:25%}
+.bar{height:100%;background:var(--fill);width:var(--pct);border-radius:2px}.ci{position:absolute;height:2px;background:var(--ink);top:9px;box-shadow:0 0 0 1px #ffffffe0}
+.ci:after,.ci:before{content:"";height:10px;width:2px;background:var(--ink);position:absolute;top:-4px}.ci:after{right:0}.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+#verdict{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#sample{margin:14px 0 10px}.snippet{font:500 clamp(19px,3vw,26px)/1.4 Georgia,serif;padding:12px 0 5px}.word{background:#dfeee5;color:#004c42;padding:1px 6px;border-radius:3px}
+#effects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:15px 0 19px}
+.outcome{min-width:0;border-top:1px solid var(--line);padding-top:7px}
+.number{font-size:clamp(19px,3.6vw,31px);font-weight:660;line-height:1.4}
+.gates{display:grid;grid-template-columns:148px 1fr;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px;min-width:0}
+.cell{display:block;height:13px;border:1px solid transparent;background:#e4eae8}
+.tick{font:11px/14px ui-monospace,monospace;text-align:center;color:var(--muted)}
+#matrices{display:grid;gap:10px;margin-top:10px}
+#coordinates{font-size:14px;margin:13px 0 2px;display:flex;flex-wrap:wrap;gap:5px}
+.pill{display:inline-flex;gap:9px;background:#e5f0ea;color:#005448;padding:3px 7px;border-radius:4px}
+.pill.neg{background:#f7e8dd;color:#86371c}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.red{color:var(--red)}.green{color:var(--teal)}
+td,th{text-align:right;padding:5px 7px;border-bottom:1px solid var(--line);font-size:14px}td:first-child,th:first-child{text-align:left}table{width:100%;border-collapse:collapse}
+@media(max-width:610px){
+main{padding:15px 12px 40px}.panel{padding:12px 10px}body{font-size:15px}
+.barrow,.ticks{grid-template-columns:95px 1fr 56px;gap:6px;font-size:13px}.barrow b:last-child{font-size:14px}
+.flex{gap:6px}button,select{font-size:13px;padding:7px}.grid{gap:1px}.gates{grid-template-columns:1fr;gap:3px}.cell{height:11px}.tick{font-size:10px;text-align:left}
+#effects{gap:7px}.outcome small{font-size:12px}td,th{padding:5px 2px;font-size:12px}h3{font-size:15px}
+}
+@media print{main{padding:0}body{background:white}section{break-inside:avoid}section+section{break-before:page}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="tag">12.13　/　A8　　DCLM · G32 · L4</div>
+<h1>四个特征能修复多少路由错误</h1>
+<p>在同一位置，用另一篇末词相同的文章替换路由。再换回几个坐标，观察下一个词的损失能恢复多少。<strong>SAE 比旋转后的同一个字典更集中，直接用路由器学出的方向恢复得更多。</strong></p></header>
+<section id="overview"><div class="flex spread"><h2>01　找回损失的比例</h2><span id="base" class="small"></span></div>
+<div id="lenses" class="flex spread"><div id="subset" class="flex" role="group" aria-label="选择位置"><button data-g="first">低频首现 · 10,180</button><button data-g="all">全部匹配 · 57,113</button></div>
+<div id="count" class="flex" role="group" aria-label="可更换的坐标数"><button data-k="1">1 个坐标</button><button data-k="4">4 个坐标</button></div></div>
+<div class="panel"><div class="ticks"><div></div><div class="axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></div>
+<div id="bars"></div><p id="verdict" aria-live="polite"></p></div>
+<p class="small">100% 表示平均损失回到正确路由的水平。细线表示固定供体后，按接收文段成对重抽 2,000 次的 95% 区间。两个字典的旋转版本保留完整重构。深蓝为路由器自身的方向，绿色为 SAE。</p>
+<details><summary>查看损失、配对比较与计算方法</summary>
+<table><thead><tr><th>坐标来源</th><th>损失</th><th>恢复率</th><th>95% 区间</th></tr></thead><tbody id="table"></tbody></table>
+<p id="delta"></p>
+<p>恢复比例等于（供体损失 − 修复后损失）除以（供体损失 − 原损失）。分子和分母分别在选中位置上求均值。每次只改一个系数到接收文档的值，每种基底都在自己的全部坐标中挑能让路由分数最接近原值的坐标。不看下一词答案，也不重复选择。SVD 使用按每组居中后的路由矩阵右奇异向量，选择随样本而变。PCA 用训练片段估计。</p>
+<p>门集合与权重由修改后的组内分数重新计算，偏置只影响选择。各个修复方案都从 FP32 供体分数开始。原门在 TF32 下计算。改用两端都重新投影到 FP32 的分母，四坐标恢复率最多变 0.011 个百分点。</p></details>
+</section>
+<section><div class="flex spread"><h2>02　逐句看路由与下一词</h2><div class="flex" id="example"><button data-e="0">例 1 · happening</button><button data-e="1">例 2 · Econom</button></div></div>
+<p>以下两例按结果方向和可读性事后挑选，用来理解过程。上图的统计覆盖全部入选位置。</p>
+<div class="panel" id="sample">
+<div class="flex spread"><div class="tag">原文末尾 → 真实下一词元</div><select id="method" aria-label="更换的坐标"><option value="sae614">SAE 61 · 四坐标</option><option value="sae611">SAE 61 · 单坐标</option><option value="sae624">SAE 62 · 四坐标</option><option value="rot614">旋转 61 · 四坐标</option><option value="svd4">路由 SVD · 四坐标</option><option value="pca4">训练 PCA · 四坐标</option><option value="axis4">原始坐标 · 四坐标</option><option value="sae61full">SAE 61 · 全部坐标</option></select></div>
+<div class="snippet" id="prompt"></div><div class="small" id="source"></div>
+<div id="effects"></div>
+<div class="flex spread"><h3>每列一组专家，四行选两行</h3><small>颜色越深，权重越大</small></div>
+<div id="matrices"></div>
+<p id="reaction" aria-live="polite"></p><div id="coordinates"></div><p id="desc" class="small"></p></div>
+<details><summary>模型、词元与复现范围</summary>
+<p>F2 英文语言模型，种子 2751。第 4 层 FFN 前归一化向量 256 维，专家按 32 组独立四选二。每层选中 64 个小专家。冻结模型后在相同位点训练两枚 TopK SAE，种子 61 和 62，字典宽 2,048，每次保留 32 个正激活。训练来自 DCLM 的 2,097,152 个隐状态，3 轮。</p>
+<p>留出英文有 8,192 个接收文段，每段 256 个目标。每隔 16 个位置取一次，只保留能在其他文档同位置找到相同末词的点。低频指训练频数排序中累计 80% 之后的词元，首现指该词元此前未在当前窗口出现。这里不能直接推广到所有英文位置。SAE 可选的坐标比原始、PCA 与 SVD 多。对应矩阵的复用能力与特征本身是否具有单一语义，需要分别检验。</p>
+<p>此处已知原路由，只用作诊断。供体仍可能被复用，区间不含重训模型或更换供体的不确定性。每个位置都单独前向，前文和总文档保持不变。模型检查点 SHA‑256</p><p class="mono" id="sha"></p></details>
+</section></main>
+<script type="application/json" id="data">%%DATA%%</script><script>
+const d=JSON.parse(document.querySelector('#data').textContent),$=s=>document.querySelector(s)
+const colors=['#31589a','#007565','#007565','#72898d','#72898d','#a78c74','#a78c74']
+const titles=['路由 SVD','SAE 61','SAE 62','训练 PCA','原始坐标','旋转 61','旋转 62'], stems=['svd','sae61','sae62','pca','axis','rot61','rot62']
+const pc=(r,t=1)=>(100*r).toFixed(t)+'%',fmt=(x,k=4)=>x.toFixed(k)
+let g='first',k=4,example=0
+const btn=(selector,val)=>document.querySelectorAll(selector+' button').forEach(b=>b.setAttribute('aria-pressed',Object.values(b.dataset)[0]===String(val)))
+function plot(){
+ btn('#subset',g);btn('#count',k)
+ const z=s=>d.summary.find(v=>v.group===g&&v.method===s)
+ $('#base').textContent='平均损失　'+fmt(z('recipient').nll)+' → '+fmt(z('donor').nll)+' nat'
+ const a=stems.map(s=>z(s+k))
+ $('#bars').innerHTML=a.map((v,i)=>'<div class="barrow"><span>'+titles[i]+'</span><div class="track"><div class="bar" style="--pct:'+pc(v.recovered,4)+';--fill:'+colors[i]+'"></div><div class="ci" style="left:'+pc(v.lo,4)+';width:'+pc(v.hi-v.lo,5)+'"></div></div><b>'+pc(v.recovered)+'</b></div>').join('')
+ $('#table').innerHTML=a.map((v,i)=>'<tr><td>'+titles[i]+'</td><td>'+fmt(v.nll,5)+'</td><td>'+pc(v.recovered,2)+'</td><td>'+pc(v.lo)+' – '+pc(v.hi)+'</td></tr>').join('')
+ const pair=(m,ref)=>d.pairs.find(v=>v.group===g&&v.method===m+k&&v.vs===ref+k)
+ const classify=m=>{const p=pair(m,'pca');return p.hi<0?'恢复得比 PCA 多':p.lo>0?'恢复得比 PCA 少':'与 PCA 的配对差未排除零'}
+ const note=classify('sae61')===classify('sae62')?'两个 SAE 都'+classify('sae61')+'。':'SAE 61 '+classify('sae61')+'。SAE 62 '+classify('sae62')+'。'
+ $('#verdict').innerHTML='<strong>'+k+' 个坐标</strong>　路由 SVD 恢复 '+pc(a[0].recovered)+'，两个 SAE 分别恢复 '+pc(a[1].recovered)+' 和 '+pc(a[2].recovered)+'。'+note
+ $('#delta').textContent=['sae61','sae62'].map((m,i)=>'SAE '+(61+i)+' 减去 PCA 的损失差为 '+fmt(pair(m,'pca').delta,5)+' ['+fmt(pair(m,'pca').lo,5)+', '+fmt(pair(m,'pca').hi,5)+']').join('。')+'。差为负表示 SAE 更好。'
+}
+function redraw(){
+ btn('#example',example)
+ const e=d.examples[example],method=$('#method').value,score=key=>e.scores.find(q=>q.key===key),keys=['recipient','donor',method],names=['原路由','供体路由','换回坐标后']
+ $('#prompt').innerHTML=e.prefix+' → <span class="word">'+e.answer_text+'</span>'
+ $('#source').textContent='供体末尾为 “'+e.other+'”。两段话在位置 '+e.position+' 都以 “'+e.source_text.trim()+'” 结束。'+(example===1?'Econom 是 Economic 的首个词元。':'')
+ const a=score(method),b=score('donor'),col=a.p_true>b.p_true?'green':'red'
+ $('#effects').innerHTML=keys.map((key,i)=>'<div class="outcome"><small>'+names[i]+'</small><div class="number '+(i===2?col:'')+'">'+pc(score(key).p_true,2)+'</div><small>损失 '+fmt(score(key).loss,3)+'</small></div>').join('')
+ const labels=Array.from({length:32},(_,i)=>'<span class="tick">'+(i===0||i%4===3?i+1:'')+'</span>').join('')
+ const grid=key=>Array.from({length:4},(_,j)=>e.gates[key].map((row,i)=>{
+ let v=row[j],changed=(e.gates.recipient[i][j]>0)!=(v>0)
+ return '<span class="cell" title="组 '+(i+1)+' / 专家 '+(j+1)+' · '+v.toFixed(4)+'" style="'+(v>0?'background:rgba(0,103,92,'+(.19+.81*v)+');':'')+(changed?'border-color:#c94d1b;':'')+'"></span>'}).join('')).join('')
+ $('#matrices').innerHTML='<div class="gates"><div></div><div class="grid">'+labels+'</div></div>'+keys.map((key,i)=>'<div class="gates"><div>'+names[i]+' <small>'+score(key).overlap+'/64</small></div><div class="grid">'+grid(key)+'</div></div>').join('')
+ $('#reaction').innerHTML='橙框为与原路由入选情况不同的专家。和原路由重合的专家从 '+b.overlap+' 个变到 '+a.overlap+' 个。下一词概率<span class="'+col+'">'+(a.p_true>b.p_true?'提高 ':'降低 ')+fmt(100*Math.abs(a.p_true-b.p_true),2)+' 个百分点</span>。'
+ const n=method==='sae614'?4:method==='sae611'?1:0
+ $('#coordinates').innerHTML=e.features.slice(0,n).map((x,j)=>'<span class="pill '+(e.coefficients[j]<0?'neg':'')+'">#'+x+' <b>'+(e.coefficients[j]>=0?'+':'')+fmt(e.coefficients[j],3)+'</b></span>').join('')
+ $('#desc').textContent=(n?'以上为字典编号和换回时的系数变化。':'')+'原文编号 '+e.receiver+'，供体编号 '+e.donor+'，匹配行 '+e.row+'。编号从零开始。'
+}
+document.querySelectorAll('[data-g]').forEach(v=>v.onclick=()=>{g=v.dataset.g;plot()})
+document.querySelectorAll('[data-k]').forEach(v=>v.onclick=()=>{k=+v.dataset.k;plot()})
+document.querySelectorAll('[data-e]').forEach(v=>v.onclick=()=>{example=+v.dataset.e;redraw()})
+$('#method').onchange=redraw;$('#sha').textContent=d.sources.weights
+plot();redraw()
+</script></body></html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouro-1.4B · 四轮注意力截断</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152945;background:#f6f7f9;font:16px/1.64 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:42px 28px 72px}h1{font-size:clamp(25px,4.3vw,39px);line-height:1.3;letter-spacing:-.02em;margin:10px 0}h2{font-size:23px;line-height:1.35;margin:6px 0 10px}h3{font-size:17px;margin:0 0 9px}
+p{margin:9px 0}small,.hint{color:#4d5f74;font-size:14px}.label{color:#006458;font-size:13px;font-weight:700;letter-spacing:.09em}.lead{font-size:19px;font-weight:650;max-width:950px}
+section{background:white;padding:24px 26px;border-radius:14px;margin-top:22px;border:1px solid #dce3eb}
+.row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:11px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}button,select{font:inherit;border:1px solid #cfdae3;border-radius:7px;color:#17365b;background:white;min-height:36px;padding:3px 11px;cursor:pointer}
+button:hover,select:hover{border-color:#0d6e66}button:focus-visible,select:focus-visible{outline:3px solid #d98412;outline-offset:2px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px}td,th{text-align:center;padding:6px 0;border-bottom:1px solid #e3e8ef}th{font-size:14px;background:#f5f8fb}
+.summary th:first-child{width:13%}td button{width:100%;height:100%;border:0;min-height:32px;border-radius:4px;font-variant-numeric:tabular-nums;font-weight:600;padding:3px 0}
+.map{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin-bottom:10px;align-items:center;text-align:center}.map span{font-size:13px;color:#5a6778}.map button{border-radius:4px;font-size:14px;min-height:33px;padding:3px 0;border:0;font-weight:600}
+.selected{outline:3px solid #e99b24;outline-offset:-2px}.note{border-left:3px solid #d48c28;background:#fff8ec;padding:10px 15px;margin-top:14px}
+#plot{display:block;width:100%;max-width:740px;margin:auto}.info{background:#f2f6fa;padding:12px 15px;margin:14px 0;border-radius:8px}a{color:#126059}
+summary{font-weight:600;cursor:pointer}details{margin:12px 0}#more td,#more th{font-size:14px;padding:4px 0}
+@media(max-width:780px){main{padding:22px 10px}section{padding:16px 12px}.two{grid-template-columns:1fr;gap:18px}h2{font-size:20px}.lead{font-size:17px}.map{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.map button{font-size:13px}.hint{font-size:13px}.controls{font-size:14px}td button{font-size:14px}.controls label{white-space:nowrap}}
+</style>
+<main>
+<header><div class="label">OURO-1.4B　/　24 层 × 4 轮　/　冻结权重</div>
+<h1>每一轮要保留多少个注意力方向？</h1>
+<p class="lead">@TITLE@</p>
+<p>同一套权重重复用四次。一次只改变其中一轮，继续算到第四轮结束，再看预测下一个词元的损失增加多少。</p>
+</header>
+<section>
+<div class="row"><h2>一轮的 24 层同时截断，能保住预测吗？</h2><button id="reset">恢复初始设置</button></div>
+<div class="controls"><label>允许平均增损 <select id="tol"><option>0.005</option><option selected>0.010</option><option>0.020</option></select> nat / 词元</label></div>
+<p class="hint">每格是各层统一保留的秩，原始为 2048。数值越小，允许丢掉的方向越多。选中表格数字可查看临界点。A、B 各有 16 篇不同文档，各计 2,048 次预测。</p>
+<div class="two">
+<div><h3>A 组　原始损失 @ABASE@</h3><table class="summary"><thead><tr><th></th><th>轮 1</th><th>轮 2</th><th>轮 3</th><th>轮 4</th></tr></thead><tbody id="A">@AROWS@</tbody></table></div>
+<div><h3>B 组　原始损失 @BBASE@</h3><table class="summary"><thead><tr><th></th><th>轮 1</th><th>轮 2</th><th>轮 3</th><th>轮 4</th></tr></thead><tbody id="B">@BROWS@</tbody></table></div>
+</div>
+<p class="hint">Q 表示查询，K 是供查询匹配的键，V 是被读取的内容，O 将多个头的结果写回。每次只截断一种投影。若低至 16 仍过线，写成 ≤16。若为 2048，则只有保留原矩阵才能满足这套过线规则。</p>
+<h3 style="margin-top:20px">每次单动一层都过线，能保证一起改也过线吗？</h3>
+<p>只看 A 组第四轮 K，每层保留 512 个方向。逐个改时，24 层全部过线。一起改时，增损约为允许值的三倍。</p>
+<div id="joint" aria-label="同样保留512，单层最大增损和整轮增损的比较">@BARS@</div>
+<p class="hint">这里固定门槛为 0.010。两根条用同一个刻度。竖线是过线标准，单位为 nat / 词元。</p>
+<div class="note"><b>再把保留秩降到 16，观察一次调用和整轮的差别</b>
+<p>固定 A 组。只改第 12 层，增损 @ONE@。24 层一起改，增损 @ALL@。按 0.010 的标准，24 层中有 @COUNT@ 层单独改动可以过线。联合截断时，每层接收的输入也随前面各层的截断而改变。</p>
+<div class="controls"><button onclick="example(12)">只动第 12 层</button><button onclick="example(0)">24 层同时动</button></div></div>
+<noscript>静态表使用 0.010 nat 口径。开启浏览器脚本可以逐层查表。</noscript>
+</section>
+<section>
+<h2>只动一层，哪几层对截断最敏感？</h2>
+<p>按 0.010 的标准，第四轮有 23 层的 K 比 V 用更低的秩就能过线。第 3 层顺序相反。它的 K 过线秩是 512，V 是 256，两者区间重叠。</p>
+<div class="controls"><label>观察量 <select id="kind"><option value="rank">功能 · 达标所需秩</option><option value="erank">表征 · 激活有效秩</option><option value="cosine">表征 · 与上一轮余弦</option></select></label>
+<label>投影 <select id="block"><option>K</option><option>V</option><option>Q</option><option>O</option></select></label></div>
+<p class="hint" id="guide"></p>
+<div id="heat"></div>
+<p class="hint">横向看层号，纵向看同一层的四次调用。点任一格可回查该位置的功能测试。深色表示该观察量较大。不同观察量用不同标尺。</p>
+</section>
+<section id="detail">
+<h2 id="selection">查一个截断位置</h2>
+<div class="controls"><label>范围 <select id="layer"><option value="0">整轮</option></select></label>
+<label>轮次 <select id="loop"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<label>样本 <select id="panel"><option>A</option><option>B</option></select></label></div>
+<div class="info" id="metric"></div>
+<div id="box"></div><div id="read"></div>
+<details><summary>查看所有秩和配对增损</summary><table id="more"></table></details>
+</section>
+<section>
+<h2>同一个 K，为什么会有三种维数？</h2>
+<p>以 24 层平均来看，K 的激活有效秩从首轮 143.8 降到第四轮 131.2，整轮截断的达标秩却从 512 升到 1024。一个量描述输出怎么分布，另一个量描述改动权重会造成多大损伤。</p>
+<p><b>权重谱。</b> 每层只有一份 2048 × 2048 的 K 权重。按奇异值平方占比计算有效秩。四轮共享，算一次就够了。</p>
+<p><b>表征。</b> 每一轮输入不同，投影输出也会变。读取完成线性投影、尚未施加位置旋转的 K，以及加权读取前的 V。先减均值，计算协方差。特征值占比为 p 时，有效秩为 exp(−∑p log p)。它描述变化有多分散。</p>
+<p><b>功能。</b> 将权重分解，保留最大的 k 个奇异值及其左右方向。每层各用自己的分解。只在选定轮次临时替换，原生掩码、位置编码、残差和轮末归一化不变。比较相同预测位置的最终交叉熵。若某档以及所有更高实测档都过线，就取其中最小的那一档。</p>
+<div class="note">单层表只测单独截断，整轮表直接测联合截断。可截断不保证能复用旧 K、V，也不能据此计算训练加速或长尾收益。</div>
+<details><summary>样本、数值误差与复核方式</summary>
+<p>DCLM 本项目留出分片 heldout_global10_local9_00000。取前 32 个满足长度的不同词元前缀，按顺序各分 16 篇。每篇用 Ouro 原生分词器取前 129 个词元，预测后 128 个。未核实 Ouro 预训练是否见过这些文本。只看本切片。</p>
+<p>权重来源 <a href="https://huggingface.co/ByteDance/Ouro-1.4B/tree/574fa66cb8bf5abdc979642d01cf2b79b16bfab1">ByteDance/Ouro-1.4B</a>，SHA-256 前 16 位为 @HASH@。使用双精度分解，再按 BF16 计算。全秩直接保留原权重。未截断和两种截断均核对原生前向。</p>
+<p>过线秩的每个区间来自组内 16 篇文档有放回地配对抽样 2,000 次。各档共用同一次抽样。区间是过线秩的 2.5% 和 97.5% 分位。它反映切片内的波动，未校正多重比较。跨轮余弦是同一篇、同一位置两次线性输出间的余弦，再平均。</p></details>
+</section></main>
+<script>
+const data=@DATA@;
+const $=id=>document.getElementById(id);
+const pick=id=>$(id).value;
+const num=x=>x===null?'—':Number(x).toFixed(5);
+const label=x=>x===16?'≤16':String(x);
+for(let i=1;i<=24;i++)$('layer').add(new Option('第 '+i+' 层',i));
+function example(i){
+  $('tol').value='0.010';$('kind').value='rank';selectCell('A',4,i,'K');
+}
+function selectCell(p,t,i,b){
+  if('QO'.includes(b))$('kind').value='rank';
+  $('panel').value=p;$('loop').value=t;$('layer').value=i;$('block').value=b;
+  draw();$('detail').scrollIntoView({block:'start'});
+}
+function tile(t,i,b,p,s,q,current){
+  let val=Math.min(1,Math.max(0,q)), rgb=[234,244,249].map((v,i)=>Math.round(v+([15,67,111][i]-v)*val));
+  let desc=p+' 组 第 '+t+' 轮 '+(i?'第 '+i+' 层':'整轮')+' '+b+' '+s;
+  return '<button title="'+desc+'" aria-label="'+desc+'" class="'+(current?'selected':'')+'" style="background:rgb('+rgb.join(',')+');color:'+(val>.59?'white':'#102642')+'" onclick="selectCell(\''+p+'\','+t+','+i+',\''+b+'\')">'+s+'</button>';
+}
+function draw(){
+ const kind=pick('kind'),tol=+pick('tol'),isRank=kind==='rank';
+ for(const opt of $('block').options)opt.disabled=!isRank&&'QO'.includes(opt.value);
+ if(!isRank&&'QO'.includes(pick('block')))$('block').value='K';
+ const i=+pick('layer'), t=+pick('loop'), b=pick('block');
+ if(i)$('panel').value='A';
+ $('panel').disabled=!!i;const p=pick('panel');
+ const all=data.rows.filter(r=>r.tolerance===tol);
+ for(const P of 'AB'){
+  let html='';
+  for(const B of 'QKVO'){
+    html+='<tr><th>'+B+'</th>';
+    for(let T=1;T<=4;T++){
+      let r=all.find(r=>!r.layer&&r.panel===P&&r.block===B&&r.loop===T);
+      html+='<td>'+tile(T,0,B,P,label(r.stable),r.stable/2048,!i&&b===B&&t===T&&p===P)+'</td>';
+    }
+    html+='</tr>';
+  }
+  $(P).innerHTML=html;
+ }
+ let guide={rank:'A 组，单独截断这一层的 '+b+'。色阶为 0 到 2048。',erank:'A、B 合计 4,096 个位置。有效秩越大，变化越分散。色阶上限取 K、V 合并后的最大值。',cosine:'A、B 合计 4,096 个位置。比较同一层与上一轮的原始输出。第一轮没有上轮。色阶为 −1 到 1。'};
+ $('guide').textContent=guide[kind];
+ let html='',n=innerWidth>780?12:6,top=Math.max(...data.kv.map(r=>r.erank));
+ for(let from=1;from<=24;from+=n){
+  html+='<div class="map"><span>层</span>';
+  for(let j=from;j<from+n;j++)html+='<span>'+j+'</span>';
+  for(let T=1;T<=4;T++){
+   html+='<span>轮 '+T+'</span>';
+   for(let j=from;j<from+n;j++){
+    let r=(isRank?all:data.kv).find(x=>x.block===b&&x.layer===j&&x.loop===T);
+    let v=isRank?r.stable:r[kind];
+    if(v===null){html+='<span>—</span>';continue}
+    let text=isRank?label(v):v.toFixed(kind==='erank'?0:2);
+    html+=tile(T,j,b,'A',text,isRank?v/2048:kind==='erank'?v/top:(v+1)/2,i===j&&t===T);
+   }
+  }
+  html+='</div>';
+ }
+ $('heat').innerHTML=html;
+ const match=r=>r.block===b&&r.loop===t&&r.layer===i&&r.panel===p;
+ let r=all.find(match), pts=data.curves.filter(match);
+ $('selection').textContent=p+' 组 · 第 '+t+' 轮 · '+(i?'第 '+i+' 层':'整轮 24 层')+' · '+b;
+ let details='<b>达标秩 '+label(r.stable)+'</b>　配对重抽 95% 区间 ['+label(r.lo)+'，'+label(r.hi)+']。';
+ if(r.lower_tested)details+='<br>保留 '+r.lower_tested+' 个方向时增损 '+num(r.lower_delta)+'。';
+ details+='保留 '+r.stable+' 个方向时增损 '+num(r.delta)+' nat / 词元。';
+ if(r.smallest!==r.stable)details+='最低过线档为 '+r.smallest+'，但更高档又超标。';
+ if(i){
+  const w=data.weights.find(s=>s.block===b&&s.layer===i),z=data.kv.find(s=>s.block===b&&s.layer===i&&s.loop===t);
+  details+='<br>该层权重有效秩 '+w.erank.toFixed(1)+'。';
+  if(z)details+='该轮激活有效秩 '+z.erank.toFixed(1)+'，覆盖 90% 方差需 '+z.k90+' 个方向。'+(z.cosine===null?'':'与上一轮平均余弦 '+z.cosine.toFixed(3)+'。');
+ }
+ $('metric').innerHTML=details;
+ let W=Math.min(716,Math.max(290,$('box').clientWidth-6)),H=220,L=53,R=W-17;
+ const x=k=>L+(R-L)*k/2048;
+ const y=d=>172-(Math.max(-.01,Math.min(d,.04))+.01)*2700;
+ let svg='<svg role="img" aria-label="各实测秩的平均增损" viewBox="0 0 '+W+' '+H+'" id="plot">';
+ for(let d of [-.01,0,.01,.02,.03,.04]){
+   svg+='<path d="M'+L+' '+y(d)+'H'+R+'" stroke="#dae2ea"/><text x="'+(L-5)+'" y="'+(y(d)+4)+'" fill="#47596c" text-anchor="end" font-size="12">'+d.toFixed(2)+'</text>';
+ }
+ for(let k of [0,512,1024,1536,2048])svg+='<text x="'+x(k)+'" y="193" fill="#47596c" font-size="12" text-anchor="middle">'+k+'</text>';
+ svg+='<text x="4" y="16" font-size="13" fill="#394d66">平均增损 (nat / 词元)</text><text x="'+((L+R)/2)+'" y="216" font-size="13" fill="#394d66" text-anchor="middle">保留秩</text>';
+ svg+='<path d="M'+L+' '+y(tol)+'H'+R+'" stroke="#a96100" stroke-width="2.5" stroke-dasharray="6 4"/>';
+ for(let a of pts){
+   const X=x(a.rank),Y=y(a.delta),C=a.delta>tol?'#af5808':'#0a497a';
+   let dy=a.delta>.04?1:a.delta<-.01?-1:0;
+   svg+='<g fill="'+C+'"><title>秩 '+a.rank+'，增损 '+num(a.delta)+'</title>'+(dy?'<path d="M'+X+' '+(Y-dy*5)+'l-4 '+(dy*8)+'h8Z"/>':'<circle cx="'+X+'" cy="'+Y+'" r="4"/>')+'</g>';
+ }
+ $('box').innerHTML=svg+'</svg>';
+ $('read').innerHTML='<p class="hint">虚线是当前门槛。每个点是一档实测值。三角形标出超出纵轴的点，完整数值见下表。标准误按 16 篇独立文档估计。</p>';
+ $('more').innerHTML='<tr><th>保留秩</th><th>平均增损</th><th>标准误</th><th>过线</th></tr>'+pts.map(a=>'<tr><td>'+a.rank+'</td><td>'+num(a.delta)+'</td><td>'+num(a.se)+'</td><td>'+(a.delta<=tol?'是':'否')+'</td></tr>').join('');
+}
+for(const el of document.querySelectorAll('select'))el.onchange=draw;
+$('reset').onclick=()=>{for (const [id,value] of Object.entries({tol:'0.010',kind:'rank',loop:'4',layer:'0',panel:'A',block:'K'}))$(id).value=value; draw()};
+window.addEventListener('resize',draw);
+draw();
+</script></html>

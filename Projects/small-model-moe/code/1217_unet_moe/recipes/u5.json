@@ -1,0 +1,161 @@
+{
+  "worlds": [
+    82400
+  ],
+  "doses": [
+    "H",
+    "L"
+  ],
+  "models": [
+    {
+      "label": "agree_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1
+    },
+    {
+      "label": "agree_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1
+    },
+    {
+      "label": "multi_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 4
+    },
+    {
+      "label": "multi_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 4
+    },
+    {
+      "label": "uncopied_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free"
+    },
+    {
+      "label": "uncopied_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_init": "free"
+    },
+    {
+      "label": "none_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "address": "none",
+      "match_init": "free"
+    },
+    {
+      "label": "none_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "address": "none",
+      "match_init": "free"
+    },
+    {
+      "label": "match48_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_width": 48
+    },
+    {
+      "label": "match48_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_width": 48
+    },
+    {
+      "label": "match144_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_width": 144
+    },
+    {
+      "label": "match144_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "qk",
+      "rule": "sphere",
+      "balance": "aux",
+      "read_heads": 1,
+      "match_width": 144
+    },
+    {
+      "label": "plain_nested",
+      "engine": "ranked",
+      "route": "nested",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1
+    },
+    {
+      "label": "plain_flat",
+      "engine": "ranked",
+      "route": "flat",
+      "carrier": "lexical",
+      "site": "after",
+      "rule": "soft",
+      "balance": "aux",
+      "read_heads": 1
+    }
+  ]
+}
