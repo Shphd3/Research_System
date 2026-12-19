@@ -46,7 +46,7 @@ The body must explain operations and why the comparison matters; a terminology
 appendix alone does not satisfy it. Recheck experiment-specific interfaces and
 scales instead of borrowing a familiar definition from another experiment.
 
-Lead with the answer. Use short, direct sentences. Define unfamiliar objects before using their symbols. Walk through the same concrete example before and after a change. When a visual helps explain the mechanism, show the effect in an inline SVG and tell the reader what to compare. Follow the [concept diagram guidance](../../../docs/report_writing.md#concept-diagrams) for subject, labels and evidence. Match depth to the question. [Shared sentence guidance](../research-writing/SKILL.md#clear-sentences)
+Lead with the answer and the question it resolves. Walk through one concrete example before notation. For a complex model, a derivation or a measured comparison that needs a plot, apply [visual-research-explanation](../visual-research-explanation/SKILL.md). It owns the visual and the offline companion for complex explanations. [Shared sentence guidance](../research-writing/SKILL.md#clear-sentences)
 
 ## Output and completion
 

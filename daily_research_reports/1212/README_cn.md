@@ -1,5 +1,9 @@
 # 逐层表征、句内相似度与事实读取
 
+**[交互带读 · 位置找对了，为什么还会答错？](attention_readout/index.html)**　从 Alice 的外套换柜开始，跟着一个注意力头读完这道题。把算例里的新位置数从 0 调到 3，再切换实测问法。网页可单独离线打开。[预览](attention_readout/preview.png)
+
+读图可以单独打开[原故事](attention_readout/jacket-4.svg)、[换柜后](attention_readout/jacket-6.svg)、[注意力结构](attention_readout/attention.svg)、[加权和算例](attention_readout/weights-example.svg)、[问物品名](attention_readout/outcomes-name.svg)和[问用途](attention_readout/outcomes-use.svg)。[数据复核](attention_readout/evidence.py)从已保存的前向输出重算交叉计数，[生成脚本](attention_readout/build.cjs)使用同一份数据绘图与排版。这里演示如何解释已有结果，没有新增模型实验。
+
 **[12 页研究报告](2026-12-12_句内相似性与具体事实读取.pdf)** · [原始 ZIP](1212_表征分析_组会与实验交接.zip) · [会话续接](../../.research/memory/conversations/1212-表征分析-冻结语言模型的逐层表征与句内-kv-合并/continuation.md)
 
 在冻结的 Qwen3-0.6B-Base 上，区分“两个位置的内容看起来很像”和“只留一份还能否答对细节”。这次测量止于前者和原模型能否追踪事实。图中曲线和热图都来自本地实测。图 1 用实测分数解释注意力，图 9 是检验逻辑的数学例子。

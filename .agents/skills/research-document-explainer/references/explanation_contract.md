@@ -36,19 +36,7 @@ the same caveats. A useful next prediction can guide learning without a quiz or
 another document. Do not invent the user's beliefs or require them to answer
 before providing the requested explanation.
 
-Build each explanation layer in this order:
-
-```text
-what it is
--> why it is needed
--> one concrete example when useful
--> how it works
--> what the source or evidence supports
--> what it does not support
--> what it changes for the current research decision
-```
-
-Use short sentences with one main relation each. Put purpose before implementation. Start with a concrete example. When an analogy helps, say where the mapping holds. Match depth to the reader's request. Keep the assumptions, evidence status and scope needed to understand the claim. [Shared sentence guidance](../../research-writing/SKILL.md#clear-sentences)
+Use the [guided conversation style](../../research-writing/SKILL.md#guided-research-conversation). Explain why the operation matters before its implementation. Preserve the assumptions, status and scope of the source.
 
 ## Progressive Output
 
@@ -102,11 +90,10 @@ Define unfamiliar terms at the point where the reader needs them.
 
 For a formula:
 
-1. say in words what quantity or relation it represents;
-2. define every symbol and its type or unit;
-3. explain the operation from inside outward;
-4. give one tiny concrete or limiting example when it helps;
-5. state the exact claim and the nearest tempting overclaim.
+1. Say what the quantity measures. For a derivation, work the smallest concrete case that preserves the disputed relation.
+2. Generalize the same calculation. Define each symbol and its type or unit at first use.
+3. Explain the decisive operation and the conditions it needs.
+4. State the exact claim and the nearest tempting overclaim.
 
 Use an analogy only when it preserves the relevant structure. State where the
 analogy stops matching. Prefer a direct concrete example when an analogy would

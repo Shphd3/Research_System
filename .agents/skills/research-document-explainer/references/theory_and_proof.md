@@ -71,4 +71,4 @@ what empirical or architectural claim would still remain unproved
 
 If a requested theorem is likely false, give the smallest counterexample or
 weaker correct statement before proposing more machinery. Route broad theory
-critique or literature positioning beyond the named document to `scholar-mode`.
+critique or literature positioning beyond the named document to `modeling-and-literature`.

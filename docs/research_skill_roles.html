@@ -156,10 +156,11 @@
         <section class="module" aria-labelledby="questions">
           <h3 id="questions">研究问题与推理</h3>
           <dl>
-            <div class="role"><dt><a href="../.agents/skills/research-progress-core/SKILL.md">research-progress-core</a></dt><dd>推进在办问题。提出竞争解释和一个能区分它们的比较，例如检验路由能否改善长尾预测。执行时由 Agent 维护问题的 Anchor 和日期日志。</dd></div>
-            <div class="role"><dt><a href="../.agents/skills/scholar-mode/SKILL.md">scholar-mode</a></dt><dd>比较外部理论、方法或论文。指出关键假设、反例，以及什么证据会改变判断。</dd></div>
-            <div class="role"><dt><a href="../.agents/skills/research-reasoning-auditor/SKILL.md">research-reasoning-auditor</a></dt><dd>审查一条指定推论。例如从“特征共现”推出“适合合学”，找出其中缺的推导或测量。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-progress-core/SKILL.md">research-progress-core</a></dt><dd>检验我们各自的假设。例如路由收益来自首见词预测，还是重复词复制？找出能区分两者的对照。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/modeling-and-literature/SKILL.md">modeling-and-literature</a></dt><dd>科研建模与文献分析。从直觉推出可检验的预测，针对关键假设查原始论文，说明哪一步判断需要修正。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/research-reasoning-auditor/SKILL.md">research-reasoning-auditor</a></dt><dd>审查具体推断，独立复核关键判断。例如只改末层 RoPE，首见词收益还在吗？</dd></div>
             <div class="role"><dt><a href="../.agents/skills/research-document-explainer/SKILL.md">research-document-explainer</a></dt><dd>读懂已有材料。用具体例子说明一段结果、一条公式或一个指标是怎样得到的。</dd></div>
+            <div class="role"><dt><a href="../.agents/skills/visual-research-explanation/SKILL.md">visual-research-explanation</a></dt><dd>用 <a href="../.agents/skills/visual-research-explanation/references/paperdraw.md">PaperDraw</a> 画适合屏幕阅读的英文科研图，用中文带读模型结构、推导和实测对照。复杂问题附离线 HTML。<a href="../daily_research_reports/1212/attention_readout/index.html">试读外套换柜的例子</a></dd></div>
           </dl>
         </section>
         <section class="module" aria-labelledby="experiments">
@@ -237,7 +238,7 @@
       <p class="links"><a href="../.agents/skills/research-communication/references/story.md">阶段更新</a><a href="../.agents/skills/research-communication/references/meeting.md">组会稿</a><a href="../.agents/skills/research-communication/references/final_report.md">最终报告</a><a href="../.agents/skills/research-communication/references/handoff.md">交接</a><a href="iteration_protocol.md">回查 Anchor 和实验日志</a></p>
     </section>
   </main>
-  <footer><div class="wrap"><span>更新日期　2026 年 12 月 1 日</span><a href="skills.md">项目技能索引</a><a href="../AGENTS.md">项目约定</a></div></footer>
+  <footer><div class="wrap"><span>更新日期　2026 年 12 月 12 日</span><a href="skills.md">项目技能索引</a><a href="../AGENTS.md">项目约定</a></div></footer>
   <script>
     const search = document.getElementById("search");
     const searchbar = document.getElementById("searchbar");

@@ -23,8 +23,8 @@ class MethodContractTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
         required = {
             'research-progress-core', 'research-document-explainer',
-            'research-reasoning-auditor', 'scholar-mode',
-            'research-writing', 'research-communication',
+            'research-reasoning-auditor', 'modeling-and-literature',
+            'research-writing', 'research-communication', 'visual-research-explanation',
         }
         self.assertLessEqual(required, {name for name, _ in routes})
 

@@ -22,7 +22,7 @@ future observations, rewards, filtering and checkpoint/operating-point selection
 Evaluation-only fields cannot leak into training, candidates, fitting or decisions.
 Privileged upper bounds must remain explicitly separate.
 
-`scholar-mode` supplies source-grounded analysis; the Anchor's section 5 owns the
+`modeling-and-literature` supplies source-grounded analysis; the Anchor's section 5 owns the
 selected design decision beside its computation. Do not add a competing design,
 mandatory literature catalogue or new top-level Anchor section. A missing source
 or supervision conflict remains unresolved rather than silently repaired.

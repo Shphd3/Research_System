@@ -33,13 +33,17 @@ A frozen readout measures accessible information. A functional intervention meas
 
 ## Publication-ready SVG figures
 
-Use a figure when the reader needs to see a relationship, follow a mechanism or compare results. A sentence or a table can convey a simple comparison. For report figures, create a publication-ready SVG or reuse a verified one that meets this standard.
+Use a figure when the reader needs to see a relationship, follow a mechanism or compare results. A sentence or a table can convey a simple comparison. Design for the screen by default. Reserve PDF export, column widths and print proofs for explicit requests.
 
-- **Make the figure readable at its intended print size.** Use a clear visual hierarchy, consistent typography and spacing, and strong contrast. Give each color a corresponding label, marker or line style. Label axes and units on plots. Show the matched conditions, normalization, denominators and uncertainty where they affect the comparison.
+- **Write every figure in concise, formal English.** This includes the title, axes, units, legend, module names, annotations, callouts and every interactive state. Preserve exact identifiers, symbols and values. Put the reading cue and longer explanation outside the figure in the reader's language.
+- **Lead the eye to one comparison.** Align shared scales and make the baseline visible. Use a light canvas, dark ink (`#14283F`), slate references (`#4C6076`), cobalt (`#3657B5`) for the main quantity and teal (`#00796F`) for a second quantity. Use warm accents sparingly for exceptions. Adapt the palette when color encodes the data. Keep each color's meaning stable and repeat it with labels, markers or line styles.
+- **Check at the displayed size.** Use consistent type, clear contrast and enough space between groups. Label axes and units. Show the matched conditions, normalization, denominators and uncertainty where they affect the comparison.
 - **Keep the source and caption with the figure.** Name the comparison, explain how to read it and say whether it depicts a mathematical illustration, synthetic simulation or measured result. Link schematics to the relevant equations and assumptions. Link result plots to their data and plotting code in the owning experiment record.
 - **Deliver and inspect the SVG.** Save a standalone SVG with a `viewBox` and vector labels and geometry. Keep it with the report and embed it near the relevant passage with a relative path and descriptive alt text. Render the report and the standalone figure at the intended size. Check glyphs, clipping, alignment, contrast, links and agreement with the source values.
 
 ### Concept diagrams
+
+Use [visual-research-explanation](../.agents/skills/visual-research-explanation/SKILL.md) for model diagrams, worked derivations and measured plots. A complex explanation includes a standalone HTML companion. Embed each figure so the page works by itself. Keep the matching standalone SVG available for reuse.
 
 In research conversations and reports, follow one concrete example. Name the input, the one thing that changes and the prediction or learning outcome. When it helps, show an SVG beside that step, with an inline preview and a short reading cue. Reuse a supplied figure when it fits. Identify a reconstruction and its source if the original is unavailable.
 

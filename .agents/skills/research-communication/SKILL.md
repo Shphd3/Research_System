@@ -7,7 +7,7 @@ description: "Write or review meeting briefs, collaborator updates, research-lin
 
 Write for the decision the reader faces. Verify the decisive evidence in the question log, Anchor or original experiment records. Apply the shared writing standard while reviewing, drafting and revising. [Research writing](../research-writing/SKILL.md)
 
-Choose figures when they make the decisive comparison or a mechanism easier to follow. Check the rendered SVG, caption and source for each figure used. [Report figure guidance](../../../docs/report_writing.md#publication-ready-svg-figures)
+For group meetings use the [meeting report format](references/meeting.md#meeting-report-format) in chat and reports. Follow 目的、结论、假设、分析 in that order. Put a supporting experimental figure directly below each one-sentence conclusion. Label hypotheses H1, H2 and so on. Number the analysis steps. For other reports choose figures when they clarify the comparison or mechanism. Check the rendered SVG, caption and source for each figure used. [Report figure guidance](../../../docs/report_writing.md#publication-ready-svg-figures)
 
 | Requested deliverable | What to use |
 |---|---|

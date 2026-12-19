@@ -1,6 +1,6 @@
 ---
 name: research-writing
-description: "Develop, review, draft or revise research reports and substantive research explanations. Write clear, short sentences and preserve the author's reasoning, evidence and uncertainty. Use figures when they help the reader understand a key concept or comparison."
+description: "Guide research explanations in chat, including follow-ups on formulas and symbols. Draft, review or revise research reports with clear prose, useful figures and explicit evidence and uncertainty."
 ---
 
 # Research writing
@@ -19,9 +19,16 @@ Apply this standard to researcher-authored and AI-generated research text. The r
 - Split sentences that stack conditions, steps, results and interpretations. Put the statements in the order the reader needs them. Say how one supports the next when the link matters.
 - Keep the assumptions, units, denominators and uncertainty that affect a claim. State them close to the claim. Cut repeated caveats and wording that serves only to anticipate a hypothetical objection. Use the pinned examples for specific wording problems. [中文示例](references/prose-editing/upstream.md#示例) · [English examples](references/prose-editing/upstream.md#examples)
 
-### In conversation and across project documents
+### Guided research conversation
 
-Apply the same short-sentence standard in chat, Anchors, Protocols, results and knowledge-work reports. Lead with what the reader needs to decide. Walk through a familiar example before the formula. Break long paragraphs at each change of question. Keep the denominator, comparison and uncertainty beside the finding. Move reproducibility details to the evidence record.
+In chat and explanatory pages, use the guided style the researcher calls “6.2 Sol 网页版”. Open with one sentence answering the current question in the reader’s terms. Develop one key idea at a time.
+
+- On follow-up, resume at the line or symbol the reader reached. Assume nothing later has been read. If they are stuck, change the example or view.
+- Keep notation stable. Name each new symbol’s role where it first matters. When a familiar symbol needs a reminder, add a short inline cue such as “Q（查询向量）”. Skip unrelated symbols and full recaps.
+- Follow one example. Change one condition, let the reader predict the effect, then show it in the same answer unless they requested turn-by-turn teaching. Slow down where intuition breaks.
+- Use one reading column. Put each equation, figure or comparison beside the change it explains. Link to audit details. Avoid stacked cards and repeated summaries.
+
+For instance, when a reader asks why the largest weight can lose, try “**排第一只说明它比每个对手都重。** 想象左盘放一枚 3 克的砝码，右盘每次加一枚 1 克的砝码。加到第四枚，右盘就沉下去了。回到注意力，假设各处的值在答案方向上大小相同，目标为正，其余为负。这时就能像称砝码一样比较两边。” Check whether the real values meet those assumptions before drawing a mechanism conclusion.
 
 ## Choose the requested writing mode
 
@@ -47,11 +54,11 @@ Use a figure when it helps the reader see a relationship, follow a mechanism or 
 
 For a mechanism, follow one concrete example from input through the changed operation to its observable effect. Prefer an inline SVG with aligned alternatives, a sequence of events or a simple plot. Let position, length or marks carry the comparison. Keep labels short and put the reasoning in the surrounding text. Avoid abstract vector diagrams unless requested. [Concept diagrams](../../../docs/report_writing.md#concept-diagrams)
 
-Show a readable preview next to the explanation in conversation when available. If changing an input helps answer the question, use an interactive view where supported. For a report figure, deliver a standalone SVG with a relative link, caption and source. Inspect it at the intended print size. [Publication-ready SVG standard](../../../docs/report_writing.md#publication-ready-svg-figures)
+Show a readable preview next to the explanation in conversation when available. If changing an input helps answer the question, use an interactive view where supported. Keep all figure text in formal English and inspect the result at its on-screen reading size. For a report figure, deliver a standalone SVG with a relative link, caption and source. [Shared figure standard](../../../docs/report_writing.md#publication-ready-svg-figures)
 
 ### Design a visual explanation
 
-For substantive knowledge work, identify the first relationship that is difficult to picture. Prefer an inline schematic or a small interactive comparison beside that passage. Draw the actual scene, operation or data. Keep the same objects and scale across panels. Use a short caption to guide the eye. Check what the shape, position or movement teaches after hiding the explanatory text. If it teaches nothing, redraw it or use plain text. Include a static view for readers without interaction.
+When the task calls for a complex architecture diagram, a worked visual derivation or a measured plot, use [visual-research-explanation](../visual-research-explanation/SKILL.md). Check what the geometry teaches after hiding the prose. Keep a static reading path in interactive reports.
 
 ## Review the delivery
 

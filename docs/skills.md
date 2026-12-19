@@ -4,10 +4,11 @@ Start with the [request in front of you](../AGENTS.md#read-the-skill-for-the-tas
 
 | Task | Skill |
 |---|---|
-| Refine a live question, predict a result or choose a distinguishing comparison | [research-progress-core](../.agents/skills/research-progress-core/SKILL.md) |
-| Audit a specific inference, causal claim or competing explanation | [research-reasoning-auditor](../.agents/skills/research-reasoning-auditor/SKILL.md) |
-| Compare outside theories, methods or papers | [scholar-mode](../.agents/skills/scholar-mode/SKILL.md) |
+| Challenge a hypothesis, predict a result or choose a distinguishing comparison | [research-progress-core](../.agents/skills/research-progress-core/SKILL.md) |
+| Audit an inference or independently review a pivotal research claim | [research-reasoning-auditor](../.agents/skills/research-reasoning-auditor/SKILL.md) |
+| Model a hypothesis, find relevant research or compare papers and methods | [modeling-and-literature](../.agents/skills/modeling-and-literature/SKILL.md) |
 | Explain a named source, formula or result | [research-document-explainer](../.agents/skills/research-document-explainer/SKILL.md) |
+| Draw or revise research figures, explain models and measurements visually, or prepare paper figures and tables | [visual-research-explanation](../.agents/skills/visual-research-explanation/SKILL.md) uses [PaperDraw](../.agents/skills/visual-research-explanation/references/paperdraw.md) for English figures designed for screen reading. Complex explanations get offline HTML. Simple questions stay in chat. |
 | Draft or revise the question's Anchor | [problem-anchor-writer](../.agents/skills/problem-anchor-writer/SKILL.md) |
 | Prepare or audit one formal experiment record | [experiment-card-writer](../.agents/skills/experiment-card-writer/SKILL.md) |
 | Inspect or run an authorized remote experiment | [remote-experiment-workflow](../.agents/skills/remote-experiment-workflow/SKILL.md). For SCO devices, networking or storage, see [sco-control-training](../Projects/sco-control/skills/sco-control-training/SKILL.md). |
