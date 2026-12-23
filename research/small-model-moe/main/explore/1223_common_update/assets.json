@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "hrj_gpt2_tokenizer_1219",
+      "title_cn": "hrj_gpt2_tokenizer_1219",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "bytes": 1355256,
+        "mtime_ns": 1797615685091661190
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1219_loop/hrj/gpt2-tokenizer.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_src_base",
+      "title_cn": "h21_src_base",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+        "bytes": 9082,
+        "mtime_ns": 1797772533044113974
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_base_61036",
+      "title_cn": "h21_base_61036",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "file_sha256": "1a7a716822620e15d5644a86563f74588b8cd0de1238c2e948ee899e3c0bb66d",
+        "bytes": 1165451627,
+        "mtime_ns": 1797921268196011371,
+        "arm": "base",
+        "step": 61036
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_061036.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_questions",
+      "title_cn": "h21_questions",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "5081f91bd60135bd5a4b036d420707f249e504509702a381b36d376169817635",
+        "bytes": 153034,
+        "mtime_ns": 1797967809173361673
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1223_semantic_write/questions.jsonl",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h22_items",
+      "title_cn": "items",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "b7af0e14deba872ca1df3731ee65b1affada87043b071a52a07ee480efa514a0"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/research/small-model-moe/main/explore/1223_common_update/items.jsonl",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h22_pages",
+      "title_cn": "pages",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "9bf890d581332dd1a983a930a8a875f700eb41fc5db018ce40ec161f25548cb8"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1223_common_update/pages.npy",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h22_freq",
+      "title_cn": "freq",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "903024d29a8bfbbede0dd60520e86bcbd6dc5c0cf3e79cbde85a9ebfb9b45122"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/input/tok_bucket.npy",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

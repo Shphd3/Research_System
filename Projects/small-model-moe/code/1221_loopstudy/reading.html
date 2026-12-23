@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一份 KV 再读一轮，模型多分清了什么？ · 循环模型研究</title>
+<style>
+:root{--ink:#162b43;--muted:#4e6378;--border:#dce4eb;--soft:#eff4f8;--blue:#3657b5;--teal:#00796f;--teal-bg:#eaf6f2;--warm:#9c4525;--shade:#fbfaf7}*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.84;font-variant-numeric:tabular-nums;text-wrap:pretty}
+main{width:min(1080px,100%);margin:auto;padding:0 28px 64px;background:white;box-shadow:0 7px 46px #15294007}
+header{padding:52px 20px 20px;border-top:5px solid var(--teal)}.by{font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.065em}h1{font-size:clamp(29px,4.4vw,46px);line-height:1.34;letter-spacing:-.025em;margin:19px 0 10px}h2{font-size:clamp(23px,3.2vw,31px);line-height:1.4;margin:0 0 16px}h3{font-size:21px;line-height:1.6;margin:28px 0 6px}
+strong{font-weight:750}p{margin:10px 0 14px}a{color:#234aa3;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,.slide:focus-visible{outline:3px solid #d8a456;outline-offset:3px}p,ol,ul{max-width:850px}
+.sub{font-size:19px;line-height:1.8;color:var(--muted)}nav{display:flex;flex-wrap:wrap;gap:7px 22px;padding:14px 20px 18px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:15px}nav a{font-weight:600;text-decoration:none}article{padding:35px 20px;border-bottom:1px solid var(--border);scroll-margin-top:8px}.num{font-size:14px;letter-spacing:.08em;color:var(--teal);margin-bottom:9px;font-weight:700}
+.cue,.note,.warn{margin:19px 0;padding:15px 20px;background:var(--teal-bg);border-left:4px solid var(--teal);border-radius:0 7px 7px 0}.note{background:var(--soft);border-color:var(--blue)}.warn{background:#fcf5eb;border-color:#bc713f}.cue p,.note p,.warn p{margin:4px 0}
+.small,figcaption,footer{font-size:14.5px;color:var(--muted);line-height:1.75}.story{background:var(--shade);padding:18px 22px;border:1px solid #eae5d9;border-radius:8px;font-family:Georgia,serif;font-size:21px;line-height:1.55}.story b{color:var(--teal)}
+figure{margin:22px 0}.slide,.table{overflow-x:auto;overscroll-behavior-inline:contain;max-width:100%}.slide{margin-inline:-8px}svg{display:block;width:100%;height:auto;min-width:818px}figcaption{margin-top:6px;padding:0 5px}details{border-top:1px solid var(--border);padding:14px 0}summary{cursor:pointer;color:#284c84;font-weight:700}details[open] summary{margin-bottom:10px}.formula{font-size:19px;font-family:Georgia,"Noto Serif CJK SC",serif;background:#f7f9fc;overflow-x:auto;padding:16px 18px;border-radius:6px;line-height:1.75}
+.table{margin:16px 0}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:right}th{text-align:right;font-weight:650}th:first-child,td:first-child{text-align:left}thead th{background:#f1f5f8;font-size:14px;color:#3b5269}tr.best{background:var(--teal-bg)}.compact{max-width:852px}.compact td:nth-child(2){text-align:left}ol,ul{padding-left:1.4em}li{margin:.68em 0}
+.live{display:none;border:1px solid #ccdae6;border-radius:10px;background:#fbfdfe;padding:18px 19px;margin:20px 0}.ready .live{display:block}.bar{display:flex;gap:14px 20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}label{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-weight:600;font-size:14px}select,button{font:inherit;font-size:15px;background:#fff;color:var(--ink);border:1px solid #afc4d5;padding:9px 11px;border-radius:7px;max-width:100%;cursor:pointer}button{background:var(--ink);color:white;border-color:var(--ink);padding:8px 14px;line-height:1.45}button:hover{background:#334e6c}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cards>div{background:white;border:1px solid #deebf1;border-radius:7px;padding:13px 15px;line-height:1.5}.cards span{font-size:14px;color:var(--muted)}.cards b{display:block;font-size:26px;color:var(--blue);margin:6px 0}.cards>div:last-child b{color:var(--teal)}.cards small{font-size:13px;color:var(--muted)}.answer{padding:12px 16px;background:#edf3f9;font-family:Georgia,serif;font-size:19px;line-height:1.6;border-radius:8px}#answers th,#answers td{padding:7px 10px}.pick{font-weight:700;color:var(--teal)}.miss{font-weight:700;color:var(--warm)}.valbar{background:var(--blue);height:10px;border-radius:3px}.meter{width:45%;min-width:95px}footer{padding:22px 20px 5px}
+@media(max-width:700px){body{font-size:16px}main{padding:0 13px 35px}header,article,footer{padding:25px 6px}nav{padding:12px 6px;gap:6px 14px}.live{padding:14px}.cards{grid-template-columns:1fr}.cards>div{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;padding:9px 12px}.cards b{margin:0;font-size:21px}.cards small{grid-column:1/3}.bar label{width:100%}.bar button{font-size:14px}.slide{margin:0}.slide svg{min-width:770px}.story{font-size:18px;padding:14px}th,td{padding:8px}figcaption{padding:0}summary{line-height:1.6}}
+@media print{@page{margin:15mm}body{font-size:11pt;background:white;line-height:1.6}main{padding:0;max-width:none}article{padding:20px 0}header{padding:20px 0}nav,.bar,button,.live{display:none!important}figure,table,.cue,h2,h3{break-inside:avoid}svg{min-width:0}th,td{padding:4px;font-size:9pt}a{color:#283e55;text-decoration:none}h2,h3{break-after:avoid}}
+
+#present{display:none}.ready #present{display:inline-block;margin:0 0 9px;padding:10px 19px;border-radius:7px;background:#194867;font-size:16px;font-weight:600}
+dialog{padding:0;border:0;color:var(--ink);max-width:none;max-height:none;margin:0;width:100vw;height:100dvh;overflow:auto;background:white}body:has(dialog[open]){overflow:hidden}
+.deck{width:min(100%,1520px);min-height:100%;margin:auto;padding:clamp(10px,2vh,32px) clamp(14px,3vw,60px);display:flex;align-items:stretch;flex-direction:column;justify-content:space-between;gap:7px}
+.deck .bar{align-items:center;gap:10px;margin:0}.deck .bar span{margin-right:auto;font-size:16px;color:var(--teal);font-weight:700}.deck .bar button{padding:6px 15px;font-size:15px}.deck button:disabled{background:#e1e7ed;color:#687585;border-color:#e1e7ed;cursor:default}
+.deck h2{font-size:clamp(21px,min(3.05vw,4.2vh),45px);margin:8px 0 2px;line-height:1.35}
+.deck #point,.deck #lesson{margin:0;max-width:none;line-height:1.55;font-size:clamp(16px,min(1.8vw,2.6vh),27px)}
+.deck #point{color:#44596d}.deck #lesson{background:var(--teal-bg);padding:10px 17px;border-left:5px solid var(--teal);font-weight:600}
+#chart{overflow-x:auto;text-align:center}#chart svg{width:auto;max-width:100%;height:clamp(320px,60vh,800px);min-width:0;display:block;margin:auto}
+@media(max-width:800px){.deck .bar span{width:100%;font-size:14px}.deck .bar button{padding:5px 11px}#chart svg{width:790px;height:auto;max-width:none}.deck{justify-content:flex-start;gap:15px}}
+@media print{.ready #present,dialog{display:none}}
+</style>
+</head><body id="top"><main>
+<header>
+<div class="by">小模型组 · 循环计算与语义表征　 /　 12 月 21 日</div>
+<h1>同一份 KV 再读一轮，模型多分清了什么？</h1>
+<p class="sub">在 V7 Base 里，宠物等线索用上轮查询就会随问题改变。职业线索换用本轮查询后才明显依赖问法。两类变化都作用在同一份历史上。</p>
+<div class="cue"><strong>本轮建议</strong><p>先保留 L8 的加工和专家，让原始词元那一路沿用上轮读出，八个头都重读融合值。在独立短文上每词增损 <b>0.00036 nat</b>。若必须把 L8 的历史乘加减半，六头版本增损 <b>0.00277</b>。两者都没有减小常驻 KV。</p></div>
+<p class="small">冻结的 d384 模型 · 单训练种子 · 先看第 15,259 步，另查早晚快照 · 题组或文档配对重抽 5,000 次 · <a href="../meeting_report/loop_readout.md">一分钟口述稿</a></p>
+<button id="present" aria-haspopup="dialog">组会展示　·　3 张图　→</button>
+</header>
+<nav aria-label="章节"><a href="#question">01 先看一题</a><a href="#loop">02 循环在算什么</a><a href="#which">03 哪轮在选</a><a href="#test">04 反例</a><a href="#write">05 哪路能省</a><a href="#policy">06 代理和成本</a><a href="#decision">07 组会判断</a></nav>
+<article id="question"><div class="num">01　问题与测量</div>
+<h2>问职业时，模型会更重视画肖像这条线索吗？</h2>
+<p>尚老师在 12 月 18 日问，几层放在一起、算多少次，才会多得到值得保留的特征。睿钧在会前追问，能否说清楚到底增加了什么语义。我们先把这句话变成可以判错的一步。</p>
+<div class="story" lang="en">The animal used a litter box. The person finished a portrait in watercolor.<br>The <b>professional</b> / <b>pet</b> in the story was the …</div>
+<p>动物用了猫砂盆，有人完成一幅水彩肖像。最后一句只换一个词。问职业，答案是画家。问宠物，答案是猫。<b>现在先看两次提问中同一对职业词的分数。</b></p>
+<ol><li>问职业时，看“画家”比“歌手”高几分，记为 <i>T</i>。</li>
+<li>问宠物时，仍看“画家”比“歌手”高几分，记为 <i>U</i>。</li>
+<li>用 <i>I = T − U</i> 表示选择性。某个模型平时就偏爱“画家”，两次都加上的固定偏好会抵消。分差用两个词的对数概率之差，单位是 logit。</li></ol>
+<p>同理，问宠物时可以看“猫减狗”。问职业时再看一次“猫减狗”。我们还检查四个候选中哪个真正排第一，以及正确词在整个词表的负对数概率（NLL）。NLL 越低，正确词得到的概率越高。</p>
+<details><summary>为什么放下了原先的多跳题？</summary>
+<p>原来的 512 道主题题里，同样容量的线性分类器从 L7 到 L8 多答对 31 道（397 → 428）。完整模型走完 L8 相比跳过 L8 却少答对 22 道（346 → 324）。固定标签偏好足以改变方向。我们因此同时看线索切换、真实答案和自然续写。</p>
+<p>新题先在 V7 Base 6,000 步检查基础能力。第一套计分词里，单条线索二选一为 836/1,024。两条线索都在、必须按时间选时仅 1,024/2,048。相同前文换问上午和下午，两问都对只有 1/1,024 对。12 个模型与步数组合均未通过时间任务。原始多跳假设停在能力检查，本报告研究较窄的线索利用。</p>
+<p>新面板包含 48 个手写线索组、192 条线索。职业词对有教师与厨师、飞行员与农民、歌手与画家、作家与士兵。另四对涉及宠物、地点、乐器和设备。每组交叉两项事实的取值、句式、顺序、提问称谓和问谁。共 1,536 对提问，即 3,072 题。没有把改写算成独立重复。</p>
+<p class="small"><a href="../semantic/paths.html">原主题题</a> · <a href="%%LAB%%/facts.csv">能力检查</a> · <a href="%%LAB%%/by_time.csv">时间对调</a> · <a href="%%LAB%%/s8.md">新题测前定义</a></p></details>
+</article>
+<article id="loop">
+<div class="num">02　先对齐架构</div><h2>复制上轮读到的向量，仍然可以再加工一轮</h2>
+<p>L 是展开后的层号，从 L0 到 L9。V7 在 L0、L1、L2、L4、L7 写入 KV。最后三层属同一阶段，部分投影和专家共享参数，层输入、查询 Q、门控与路由结果仍可变化。L8 用最近 256 个可见位置，L7 和 L9 读完整可见历史。题目很短，所以两个查询看到相同位置。</p>
+<p><b>想象要从原文中找“画肖像”这条线索。</b> Q 和 K 决定各位置被读多少。按同一组权重，模型从两张表里各取一个向量。第一张是直接从初始词元得到的 V0。第二张是晚期值，Base 的 F7 混合了 V0、V1、V2、V4、V7。F7 也含浅层信息。</p>
+<figure>%%PLOT:flow%%<figcaption>图 1　下面要检验的六头方案。蓝格沿用 L7 对同一查询位置算出的读出，绿格用 Q8 重读。图中仍执行 L8 的门控、投影和专家。<a href="flow.svg">矢量图</a></figcaption></figure>
+<details><summary>从每个头到下一词概率的计算</summary>
+<p>对查询头 j，t 为展开层号，w 为因果注意力权重。略去头号、批和词位下标。每头维度是 128。Q 已包括模型的变换和位置信息。</p>
+<div class="formula">wₜ = softmax(Qₜ K₇ᵀ / √128 + maskₜ)<br>rₜ,₀ = wₜ V₀　　rₜ,F = wₜ F₇<br>h′ = h₇ + T₈(rₜ,₀ , rₜ,F)　　h₈ = h′ + MoE₈(h′, 历史状态)<br>p = softmax(输出头(归一化(L9(h₈, 历史状态))))</div>
+<p>T₈ 表示按通道做归一化、本轮门控和缩放、合并各头再投影。两路分别归一化。接收题固定时， T₈ 对应的一组门控固定。MoE 包含共享专家和路由选出的三个专家。各层还会从历史隐状态混合输入。全读取 t=8，全复用取 t=7。干预后重算后面的模块。L7 查询并没有直接接到最终输出头。</p>
+<p>八个查询头两两共享四组 KV。V7 NoMix 的晚期值为 V7，仍有 V0 直读。V7 Unet2 在中段合并位置后恢复。V6 Mix 和 Latest 的最后一次写入在 L6，后者只用最新的 V6 加独立的 V0。比较不同训练模型时，不能把差距唯一归于某一路。</p>
+<p class="small"><a href="%%CODE%%/engine.py">前向重放</a> · <a href="%%CODE%%/innovation.py">干预与后续重算</a> · <a href="/data/250010109/MoE_Router/experiments/1220_pair/d384/src/v7_arch.py">权重对应源码</a></p></details>
+<figure>%%PLOT:modules%%<figcaption>图 2　同一批 3,072 篇自然文本，去掉哪部分更伤？横轴为对数刻度，右移表示增损。<a href="%%LAB%%/actions.csv">分项数据</a> · <a href="modules.svg">矢量图</a></figcaption></figure>
+<p>到第 15,259 步，跳过 L8 增损 <b>0.49678</b>，沿用两路旧读出增损 <b>0.02273</b>，拿掉本轮全部专家增损 <b>0.19697</b> nat／词。不能把几种增损相加当模块贡献率。共享专家单独拿掉，在第 6,000 步仅损失 0.00187，到较晚快照已损失 0.01623。早期便宜的路径，后续可能变得重要。</p>
+<details><summary>你担心的微小变化，会不会只是 L9 把它放大？</summary><p>同一组样本上，先把正常 L9 对隐状态增加的整段向量固定，接到受扰动的 L8 之后。再让 L9 按新输入正常工作。复用旧读出的损伤从 0.03589 降到 0.02273。跳过整轮的损伤从 0.30085 升到 0.49678。前者得到补偿，后者被放大。固定 L9 增量只能用于分辨机制，推理时要先有原模型结果才能这么做。</p>
+<p>另一份 <a href="../tokmix/index.html">历史状态输入分析</a> 还检查了专家如何使用跨层信息。在 1,024 篇自然文本中，收窄 L8 的专家侧历史输入，单改专家加工内容增损 0.00372，仅改路由增损 0.00074，差 0.00299 [0.00159, 0.00441]。这是隐状态旁路干预，和重新读取 V 是不同操作。两者都提示不能只统计选了哪些专家。</p></details>
+</article>
+<article id="which"><div class="num">03　最值得讨论的实测</div><h2>最终同样依赖问题，前一轮却不同</h2>
+<p>对同一接收题，只改末位查询向量的来源。一次借用同一问题的另一种说法，例如把 <i>professional</i> 换成 <i>person</i>。另一次借用另一问题的问法，例如换成 <i>pet</i>。两次都只换一个词。模型接收的历史、门控和残差保持原题的值。</p>
+<p>先用这两种问法的 Q7 在 L8 读取并做差，再用它们的 Q8 在同一处做差。<b>错用问题比换个说法多损失多少选择性</b>，就是图中横轴。大于零说明这次读取对问谁更敏感。</p>
+<figure>%%PLOT:query%%<figcaption>图 3　先看下排。用 Q8 时两类都下降约 0.20。再看上排。用 Q7 时，只有另一组题已显示类似的下降。这里比较的都是最终输出。<a href="%%LAB%%/carry_detail.csv">分组与区间</a> · <a href="query.svg">矢量图</a></figcaption></figure>
+<div class="cue"><b>最小认识更新</b><p>职业词对的额外损伤从 −0.024 到 0.200，变化 +0.224 [0.189, 0.259]。另一组从 0.208 到 0.201，变化 −0.007 [−0.023, 0.009]。职业组比另一组多变 0.231 [0.195, 0.268]。这是事后跨组比较。48 个线索组有 46 个同方向。</p></div>
+<p>原来我预测问题指向主要沿用上轮。完整数据没有支持这个统一解释。最有依据的说法是，<strong>这批职业线索对提问的选择性，更依赖本轮查询更新。其他四类线索在上轮查询里已经表现出问题指向。</strong>职业用固定的 person 或 professional，其余问题用四类不同名词。问句用词、答案难度和类别数仍可能影响差别。</p>
+<div class="live"><div class="bar"><label>切换已测权重<select id="qmodel"></select></label><label>看哪种损伤<select id="qmeasure"><option value="I">选择性下降 · logit</option><option value="loss_increase">正确词 NLL 增加 · nat</option><option value="acc">四选一正确率下降 · 百分点</option></select></label><button id="qreset">回到主比较</button></div>
+<div class="table"><table><thead><tr><th>题型</th><th>借 Q7</th><th>借 Q8</th><th>Q8 − Q7 与配对 95% 区间</th></tr></thead><tbody id="qbody"></tbody></table></div><p id="qinfo" aria-live="polite" class="small"></p></div>
+<details><summary>再把上轮读出、本轮增量分开交换，原来的假设还成立吗？</summary>
+<p>用一份接收题的键值和本轮投影，记问法 j 对应的上轮读出写回为 b(j)，本轮相较上轮多写入的量为 d(j)。</p>
+<div class="formula">b(j) = T₈(read(Q₇(j), KV))<br>d(j) = T₈(read(Q₈(j), KV)) − b(j)<br>本轮完整写回 = b(本题) + d(本题)</div>
+<p>先把 b 换成别的问法，保留本题 d。再试只换 d。两者一起换就等于直接替换整个 Q8 读出。比较同题换说法和异题的差异，保持后续处理相同。</p>
+<figure>%%PLOT:carry%%<figcaption>图 4　左列是选择性，右列是目标词负对数概率。整段交换看起来相似，分开后差异显现。<a href="%%LAB%%/carry_effects.csv">全部对照</a> · <a href="carry.svg">矢量图</a></figcaption></figure>
+<p>全题交换 b 与交换 d 的损伤差为 −0.017 [−0.059, 0.027]。职业题单换 d 损失 0.214，单换 b 为 −0.017。其余题分别为 0.003 和 0.200。事后复核中，48 组同时呈现这两个相反次序的有 39 组。换问法、句式、线索前后位置，组间差仍同向。职业题的四选一损伤却几乎相同，分别少答对 20 和 18 题，各 1,536 题，两者差异未确定。</p>
+<p><b>不能把 b 和 d 画成两个独立模块。</b> d 的定义已经减掉 b，混合的中间点也可能在原生分布之外。因此主图使用不拼接的完整查询。另一个竞争解释是写回增量只需改变长度。职业题保持原长度只换方向损失 0.102，同角随机方向为 0.007，仅换长度为 0.117。方向减长度为 −0.014 [−0.045, 0.015]。这没有通过“方向同时强于长度和随机”的测前要求。</p>
+<p class="small"><a href="%%LAB%%/s10.md">看过 S8 后写定的预测</a> · <a href="%%LAB%%/carry_by_group.csv">48 组明细</a> · <a href="%%CODE%%/carry.py">向量交换实现</a></p>
+</details>
+<details><summary>能排除“只是把原分数放大”吗？</summary>
+<p>在较早的单线索任务上，V7 Base 第 6,000 步，换事实前后都答对的有 324/512 对，复用两路旧读出时为 297/512。对事实的分差提升 0.231。只保留沿旧写回方向的变化提升 0.003，只保留垂直分量提升 0.225。把重读增量替换成相反事实的增量，比同一事实换个句式更偏向供体 0.562 [0.498, 0.627]。等长线索的 16 组为 0.570。</p>
+<p>这排除了只把旧写回乘同一个数的解释。前一个方向试验问的是在<b>增量本身</b>的长度和方向之间如何分工。这里问的是增量能否由<b>旧写回</b>的整体缩放表示。两个问题并不相同。探针在 L7 已能读出 928/1,024，L8 达到 992/1,024。我们看到的是可利用程度改变，不能说 L7 从来没有这个概念。</p>
+<p class="small"><a href="%%LAB%%/decomp.csv">投影分解</a> · <a href="%%LAB%%/transfer.csv">跨事实迁移</a> · <a href="%%LAB%%/facts_probe.csv">跨说法读出</a></p></details>
+</article>
+<article id="test"><div class="num">04　用一条反例校正直觉</div>
+<h2>模型能更专注于问题，却把本来答对的一题改错</h2>
+<p>回到“水彩肖像和猫砂盆”。在 NoMix 上，从沿用旧读出改成重读，职业选择性从 <b>1.173</b> 升到 <b>1.564</b>。问职业时，画家相对歌手的优势从 2.078 升到 2.140。问宠物时，同一优势从 0.905 降到 0.576。</p>
+<p>但在职业题里，“狗”的对数概率从 −5.218 升至 −4.713，超过了“画家”的 −5.033。<b>画家赢了歌手，却输给了狗。</b>这条反例特意选来说明指标的边界，不能代表常见比例。</p>
+<div class="live">
+<div class="bar"><label>模型<select id="exmodel"></select></label><label>最后一个问题<select id="exq"><option value="0">问职业</option><option value="1">问宠物</option></select></label><label>读取方式<select id="exmode"></select></label><button id="toggle">切换重读与复用</button></div>
+<div id="stem" class="answer" lang="en"></div>
+<div class="table"><table id="answers" lang="en"><thead><tr><th>Candidate</th><th class="meter">Relative to top</th><th>Log p</th><th>Result</th></tr></thead><tbody id="exbody"></tbody></table></div>
+<div id="exout" aria-live="polite"></div>
+<p class="small">上面的条长为候选概率与四个候选中最大概率之比。右列 log p 为全词表自然对数概率，越大越好。样本 1966 和 1967。<a href="%%LAB%%/counterexamples.csv">逐词得分</a></p>
+</div>
+<figure>%%PLOT:role%%<figcaption>图 5　对职业线索，重读相对全部复用。两种问题都在比较同一对职业词。右图是左图两种问法的差，横轴范围不同。<a href="%%LAB%%/specificity.csv">事后分解</a> · <a href="role.svg">矢量图</a></figcaption></figure>
+<p>问职业，Base 和 NoMix 的分差各多 0.606、0.603，模型间的差为 −0.003 [−0.052, 0.048]。问别的事，职业分差也被抬高了 0.501、0.290。<b>NoMix 多出来的选择性主要来自无关时少抬了一点。</b>它仍然抬高了职业证据。相比旧读出，两者在实际职业题上各多答对 81、37 题，分母都是 1,536。Unet2 的变化来源又不同，问职业时比 Base 多提高 0.146。</p>
+<div class="live">
+<div class="bar"><label>模型与步数<select id="smodel"></select></label><label>分组<select id="subject"><option value="all">全题</option><option value="jobs">问职业</option><option value="things">问其他对象</option></select></label><label>改动<select id="spath"></select></label><button id="sreset">重置</button></div>
+<div class="cards" id="scards"></div><p id="sdetail" aria-live="polite"></p>
+<p class="small">括号显示按 48 个线索组重抽的区间。对变化的统计裁决要查配对差，不能根据两个单独区间是否重叠决定。<a href="%%LAB%%/generalization.csv">全表与配对差</a></p></div>
+<details><summary>为什么之前说“旧读出就够”要改口？</summary>
+<p>最初的 4,096 题用过医生和律师等词。Base 选择性在完整和复用时分别为 0.227 和 0.232，另题的 Q8 为 0.066。换成从未用于这些干预的词和线索，完整、复用、另题 Q8 变成 0.358、0.304、0.162。旧读优于错问题的新读，仍然不代表旧读保住了本题全部收益。</p>
+<p>新题平均，完整比复用多答对 72 题。拆开后，职业题是 1,162 → 1,243，其他题是 1,088 → 1,079。两组正确词 NLL 分别减少 0.467、0.216。对数概率、候选排名和选择性各有不同用途。</p>
+<p>Unet2 与 V6 Mix 在新面板的非职业组，完整路径的选择性区间包含零。不能把这两组的交换效应解释为稳定选对了对象。四组职业都出现了相似方向，去掉 who/that 或交换前后文顺序也保留差异。不过更通用的“人物和物体分工”仍待验证。</p>
+<p class="small"><a href="%%LAB%%/cross.csv">原题</a> · <a href="%%LAB%%/generalization_diff.csv">新题对 Base</a> · <a href="%%LAB%%/s7.md">判断标准</a></p></details>
+</article>
+<article id="write"><div class="num">05　从线索利用走到计算分配</div>
+<h2>值向量明明都变了，为什么一路能沿用？</h2>
+<p>两路共享当轮的 QK 权重。如果只看 Q 相似度，同一个头的两条路一定得到相同分数。即便直接看读出的转向程度，直读路平均 1−cos 为 0.141，融合路为 0.135。仅凭它们无法看出哪一路重读更重要。</p>
+<p>我们把比较点移到<b>本轮实际加进隐状态的向量</b>。本题其他条件不变，只把某一路 r₇ 换为 r₈。两次投影结果相减，就是这一路重读多写进去的量。它的长度除以进入 L8 前的隐状态长度，直读路为 2.16%，融合路为 15.51%。</p>
+<figure>%%PLOT:scale%%<figcaption>图 6　上下两部分回答不同的问题。下方比较完整预测与干预预测的 KL 散度，使用对数轴。KL 越小，预测分布越接近原模型。<a href="%%LAB%%/branch_scales.csv">逐步量</a> · <a href="%%LAB%%/matched_effects.csv">预测损伤</a> · <a href="scale.svg">矢量图</a></figcaption></figure>
+<p>拿掉各自真实增量，预测分布变化分别是 0.000531 与 0.020841 nat。把两路扰动缩到逐位置同样小，仍沿用原方向，差距从 0.020310 降到 0.000041 [−0.000012, 0.000099]。五模型、两种前文长度的十个条件都收窄。<strong>本轮实际写回的大小解释了差距的一部分。</strong></p>
+<div class="warn"><b>最强反例</b><p>16,384 个短段位置中，有 16,094 个是缩小了融合路。这个实验只在较小的幅度比较两方向。事后逐段看，即使等幅，仍有 621/1,024 段拿掉融合方向更伤。Unet2 短段、V6 Mix 长段、Latest 两段的平均差也仍为正。不能说两路等价，或把作用全归给门控。</p></div>
+<details><summary>等幅怎么做？为什么没有把它当成部署指标？</summary>
+<div class="formula">δ₀ = T₈(r₈,₀ , r₇,F) − T₈(r₇,₀ , r₇,F)<br>δF = T₈(r₇,₀ , r₈,F) − T₈(r₇,₀ , r₇,F)<br>m = min(‖δ₀‖, ‖δF‖)　　扰动 = −m δ / ‖δ‖</div>
+<p>两路分别归一化，当前门控固定，投影后相加。因此 δ₀ + δF 在向量上恰好等于完整重读多写入的量，损失不满足这个加法。每次把这个带负号的扰动加到完整写回上，专家和 L9 正常重算。与同等长度的随机方向 0.000377 相比，两路实际方向的 KL 都更大。门控前和门控后的均方根变化见数据表。该差异还包含归一化、缩放和投影的作用。</p>
+<p>要算 δ 就得先做完两次读取。它用于解释机制，不能直接用来决定是否花这笔计算。前面换查询看的是哪些答案受影响。这里在自然文本上解释损伤量级，两项没有证明一条完整的语义因果链。</p></details>
+<h3>把读出留给本轮，与把它删掉，预测代价不同</h3>
+<div class="table"><table><thead><tr><th>V7 Base 第 15,259 步</th><th>L8 额外 NLL</th><th>L9 额外 NLL</th></tr></thead>
+<tbody><tr class="best"><td>直读沿用，晚期路重读</td><td>+0.00036</td><td>+0.00013</td></tr>
+<tr><td>直读更新，晚期路沿用</td><td>+0.02369</td><td>+0.02776</td></tr>
+<tr><td>两路都沿用上轮</td><td>+0.02523</td><td>+0.02844</td></tr>
+<tr><td>拿掉本轮全部专家</td><td>+0.20132</td><td>+0.65983</td></tr>
+<tr><td>跳过本轮更新</td><td>+0.50199</td><td>+1.11434</td></tr></tbody></table></div>
+<p class="small">同批 2,048 篇新短文，32,768 个真实下一词。两列独立干预，每次只动一层。单位均为 nat／词。L9 的上轮为原始 L8。<a href="%%LAB%%/confirm_effects.csv">分母与区间</a></p>
+<p>L8 清零直读、保持晚期路重读时增损 0.00664。相比保留旧读多损失 0.00627 [0.00506, 0.00752]。如果 L8、L9 都直接沿用 L7 的直读结果，联合增损 0.00064。这支持保留旧结果供后续处理。即使只保留第二路，F7 仍含 V0；这组实验无法证明可删掉 V0 本身。</p>
+</article>
+<article id="policy"><div class="num">06　能指导哪一个策略</div><h2>先选要重读的通路，再问是否需要逐词做决定</h2>
+<p>一个简单的读前代理是八个头上 <b>1 − cos(Q₇, Q₈)</b> 的平均值。它只需当前与上轮的查询。对一批同时解码的 64 个位置，给分数最高的 32 个完整重读机会，其余位置沿用上轮结果。这给出了“同样的钱多读谁”的基准。</p>
+<p>更细的代理用 43 个读前数字预测复用造成的全词表 KL。早期 Base 的测试中，随机分配增损 0.01190，按 Q 选为 0.00633，线性预测为 0.00492。后者比 Q 减少 0.00141 [0.00036, 0.00247]。第 15,259 步同批测试里，优势仅为 0.00032 [−0.00064, 0.00125]。</p>
+<div class="note"><b>这个代理能估计什么？</b><p>早期测试里，线性规则选中的位置平均从重读获益 0.03777，余下位置平均获益 0.00985 nat。可两组里重读有益的比例分别是 48.22% 和 48.17%。它分出了少数大损伤的风险，不能可靠判断某个词下一次一定会答得更好。</p></div>
+<figure>%%PLOT:budget%%<figcaption>图 7　换了独立的 2,048 篇短文。横轴按每个真实目标词计算。随机为期望值，其他方案冻结后评估。<a href="%%LAB%%/confirm_effects.csv">短文与长文</a> · <a href="budget.svg">矢量图</a></figcaption></figure>
+<p>同样花一半历史乘加，固定六头重读晚期路的增损为 0.00277 [0.00170, 0.00379]。比按 Q 分配少损失 0.00626 [0.00487, 0.00770]，比线性代理少 0.00399 [0.00243, 0.00563]。最强的直接对照让八头都读晚期路、各读最近的 75% 历史，六头仍少损失 0.00211 [0.00081, 0.00350]。这些比较只在这批短文成立。</p>
+<details><summary>如何避免看完结果再挑头、挑语料？</summary>
+<p>主干冻结。两个域各 1,024 篇拟合、512 篇初选、1,536 篇测试、512 篇长文。域为 DCLM 网页和 XSum 新闻正文，任务都是自然续写。每篇取 16 个相邻真实目标，用固定前缀逐词算，后一个位置只见真实的前文。验证按同一时刻 32 篇网页和 32 篇新闻共 64 路，做配对比较，不用未来答案做决策。输入按前 128 词元去重，未排尽近重复。</p>
+<p>线性代理使用每头 Q 转向、Q 变化对当前位置键的打分、直读门和两路旧读出长度，再加整段旧读出长度、残差长度、残差对归一化输入的角度。离线拟合用 KL 作标签，标准化岭回归，以自然续写 NLL 验证。部署需要另算门的开销。换成按头选择，把角度乘上旧晚期读出经本轮投影后的能量，五模型有四个与只用能量选出相同的六头。另一个也没证实乘积更好。</p>
+<p>固定结构在两个第 6,000 步快照各自搜索 131 个选项。从拟合文本每域 256 篇中按 KL 和 NLL 选候选，在开发集定头号。V7 固定查询头 1、2、3、4、6、7。V6 固定 0、2、4、5、6、7。编号从 0 起。选择后补取两域各 1,024 篇独立短文及各 256 篇长文。不同模型没有各挑最优结果。</p>
+<p class="small"><a href="%%LAB%%/s3_lock.md">读前特征</a> · <a href="%%LAB%%/policy.json">回归系数</a> · <a href="%%LAB%%/structure.json">结构选择</a> · <a href="%%LAB%%/head_proxy.csv">估计各头</a> · <a href="%%LAB%%/allocation.csv">不同预算下的分配</a></p>
+</details>
+<details><summary>展开八个模型与步数组合的独立短文结果</summary>
+<div class="table"><table><thead><tr><th>模型</th><th>跳层</th><th>两路沿用</th><th>只刷新直读</th><th>八头晚期</th><th>六头晚期</th><th>八头短窗</th><th>Q 分配</th><th>线性分配</th></tr></thead><tbody>%%FAMILY%%</tbody></table></div>
+<p class="small">每词额外 NLL。正值有损伤。鼠标悬停可看点区间。八头晚期重读完整可见窗口，短窗列重读最近 75%。八个组合包含同一模型的多个训练时间点。这个面板只有一批输入。</p>
+<p>六头候选在八个组合的混合短文上，额外 NLL 的 95% 区间上端均不超过 0.005。这是本轮的研究门槛，只约束平均值。单词增损超过 0.1 的位置仍有 5.99%，八头晚期为 1.46%。V6 Mix 早期对线性代理的优势未确定。</p>
+<p>新语义面板 5 个组合，在全题平均上，六头候选满足先定的三项要求。选择性下降上限 0.03 logit，四选一和两问双对率下降上限均为 2 个百分点。但 Unet2 职业题下降 0.0347 [0.028, 0.042]，八头上界也超过 0.03。此前词表的 V6 Mix 还出现两次双答标准未通过。相对完整路径，Base 六头和八头在新受控题上的正确词 NLL 仍各增加 0.0304 和 0.0177。不能仅凭自然文本平均增损决定部署。</p>
+<p class="small"><a href="%%LAB%%/confirm_risks.csv">逐目标尾部风险</a> · <a href="%%LAB%%/task_policy.csv">原面板</a> · <a href="%%LAB%%/specificity.csv">新面板分层</a></p></details>
+<details><summary>短文与长文要不要切换策略？</summary>
+<p>最初两个面板的文章不同。补充检验从 1,024 个不同验证段各取 529 词元，用最后 145 个或全部 529 个，保证最后 16 个目标完全相同。短侧 L7 和 L8 同窗。长侧 L7 全读，L8 仍最多读 256 位置，更长前文也会改变前面各层。</p>
+<p>两者各扣除完整路径后，再取“八头近窗减六头”的短长差。Base 为 +0.00089 [−0.00080, 0.00263]，五模型的交互区间都跨零。NoMix 长侧八头近窗占优，按长度切换仍未同时胜过两种固定策略。只测了两个长度，无法确定最优阈值。<a href="%%LAB%%/matched_effects.csv">同目标证据</a></p></details>
+<h3>同样减少历史乘加，实际花的时间也不同</h3>
+<div class="table"><table><thead><tr><th>第 15,259 步 Base</th><th>历史乘加</th><th>批 64 读取</th><th>批 64 注意力</th><th>批 1 注意力</th></tr></thead><tbody>
+<tr><td>两路完整</td><td>100%</td><td>45.33</td><td>186.36</td><td>104.96</td></tr>
+<tr class="best"><td>八头只刷新融合路</td><td>66.7%</td><td>35.23</td><td>175.39</td><td>103.45</td></tr>
+<tr><td>六头只刷新融合路</td><td>50%</td><td>31.63</td><td>172.07</td><td>103.25</td></tr>
+<tr><td>八头融合路最近 75%</td><td>50%</td><td>21.43</td><td>166.24</td><td>102.75</td></tr>
+</tbody></table></div>
+<p class="small">单位为微秒。单个 H100 MIG 3g.40gb，单步解码，历史 256，缓存已就位，BF16 读取与 FP32 投影。预热、9 轮选实现，再打乱顺序测 31 轮中位数。计入输入混合、查询、读取、门控、投影和残差，未计 MoE 和其余层。<a href="%%LAB%%/timings.csv">中位数与波动</a> · <a href="%%LAB%%/hardware.json">环境</a></p>
+<p>一个历史位置上完整八头的乘加量是 8 × (128 + 256) = 3,072。六个头只读一路需要 6 × (128 + 128) = 1,536。前一个 128 是 QK 打分，其余是注意力权重乘值向量。少掉的乘加只属于历史读取，批 64 时整个 L8 注意力子层仅省约 7.7%，批 1 约 1.6%。短窗更快，但在图 7 的短文上质量代价也更高。</p>
+<p>六头仍然要访问四个 KV 组。要把 L7 的读出留到下一轮，最少额外保留 8 个直读向量和 2 个晚期向量，每个 128 维，BF16 合计每个活动查询 2.5 KiB。八头晚期方案只需留 2 KiB 的直读结果。计时实现保留完整双路 4 KiB，硬件已预载该张量。<b>没有删除历史词位、降低位宽或减少已写入的 KV，整网吞吐与训练收益都未测。</b></p>
+</article>
+<article id="decision"><div class="num">07　回到组会</div><h2>哪条假设还能留下？</h2>
+<p><b>H1　循环让模型更能依据上下文线索改答。</b> 如果关键事实和无关日期的变化产生相同效果，就要放弃这个解释。单线索和部分职业题提供了支持。缺乏时间绑定和多跳组合的证据。更容易线性读出也无法证明语义首次形成。</p>
+<p><b>H2　保住这些区别必须重读。</b> 如果只沿用旧结果仍能保住原行为，就应收窄这个说法。我们看到答案依赖于问题类型、读的是哪一路、选择什么质量指标。不能把“整轮有用”直接换成“每条读取都需要重做”。</p>
+<div class="cue"><b>推荐保留的架构候选</b><p>把 L7 对当前词位的 V0 直读结果留到 L8，重读晚期路，门控、投影和专家全部保留。L9 先原样运行。先用八头作质量参照，硬预算再比六头和八头短窗。Q 相似度保留为简单基线。本次只做冻结干预和局部计时，未改长训。</p></div>
+<p><b>下一件最能改变判断的事</b>，把“问的对象”和“推断需要几步”拆开。用同一个人、相同查询词和相同候选，一版明示职业，一版只写动作让模型推断职业。若新增的查询依赖跟着推断需求走，把它作为组合计算的候选信号。若只跟职业名词走，优先解释词面和领域共现。它比继续调 Q 阈值更能决定是否值得用这条信号控制循环。这一步是建议，尚未执行。</p>
+<details><summary>复核顺序、证据边界与入口</summary>
+<p>阶段顺序为原探针异常 → 能力检查 → 证据交换 → 真实预测 → 代理与固定计算 → 交叉问句 → 新线索 → 配对前文长度与等幅 → 同批题上回查查询来源。S8 新词表对此前题独立。S10 在看过 S8 后才提出，沿用同一批题，属于机制诊断。模型都用种子 42，不确定性来自线索组或语料的抽样，未覆盖多训练种子。多次探索的区间不作家族错误率校正。</p>
+<p>所有数值都来自已有冻结权重。文档只改了目标位置的计算，不以重新训练或自由生成结论解释。短文的真实样本与受控题分别报告。没有测试哪一层可删 KV、能否减少总训练轮数、重训能否变好。</p>
+<p><a href="%%LAB%%/log.md">按时间记录的判断</a> · <a href="%%LAB%%/reproduce.md">复查和重建</a> · <a href="%%LAB%%/../../problem_anchors/10_loop_mechanisms/H14_relation_loop/anchor_cn.md">原始边界 H14</a> · <a href="../semantic/roadmap.md">审核时的计划</a> · <a href="%%CODE%%/figures.py">绘图源</a> · <a href="%%CODE%%/report.py">离线网页生成器</a></p>
+<p><a href="/root/.codex/attachments/a998243d-ab22-43bf-a75f-08e9445b59b1/1218-小模型讨论12-主要讨论-勘误转写稿.md#L428">12 月 18 日导师原话</a> · <a href="/root/.codex/attachments/f3964215-7c41-4561-b9ce-25576131c216/1221-会前对接1.md#L251">12 月 21 日会前追问</a></p></details></article>
+<footer>星宇与睿钧的循环模型分析　·　实验分析与建议由 AI 整理，科学裁定归研究者。图、表和交互数据保存在单个文件中。手机可横向滑动图表。原始文件链接在研究工作空间打开。　<a href="#top">回到开头</a></footer>
+</main>
+<dialog id="slides" aria-labelledby="slideTitle"><div class="deck">
+<div class="bar"><span id="page"></span><button id="back">上一张</button><button id="forward">下一张</button><button id="quit">回到报告</button></div>
+<h2 id="slideTitle"></h2><div id="point"></div><div id="chart" tabindex="0"></div><div id="lesson"></div>
+</div></dialog>
+<script type="application/json" id="measurements">%%PAYLOAD%%</script>
+<script>
+(function(){
+'use strict'
+const $=id=>document.getElementById(id),db=JSON.parse($('measurements').textContent)
+const number=(x,d=3)=>Math.abs(x).toFixed(d), signed=(x,d=3)=>(x<0?'−':x>0?'+':'')+number(x,d)
+const ci=(v,f=1,d=3)=>'['+signed(v[1]*f,d)+', '+signed(v[2]*f,d)+']'
+function options(id,labels,select){for(const [k,s] of Object.entries(labels))$(id).add(new Option(s,k));$(id).value=select}
+const main='base-15259'
+options('qmodel',db.models,main)
+options('smodel',db.models,main)
+options('exmodel',Object.fromEntries(Object.keys(db.examples).map(k=>[k,db.models[k]])),'nomix-15259')
+options('exmode',db.paths,'B');options('spath',db.paths,'source')
+function query(){
+ const c=$('qmodel').value,k=$('qmeasure').value,f=k=='acc'?100:1,d=k=='acc'?2:3
+ const show=(part,eff)=>db.query[c][part][eff][k]
+ $('qbody').innerHTML=[['jobs','问职业'],['things','问其他对象']].map(([p,s])=>{
+  const delta=show(p,'Q8-Q7')
+  return '<tr><th scope="row">'+s+'</th><td>'+signed(f*show(p,'old')[0],d)+'</td><td>'+signed(f*show(p,'both')[0],d)+'</td><td>'+signed(f*delta[0],d)+' '+ci(delta,f,d)+'</td></tr>'
+ }).join('')
+ const net=show('jobs_minus_things','Q8-Q7')
+ $('qinfo').textContent='职业的变化减去另一组的变化为 '+signed(net[0]*f,d)+' '+ci(net,f,d)+'。正差见于 '+net[3]+'/48 个线索组。'+(db.panel[c].A.things.I[1]<=0?'注意，这一模型的非职业组完整选择性区间包含零。':'两类题的样本固定，每类 1,536 题。')
+}
+function example(){
+ const c=$('exmodel').value,k=$('exmode').value,q=$('exq').value
+ const pair=db.examples[c][k],r=pair[q]
+ $('stem').textContent=r.text+' …'
+ const best=r.vals[r.pred]
+ $('exbody').innerHTML=Object.entries(r.vals).sort((a,b)=>b[1]-a[1]).map(([w,n])=>{
+ const picked=r.pred===w, target=r.target===w, key=picked&&target?'Top · target':picked?'Top':target?'Target':''
+ return '<tr><th scope="row">'+w+'</th><td><div class="valbar" style="width:'+(100*Math.exp(n-best)).toFixed(4)+'%"></div></td><td>'+signed(n)+'</td><td class="'+(target?'pick':picked?'miss':'')+'">'+key+'</td></tr>'
+ }).join('')
+ const score=a=>a.vals.painter-a.vals.singer
+ $('exout').textContent='四选一首位为 '+r.pred+'，正确词是 '+r.target+'。这两问的职业选择性为 '+signed(score(pair[0])-score(pair[1]))+'。'
+ $('toggle').textContent=k=='A'?'换成沿用旧读':'换成完整重读'
+}
+function panel(){
+ const c=$('smodel').value,k=$('spath').value,part=$('subject').value
+ const b=db.panel[c].A[part],v=db.panel[c][k][part],total=part=='all'?3072:1536
+ const stats=[
+ ['选择性 I',signed(v.I[0]),'95% '+ci(v.I)],
+ ['四选一答对',Math.round(v.acc[0]*total)+' / '+total,'相较完整 '+signed(Math.round((v.acc[0]-b.acc[0])*total),0)+' 题'],
+ ['正确词 NLL',number(v.nll[0],4),'相较完整 '+signed(v.nll[0]-b.nll[0],4)+' nat']]
+ $('scards').innerHTML=stats.map(a=>'<div><span>'+a[0]+'</span><b>'+a[1]+'</b><small>'+a[2]+'</small></div>').join('')
+ $('sdetail').textContent='问到时分差 '+signed(v.T[0])+'，问别的事时 '+signed(v.U[0])+'。两题都对 '+Math.round(v.both[0]*1536)+'/1,536 对，同一对只计一次。'+(b.I[1]<=0?'这一组完整选择性的区间包含零，解释需降级。':'')
+}
+for(const n of ['qmodel','qmeasure'])$(n).onchange=query
+for(const n of ['exmodel','exmode','exq'])$(n).onchange=example
+for(const n of ['smodel','subject','spath'])$(n).onchange=panel
+$('qreset').onclick=()=>{$('qmodel').value=main;$('qmeasure').value='I';query()}
+$('toggle').onclick=()=>{$('exmode').value=$('exmode').value=='A'?'B':'A';example()}
+$('sreset').onclick=()=>{$('smodel').value=main;$('subject').value='all';$('spath').value='source';panel()}
+const deck=[
+['query','问职业，还是问宠物？两轮查询对换问题的反应不同','同一段话里有人画肖像，还有动物用猫砂盆。只换末位查询，测换问题比同题换称谓多损失多少选择性。','都用 Q8 时两组相似。改用 Q7，职业组的依赖明显变弱。两类变化相差 0.231，48 组中 46 组同向。'],
+['scale','原始读出的变化接近，实际写回的变化相差约 7 倍','在自然文本中固定本轮门控，分别拿掉两条路的重读增量。下半图再把两路扰动缩到同样大小。','等幅后预测损伤的平均差明显缩小。支持写回大小有作用，仍不能把两条路当成同一种信息。'],
+['budget','保留这一轮，优先省直读路的重复读取','新短文上，跳过 L8 每词增损 0.502。只复用原始词元直读，八头重读融合值，增损 0.00036。图中进一步限制历史乘加为一半。','一半预算下优先六头，增损 0.00277。历史 KV 容量不变。尚未验证整网生成加速和重训收益。']]
+let at=0
+function show(j){
+ at=Math.max(0,Math.min(j,deck.length-1));const [key,title,context,conclusion]=deck[at]
+ $('page').textContent='循环模型 · V7 Base　 /　'+(at+1)+'  ／  '+deck.length
+ $('slideTitle').textContent=title;$('point').textContent=context;$('lesson').textContent=conclusion
+ const source=document.querySelector('figure a[href="'+key+'.svg"]').closest('figure').querySelector('svg')
+ $('chart').replaceChildren(source.cloneNode(true))
+ $('chart').scrollLeft=0;$('slides').scrollTop=0;$('forward').disabled=at===deck.length-1;$('back').disabled=at===0
+}
+$('present').onclick=()=>{show(0);$('slides').showModal();$('forward').focus()}
+$('back').onclick=()=>show(at-1);$('forward').onclick=()=>show(at+1)
+$('quit').onclick=()=>$('slides').close()
+$('slides').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.id!=='chart'){e.preventDefault();show(at+(e.key==='ArrowLeft'?-1:1))}})
+$('slides').addEventListener('close',()=>{$('chart').replaceChildren();$('present').focus()})
+query();example();panel();document.documentElement.classList.add('ready')
+})()
+</script></body></html>

@@ -1,0 +1,513 @@
+fam,leaf,fold,style,serial,stem
+8,0,hold,0,8,A map from five coordinates to three has rank two. Find its nullity.
+8,0,hold,1,8,How many independent inputs map to zero if a five-dimensional domain has a two-dimensional image?
+9,0,hold,0,9,What is the rank of the outer product of two nonzero vectors?
+9,0,hold,1,9,"If every column is a scalar multiple of the same vector, how big is the nonzero column space?"
+10,0,hold,0,10,Find the dimension of the intersection of the kernels of two independent linear forms in four variables.
+10,0,hold,1,10,How much freedom remains in four coordinates subject to two independent homogeneous equations?
+11,0,hold,0,11,Why does multiplying on the left by an invertible array preserve rank?
+11,0,hold,1,11,Can an invertible row operation change the dimension of the column space?
+12,0,hold,0,12,Can a three by five array have a left inverse?
+12,0,hold,1,12,Could a linear map from five dimensions to three be one to one?
+13,0,hold,0,13,"For which t do the columns (1,t) and (t,1) span the plane?"
+13,0,hold,1,13,When do those two coordinate columns with swapped entries fail to be independent?
+14,0,hold,0,14,Give an upper bound for the rank of AB in terms of its factors.
+14,0,hold,1,14,How large can the image of a composite linear map be compared with each individual image?
+15,0,hold,0,15,Compare the row rank with the column rank after Gaussian elimination.
+15,0,hold,1,15,What do the pivot rows tell us about the number of independent columns?
+24,0,hold,0,24,"Construct a projection onto the line spanned by (1,2,3)."
+24,0,hold,1,24,Write a linear operator taking every point to its nearest point on the given line.
+25,0,hold,0,25,Check whether a square array with orthonormal columns preserves inner products.
+25,0,hold,1,25,"If A transpose times A is the identity, how does A affect dot products?"
+26,0,hold,0,26,Use Gram Schmidt on three independent column vectors.
+26,0,hold,1,26,Find an orthonormal basis by subtracting successive projections from the given columns.
+27,0,hold,0,27,Compute the reflection across the plane with normal n.
+27,0,hold,1,27,Write the linear transformation that reverses the normal component and fixes all tangent components.
+28,0,hold,0,28,When is the product of two orthogonal projectors another orthogonal projector?
+28,0,hold,1,28,What condition on the order of projections makes their composite a symmetric idempotent?
+29,0,hold,0,29,Find an orthonormal basis for the null space of a row vector.
+29,0,hold,1,29,Construct unit columns mutually perpendicular and annihilated by a given linear functional.
+30,0,hold,0,30,Can two orthogonal columns of different lengths form an orthogonal transformation?
+30,0,hold,1,30,Is perpendicularity alone enough for a two-column map to preserve lengths?
+31,0,hold,0,31,Why do eigenvectors for distinct eigenvalues of a symmetric operator meet at right angles?
+31,0,hold,1,31,Show orthogonality between different eigenspaces of a real self-adjoint map.
+40,0,hold,0,40,When does a real symmetric array admit a Cholesky factorization with positive diagonal?
+40,0,hold,1,40,Which condition allows writing A as L times L transpose with positive pivots?
+41,0,hold,0,41,How do the columns of Q arise in a thin QR factorization?
+41,0,hold,1,41,Which orthonormal directions span the successive input columns during triangular reduction?
+42,0,hold,0,42,Find the polar decomposition of an invertible real transformation.
+42,0,hold,1,42,Separate a nonsingular linear map into a positive stretch followed by an orthogonal map.
+43,0,hold,0,43,Recover the right singular vectors of A from A transpose A.
+43,0,hold,1,43,Which symmetric eigenproblem determines the orthogonal input axes in a singular value decomposition?
+44,0,hold,0,44,Under what condition can elimination proceed without row exchanges?
+44,0,hold,1,44,What must hold for the leading principal minors to allow a standard LU decomposition?
+45,0,hold,0,45,How does a column permutation affect a singular value decomposition?
+45,0,hold,1,45,"When coordinates are reordered on input, which singular factors need to change?"
+46,0,hold,0,46,Find a unitary transformation bringing a complex square array to triangular form.
+46,0,hold,1,46,Can an orthonormal complex basis always give an upper triangular representation?
+47,0,hold,0,47,Show that a positive semidefinite array is a Gram array.
+47,0,hold,1,47,Construct vectors whose pairwise inner products equal the entries of a positive semidefinite form.
+56,0,hold,0,56,When can two diagonalizable operators be diagonalized in the same basis?
+56,0,hold,1,56,What commutation rule ensures a common set of eigenvectors for two diagonalizable maps?
+57,0,hold,0,57,Describe a Jordan block for a repeated eigenvalue with only one independent eigenvector.
+57,0,hold,1,57,How does a chain of generalized eigenvectors appear in canonical coordinates?
+58,0,hold,0,58,How does transposition affect the characteristic determinant?
+58,0,hold,1,58,Compare the eigenvalues of a square array and its transpose.
+59,0,hold,0,59,Characterize a normal operator using its adjoint.
+59,0,hold,1,59,Which equality between the two products with its adjoint defines normality?
+60,0,hold,0,60,Prove that the trace of a commutator vanishes.
+60,0,hold,1,60,Compare the diagonal sums of AB and BA for square arrays of the same size.
+61,0,hold,0,61,Find the eigenvalues of a Kronecker product from those of its factors.
+61,0,hold,1,61,How do the spectra combine when two linear maps act on independent tensor factors?
+62,0,hold,0,62,Which subspaces are invariant under a diagonal map with distinct entries?
+62,0,hold,1,62,Describe the spans left unchanged when all coordinate directions are scaled by distinct factors.
+63,0,hold,0,63,Check whether a quadratic form is positive definite using principal minors.
+63,0,hold,1,63,Which signs of successive leading determinants ensure that every nonzero input has positive quadratic value?
+72,1,hold,0,8,Compute the sum of the roots of x cubed minus 7x plus 1.
+72,1,hold,1,8,Use the missing quadratic coefficient to recover the total of the three zeros.
+73,1,hold,0,9,A monic quadratic has roots r and s. Express its constant term.
+73,1,hold,1,9,How does the product of both zeros determine the term independent of x?
+74,1,hold,0,10,"Given the roots of a cubic, express the coefficient of x using them."
+74,1,hold,1,10,Which pairwise symmetric sum occurs in the linear term of a monic third degree equation?
+75,1,hold,0,11,How do the coefficients change if all roots are negated?
+75,1,hold,1,11,Transform a monic expression so that each zero is replaced by its opposite.
+76,1,hold,0,12,Find the equation whose zeros are reciprocals of the nonzero zeros of p.
+76,1,hold,1,12,How can reversing the coefficients turn every root into its inverse?
+77,1,hold,0,13,Express the sum of squared roots in terms of the leading three coefficients.
+77,1,hold,1,13,Use symmetric sums to recover the second power sum without solving for the zeros.
+78,1,hold,0,14,Determine the constant term of the product of two monic expressions from their zeros.
+78,1,hold,1,14,What signed product of all roots gives the value of their product at zero?
+79,1,hold,0,15,Choose k so the two roots of x squared plus kx plus four differ by three.
+79,1,hold,1,15,Use the sum and product of the zeros to enforce a prescribed distance between them.
+88,1,hold,0,24,How many times does x−1 divide x cubed minus three x squared plus three x minus one?
+88,1,hold,1,24,Determine the multiplicity of the root one in the expanded cube of a binomial.
+89,1,hold,0,25,How can a formal derivative reveal a repeated root?
+89,1,hold,1,25,When do a polynomial and its derivative share a linear factor?
+90,1,hold,0,26,A real cubic has exactly two distinct real roots and no others. Which multiplicities are possible?
+90,1,hold,1,26,How are three roots counted with repetition divided between two distinct real zeros?
+91,1,hold,0,27,How does the sign of a real polynomial behave near a zero of even multiplicity?
+91,1,hold,1,27,Does a graph cross its axis at a root that occurs an even number of times?
+92,1,hold,0,28,Which values of c make x squared plus cx plus nine a perfect square?
+92,1,hold,1,28,For which linear coefficient do the two quadratic roots coincide?
+93,1,hold,0,29,"If a root occurs three times in p and twice in q, how often does it occur in pq?"
+93,1,hold,1,29,Count copies of a common linear factor after multiplying two expressions.
+94,1,hold,0,30,What degree can remain after taking the square-free part of a quartic with two double zeros?
+94,1,hold,1,30,"After retaining one factor for each distinct root of that fourth degree expression, what is its degree?"
+95,1,hold,0,31,Why is each root of x to the fifth minus one simple over the complex numbers?
+95,1,hold,1,31,Show that no fifth root of unity is also a zero of the formal derivative.
+104,1,hold,0,40,Is x squared plus one irreducible over the real numbers?
+104,1,hold,1,40,Can a real linear factor divide the sum of a square and one?
+105,1,hold,0,41,Why does a cubic with rational coefficients and no rational root stay irreducible over the rationals?
+105,1,hold,1,41,Which factor degree would expose a rational zero if a third degree expression split?
+106,1,hold,0,42,Use the rational root test on a monic quartic with integer coefficients.
+106,1,hold,1,42,What possible integer divisors of the constant term must be checked for rational zeros?
+107,1,hold,0,43,Check whether Eisenstein's criterion applies to x to the fifth plus ten x plus five.
+107,1,hold,1,43,Which prime might certify that this monic quintic has no proper rational factor?
+108,1,hold,0,44,Factor x squared plus one over the field with two elements.
+108,1,hold,1,44,How does arithmetic modulo two change the factorization of the sum of a square and unity?
+109,1,hold,0,45,Over which extension of the rationals does x squared minus two split?
+109,1,hold,1,45,Identify the smallest field containing both roots of the equation x squared equals two.
+110,1,hold,0,46,How many zeros can a degree d polynomial have over a finite field?
+110,1,hold,1,46,Does the usual bound on the number of distinct roots survive reduction modulo a prime?
+111,1,hold,0,47,Compare factorization of the same quadratic over rational and complex coefficients.
+111,1,hold,1,47,How can enlarging the coefficient field reveal linear divisors unavailable over the rationals?
+120,1,hold,0,56,What does the discriminant of a real quadratic tell us about its roots?
+120,1,hold,1,56,Use the sign of the discriminant to decide whether a degree two equation has real solutions.
+121,1,hold,0,57,How many positive real zeros are possible from three coefficient sign changes?
+121,1,hold,1,57,Use Descartes' rule on a coefficient list whose signs alternate three times.
+122,1,hold,0,58,Why must every odd degree real polynomial have a real root?
+122,1,hold,1,58,What do opposite behaviors at the two ends imply for zeros of an odd degree expression?
+123,1,hold,0,59,Give a bound for the magnitudes of all zeros using the coefficients of a monic equation.
+123,1,hold,1,59,Estimate a disk containing every root without solving the equation.
+124,1,hold,0,60,Can a polynomial with all coefficients strictly positive vanish at a positive argument?
+124,1,hold,1,60,Check the sign of every term to rule out a positive real zero.
+125,1,hold,0,61,A real quintic has two pairs of nonreal conjugate roots. Count its real roots with multiplicity.
+125,1,hold,1,61,How many real zeros remain after four nonreal solutions of a fifth degree equation are accounted for?
+126,1,hold,0,62,Under what conditions do both zeros of a real quadratic lie above zero?
+126,1,hold,1,62,"Combine the discriminant, sum and product to ensure two positive roots."
+127,1,hold,0,63,A degree n expression over the complex numbers is nonconstant. How many roots occur with multiplicity?
+127,1,hold,1,63,"Over the complex numbers, what total count of zeros follows from the leading degree when repetitions are included?"
+136,2,hold,0,8,"Does the sequence n over n plus one converge, and to what value?"
+136,2,hold,1,8,"For increasingly large integers, where do the ratios of successive integers settle?"
+137,2,hold,0,9,Find the eventual behavior of the nth root of a fixed positive number.
+137,2,hold,1,9,"As the order of the root grows without bound, what number is approached for any constant positive radicand?"
+138,2,hold,0,10,Does the sequence alternating between minus one and one have a limit?
+138,2,hold,1,10,Can terms that forever switch sign at unit magnitude converge to a single value?
+139,2,hold,0,11,Investigate the convergence of the sequence given by the nth root of n.
+139,2,hold,1,11,What does n raised to the power one over n approach as n grows?
+140,2,hold,0,12,What is approached by (1+1/n) raised to the nth power?
+140,2,hold,1,12,Identify the constant obtained by compounding a unit rate in increasingly many equal steps.
+141,2,hold,0,13,A real sequence is increasing and bounded above. Must it converge?
+141,2,hold,1,13,What does completeness guarantee for a nondecreasing list with a finite upper bound?
+142,2,hold,0,14,"If a sequence converges, must every subsequence approach the same value?"
+142,2,hold,1,14,Can selection of infinitely many increasingly indexed terms change a convergent sequence's destination?
+143,2,hold,0,15,Show that the sequence of ratios of successive Fibonacci numbers converges.
+143,2,hold,1,15,Which positive fixed point attracts the quotient of neighboring Fibonacci terms?
+152,2,hold,0,24,Compare the left and right behavior of the absolute value of x divided by x at zero.
+152,2,hold,1,24,Does the sign quotient approach one common number from both sides of the origin?
+153,2,hold,0,25,What happens to the floor function as x approaches three from below?
+153,2,hold,1,25,Identify the integer value approached on the left of a jump in the greatest integer function.
+154,2,hold,0,26,Determine the behavior of 1/x from the positive side of zero.
+154,2,hold,1,26,How does the reciprocal grow as positive denominators become arbitrarily small?
+155,2,hold,0,27,Choose a so that the left formula ax+1 and the right formula x squared meet continuously at two.
+155,2,hold,1,27,Which slope makes both one-sided values agree at the joining point x=2?
+156,2,hold,0,28,Is the step function with a jump at zero continuous from the right if its value there is one?
+156,2,hold,1,28,Check the assigned value at zero against the nearby values on its positive side for a unit step.
+157,2,hold,0,29,Describe the behavior of log x as positive x tends to zero.
+157,2,hold,1,29,What happens at the left endpoint of the natural logarithm's domain?
+158,2,hold,0,30,At x=1 do the two branches of the fractional part function approach the same number?
+158,2,hold,1,30,Compare the two one-sided values of x minus its floor near the first positive integer.
+159,2,hold,0,31,Can assigning a value at a single point repair a finite jump?
+159,2,hold,1,31,"When the values approached from the two sides differ, can redefining the function at the break make it continuous?"
+168,2,hold,0,40,Does sin(1/x) settle to a value as x approaches zero?
+168,2,hold,1,40,Construct two sequences approaching the origin along which the reciprocal sine oscillation has different outcomes.
+169,2,hold,0,41,Is x times sin(1/x) convergent near zero?
+169,2,hold,1,41,Use a shrinking amplitude to bound arbitrarily fast oscillations close to the origin.
+170,2,hold,0,42,Determine whether xy divided by x squared plus y squared has a limit at the origin.
+170,2,hold,1,42,Compare the axes with a diagonal path for the quotient xy over the squared radius near zero.
+171,2,hold,0,43,Does approaching a point along every straight line suffice to prove a two-variable limit?
+171,2,hold,1,43,Can a curved path contradict the common value found along all lines through a point?
+172,2,hold,0,44,Investigate the convergence of (−1) to the n divided by n.
+172,2,hold,1,44,Do alternating signs prevent a sequence from settling when its absolute size tends to zero?
+173,2,hold,0,45,"Find the upper and lower limiting values of a sequence cycling through zero, one, and two."
+173,2,hold,1,45,Compute the limsup and liminf for a repeated three-term pattern.
+174,2,hold,0,46,"When all even terms tend to a and all odd terms tend to b, when is the sequence convergent?"
+174,2,hold,1,46,What must be true of the two parity subsequences for the full list to approach one value?
+175,2,hold,0,47,Show that sin x has no finite limit at positive infinity.
+175,2,hold,1,47,Find arbitrarily large arguments giving incompatible values of the sine function.
+184,2,hold,0,56,"For x in the open unit interval, what does x to the nth power approach?"
+184,2,hold,1,56,Determine pointwise convergence of the successive powers of a fixed number strictly between zero and one.
+185,2,hold,0,57,Does x to the nth power converge uniformly on the closed unit interval?
+185,2,hold,1,57,Can a single index make the errors of the power functions small everywhere including points near one?
+186,2,hold,0,58,Find the pointwise limit of x divided by n on the real line.
+186,2,hold,1,58,"For each fixed real argument, where do the values of the functions x over n settle?"
+187,2,hold,0,59,"If a convergent sequence satisfies a next term equal to half the current term plus two, find its limit."
+187,2,hold,1,59,Which value can survive repeated replacement by one half of the input plus two if convergence is given?
+188,2,hold,0,60,Can uniform convergence of continuous functions produce a discontinuous limit?
+188,2,hold,1,60,Does continuity survive passage to a uniformly approached function?
+189,2,hold,0,61,Determine whether n divided by n plus x converges uniformly for all positive x.
+189,2,hold,1,61,Can the approximation by one be equally accurate across the entire positive half-line as n grows?
+190,2,hold,0,62,Study the iterates formed by repeatedly taking the square root of a positive number.
+190,2,hold,1,62,Which number attracts repeated square roots starting above zero?
+191,2,hold,0,63,"If every term lies within one over n of a fixed number c, what follows?"
+191,2,hold,1,63,Deduce convergence from an error bound shrinking like the reciprocal of the index.
+200,3,hold,0,8,Use a change of variable to integrate 2x cos(x squared).
+200,3,hold,1,8,Recognize the derivative of the inner square in the product with cosine and recover a primitive.
+201,3,hold,0,9,Evaluate the integral of x divided by one plus x squared.
+201,3,hold,1,9,Find an antiderivative by setting the new variable equal to the quadratic denominator.
+202,3,hold,0,10,Find a substitution for the square root of one minus x squared in an area calculation.
+202,3,hold,1,10,Which trigonometric change simplifies a semicircle's area integral?
+203,3,hold,0,11,What happens to the bounds zero and three when substituting u=x squared in a definite integral?
+203,3,hold,1,11,"Translate the endpoints of an accumulation over [0,3] into the squared coordinate."
+204,3,hold,0,12,Integrate the reciprocal of the product x log x for x above one.
+204,3,hold,1,12,Which repeated logarithm differentiates to one over x times the natural logarithm of x in the denominator?
+205,3,hold,0,13,Compute the integral of exp(x) divided by one plus exp(x).
+205,3,hold,1,13,Recognize the derivative of a logarithm in a ratio involving an exponential and its sum with one.
+206,3,hold,0,14,How can rescaling x simplify the integral of one over four plus x squared?
+206,3,hold,1,14,Reduce the primitive of a reciprocal quadratic to the inverse tangent formula by a substitution.
+207,3,hold,0,15,Evaluate the area under 1/sqrt(1−x) between zero and one.
+207,3,hold,1,15,Use a substitution to add up the reciprocal square-root singularity on the unit interval.
+216,3,hold,0,24,Differentiate the area function obtained by accumulating f from zero to x.
+216,3,hold,1,24,"As the upper endpoint moves at unit speed, what is the rate of change of the definite integral?"
+217,3,hold,0,25,"Recover net change of a function from its derivative on [a,b]."
+217,3,hold,1,25,Which difference of endpoint values equals the signed area under a derivative?
+218,3,hold,0,26,A continuous function is positive throughout an interval. What sign does its definite integral have?
+218,3,hold,1,26,Can the accumulation of a strictly positive density over a nonempty interval vanish?
+219,3,hold,0,27,How does reversing the lower and upper bounds affect an integral?
+219,3,hold,1,27,Compare signed accumulation from left to right with the same accumulation in reverse.
+220,3,hold,0,28,What is the derivative of the integral from x to a fixed endpoint of f(t)?
+220,3,hold,1,28,"When only the lower boundary increases, how does the accumulated signed area change?"
+221,3,hold,0,29,Find the rate of change of the integral from zero to x squared of sin t.
+221,3,hold,1,29,Apply the chain rule to an area function whose moving endpoint is the square of its argument.
+222,3,hold,0,30,How does splitting an interval at an interior point affect a definite integral?
+222,3,hold,1,30,Can two adjacent signed areas be added to get the total accumulation?
+223,3,hold,0,31,Prove that two antiderivatives of the same function differ by a constant on an interval.
+223,3,hold,1,31,"If two primitives have identical slopes everywhere, how can their vertical positions differ?"
+232,3,hold,0,40,Find the area enclosed by y=x and y=x squared between their intersections.
+232,3,hold,1,40,Accumulate the vertical gap between the line and parabola on the unit interval.
+233,3,hold,0,41,Compute the average value of x squared over the interval from zero to three.
+233,3,hold,1,41,What constant height gives a rectangle with the same base and area as the given parabola segment?
+234,3,hold,0,42,"Use the disk method to find the volume generated by revolving y=x about the horizontal axis on [0,1]."
+234,3,hold,1,42,Add circular cross sections to measure the solid swept out by the unit line segment above the axis.
+235,3,hold,0,43,Which integral gives the arc length of the curve y=x squared between zero and one?
+235,3,hold,1,43,Set up the sum of infinitesimal distances along the unit segment of the parabola.
+236,3,hold,0,44,"Find the total area between the graph of x cubed and the axis on [−1,1]."
+236,3,hold,1,44,Why must the two lobes be made positive before adding the areas under the cubic?
+237,3,hold,0,45,How do cylindrical shells give the volume formed by revolving a region around the vertical axis?
+237,3,hold,1,45,Express a solid's volume as accumulated circumference times height times radial thickness.
+238,3,hold,0,46,Compute the area of a disk using polar coordinates.
+238,3,hold,1,46,Add thin rings from the center to the outer radius to recover the area of a circle.
+239,3,hold,0,47,What integral would give the first moment of a unit density region about the horizontal axis?
+239,3,hold,1,47,How should each small area be weighted by its vertical coordinate to obtain the region's first moment?
+248,3,hold,0,56,Evaluate the integral of an odd continuous function over a symmetric interval.
+248,3,hold,1,56,How much signed area remains when contributions at opposite arguments cancel?
+249,3,hold,0,57,How does symmetry simplify the integral of an even function from minus a to a?
+249,3,hold,1,57,Express the total accumulation on a centered interval using its positive half.
+250,3,hold,0,58,Reverse the order of the two area sums over the triangle zero less than y less than x less than one.
+250,3,hold,1,58,Write new iterated bounds by slicing the unit triangular region in the other direction.
+251,3,hold,0,59,What factor enters the area element when changing from Cartesian to polar coordinates?
+251,3,hold,1,59,Which Jacobian scales each tiny radial and angular rectangle in a double integral?
+252,3,hold,0,60,Compute the double integral of xy over a unit square.
+252,3,hold,1,60,Accumulate the product of the two coordinates independently across the square with side one.
+253,3,hold,0,61,Can a double integral of a separated product over a rectangle be factored?
+253,3,hold,1,61,When does adding f(x)g(y) over a rectangular domain reduce to two one-dimensional areas multiplied together?
+254,3,hold,0,62,Set up the volume integral for a sphere in spherical coordinates.
+254,3,hold,1,62,Which radial and angular bounds and volume element sum up a full ball?
+255,3,hold,0,63,How does the substitution x=a+b−t transform an integral from a to b?
+255,3,hold,1,63,Use reflection of the area variable about the midpoint to express the same area with reversed arguments.
+264,4,hold,0,8,One of two identical coupled pendulums starts at rest. How long before it takes most of the energy?
+264,4,hold,1,8,Use the splitting between collective frequencies to estimate transfer time from the moving pendulum to its initially still partner.
+265,4,hold,0,9,Why does the envelope of a weakly coupled pair of vibrating strings rise and fall slowly?
+265,4,hold,1,9,Explain the beats seen in one string when its nearly tuned neighbor can exchange energy through a shared bridge.
+266,4,hold,0,10,Two spring carts move together with equal amplitude. Is energy stored in the central connector?
+266,4,hold,1,10,"If identical linked sliders have the same displacement at every instant, how much elastic energy lies in their link?"
+267,4,hold,0,11,A pair of tuning forks share a flexible support. What sets the beat frequency?
+267,4,hold,1,11,Relate the slow envelope of two mechanically linked forks to the separation of their free vibration rates.
+268,4,hold,0,12,What happens to the energy transfer period if a weak connecting spring is made softer?
+268,4,hold,1,12,"For nearly independent identical vibrators, predict how reducing the elastic link changes the time for motion to pass between them."
+269,4,hold,0,13,Can a pure normal mode of two identical linked pendulums produce slow beating?
+269,4,hold,1,13,Will the amplitude envelope move between two equally tuned swinging masses if only a single collective frequency is excited?
+270,4,hold,0,14,One mass of a coupled pair is displaced and released. How are both normal coordinates excited?
+270,4,hold,1,14,Express a one-sided initial displacement of two symmetric linked carts as in-phase and out-of-phase motions.
+271,4,hold,0,15,How does detuning the two pendulums affect the maximum energy passed between them?
+271,4,hold,1,15,"If the lengths of two weakly linked swinging bobs differ, can the initially quiet one capture all the motion?"
+280,4,hold,0,24,Increasing the spring between two identical wall-mounted masses stiffens which vibration mode?
+280,4,hold,1,24,"If the coupling spring is strengthened, which of the in-phase and opposed motions speeds up?"
+281,4,hold,0,25,What happens to the two natural frequencies when the joining spring is removed from identical pendulums?
+281,4,hold,1,25,Explain why two collective vibration rates become equal as identical bobs cease to interact.
+282,4,hold,0,26,"If one end mass of a spring chain becomes very heavy, where does the fast mode concentrate?"
+282,4,hold,1,26,"In a pair with widely different inertias, which cart moves more in the higher frequency motion?"
+283,4,hold,0,27,How do both normal frequencies scale if every spring constant in a chain is multiplied by four?
+283,4,hold,1,27,Predict the effect of quadrupling every elastic stiffness on the free vibration rates of linked masses.
+284,4,hold,0,28,What happens to the in-phase frequency if both pendulum lengths are doubled but the cross spring remains relaxed in that motion?
+284,4,hold,1,28,Find the change in the collective swing rate when identical pendulums are lengthened equally.
+285,4,hold,0,29,How does one loose support alter the lowest mode of an otherwise symmetric pair of vibrating carts?
+285,4,hold,1,29,A wall spring on only one side softens. Predict the change in the slow collective vibration of the two masses.
+286,4,hold,0,30,"As two interacting oscillator frequencies approach one another, why can their resonance peaks avoid crossing?"
+286,4,hold,1,30,Explain frequency repulsion when the natural rates of two mechanically connected resonators are tuned through equality.
+287,4,hold,0,31,What happens to the faster mode when the link between two small vibrating blocks becomes almost rigid?
+287,4,hold,1,31,Consider the free vibration that stretches a connector as its stiffness grows without bound.
+296,4,hold,0,40,Describe the lowest standing wave of three identical masses joined between fixed ends.
+296,4,hold,1,40,"In the slowest vibration of a fixed chain of three beads, which bead has the largest amplitude?"
+297,4,hold,0,41,"For two neighboring atoms joined by elastic bonds, compare acoustic and optical motion at long wavelength."
+297,4,hold,1,41,How do the two sites in each cell of a vibrating diatomic chain move in the two branches near zero wave number?
+298,4,hold,0,42,What sets the maximum allowed vibration frequency of a uniform discrete mass chain?
+298,4,hold,1,42,Why does a string modeled as equally spaced spring-linked beads have a highest free vibration rate?
+299,4,hold,0,43,How are allowed wave numbers selected for a vibrating ring of identical linked masses?
+299,4,hold,1,43,Apply periodic closure to the mode patterns of a loop of spring-connected beads.
+300,4,hold,0,44,Why is the central bead stationary in an antisymmetric vibration of a three-bead chain?
+300,4,hold,1,44,Use left-right symmetry to explain a node at the middle mass of three linked sliders.
+301,4,hold,0,45,What changes in the collective modes if a fixed end of a spring chain is freed?
+301,4,hold,1,45,Compare standing vibration patterns of a row of beads under clamped and free end conditions.
+302,4,hold,0,46,A light defect is inserted in a vibrating lattice. Can a high frequency motion be localized nearby?
+302,4,hold,1,46,Why might one unusually light mass in a spring chain support a vibration concentrated around that site?
+303,4,hold,0,47,Derive the dispersion relation for a line of identical masses with nearest neighbor springs.
+303,4,hold,1,47,How does the free vibration frequency of a bead chain vary with the wavelength of the displacement pattern?
+312,4,hold,0,56,Two pendulums hang from the same movable support. How can the swing of one start the other?
+312,4,hold,1,56,Which motion of a common suspension transfers oscillatory energy between two bobs?
+313,4,hold,0,57,"For a double pendulum near the vertical, how many small-angle normal motions are possible?"
+313,4,hold,1,57,Count the characteristic vibration patterns when two linked pendulum arms have small independent angular departures.
+314,4,hold,0,58,"In the lowest mode of a double pendulum, do its arms lean to the same side?"
+314,4,hold,1,58,Compare the signs of the two small angular deviations for the slow swing of a serial pendulum pair.
+315,4,hold,0,59,What initial speeds give a pure fast mode of two identical linked carts starting at equilibrium?
+315,4,hold,1,59,How should opposite kicks be chosen to suppress the slow motion of symmetric spring-connected masses?
+316,4,hold,0,60,"If two strings are coupled by a movable bridge, why can a plucked string set the other vibrating?"
+316,4,hold,1,60,Identify the channel carrying periodic motion from one string to a similarly tuned neighbor.
+317,4,hold,0,61,Two identical pendulums are linked close to their pivots. How does lowering the attachment affect their frequency splitting?
+317,4,hold,1,61,What happens to the separation of collective swing rates as the connecting spring acts farther down each rod?
+318,4,hold,0,62,Which normal pattern of a three-mass system leaves both outer beads moving together and the center opposite?
+318,4,hold,1,62,Describe the symmetric higher vibration of three equal neighboring sliders linked by springs.
+319,4,hold,0,63,What initial displacement pattern excites no relative motion between two identical resonators?
+319,4,hold,1,63,How must linked oscillators be released to keep their connector unstretched throughout the vibration?
+328,5,hold,0,8,A skater pulls her arms inward on frictionless ice. How does her spin rate change?
+328,5,hold,1,8,Why does a spinning skater speed up when her mass moves closer to the axis with no external torque?
+329,5,hold,0,9,Two coaxial disks lock together. Find their common angular speed.
+329,5,hold,1,9,"If a spinning flywheel grips a stationary one on the same shaft, what speed do they share afterward?"
+330,5,hold,0,10,A lump of clay sticks to the rim of a rotating wheel. What is the final spin?
+330,5,hold,1,10,Use the angular momentum balance for a stationary mass captured at the edge of a spinning disk.
+331,5,hold,0,11,When is angular momentum about a fixed point conserved for a rigid object?
+331,5,hold,1,11,Which condition on the external turning moment keeps the body's rotational momentum constant?
+332,5,hold,0,12,A person walks toward the center of a freely rotating platform. What happens to the platform speed?
+332,5,hold,1,12,Explain why stepping inward on an isolated turntable changes the angular velocity.
+333,5,hold,0,13,Can angular momentum be nonparallel to angular velocity for an asymmetric solid?
+333,5,hold,1,13,Under what spin orientation does a rigid object's momentum vector fail to align with its rotation axis?
+334,5,hold,0,14,A uniform rod initially at rest is struck near its tip. Find the angular impulse about the center.
+334,5,hold,1,14,How much rotational momentum is delivered to the midpoint of a bar by a brief off-center blow?
+335,5,hold,0,15,What angular momentum does a wheel of known inertia carry at a given speed?
+335,5,hold,1,15,Express the rotational momentum of an axially symmetric rotor in terms of its spin rate.
+344,5,hold,0,24,A cylinder rolls without slipping. Relate its center speed to its angular speed.
+344,5,hold,1,24,How does the rim radius convert a rolling drum's spin into forward motion?
+345,5,hold,0,25,"Which reaches the bottom first, a rolling solid sphere or a ring of equal radius?"
+345,5,hold,1,25,Compare downhill accelerations of a ball and a hoop when neither slides.
+346,5,hold,0,26,What fraction of a rolling disk's energy is rotational?
+346,5,hold,1,26,Separate the kinetic energy of a wheel moving without slip into center motion and spin.
+347,5,hold,0,27,Locate the instantaneous axis of a wheel rolling along level ground.
+347,5,hold,1,27,Which line through a rolling tire has zero velocity relative to the floor at that instant?
+348,5,hold,0,28,Find the speed of the top point of a wheel rolling without slip.
+348,5,hold,1,28,Compare the ground speed of the upper rim with that of the rolling wheel's hub.
+349,5,hold,0,29,What direction does static friction act on a passive sphere rolling down a slope?
+349,5,hold,1,29,Identify the contact force that supplies angular acceleration to a ball descending an incline.
+350,5,hold,0,30,A spinning ball is placed on a rough floor. When does it start rolling without slipping?
+350,5,hold,1,30,Determine when sliding ceases as friction adjusts both translation and spin of a sphere.
+351,5,hold,0,31,A spool is pulled by a string wound around its inner hub. Which direction will it roll?
+351,5,hold,1,31,How does the angle of a pull on the inner winding decide the motion of a reel on a rough table?
+360,5,hold,0,40,How much work does a constant torque do over a quarter turn?
+360,5,hold,1,40,Calculate energy transferred by a steady twisting moment through ninety degrees.
+361,5,hold,0,41,What power must a motor supply to turn a shaft against a specified torque at steady angular speed?
+361,5,hold,1,41,Relate the rate of mechanical work of a spinning drive to its resisting moment and speed.
+362,5,hold,0,42,A flywheel doubles its spin rate. How does its stored kinetic energy change?
+362,5,hold,1,42,"With inertia fixed, what energy factor accompanies twice as many turns per second?"
+363,5,hold,0,43,A rod is released from horizontal about a hinge. Find its angular speed at the lowest point.
+363,5,hold,1,43,Convert the loss in height of a hinged uniform bar into spin energy as it reaches vertical.
+364,5,hold,0,44,What energy is lost when two spinning disks stick together on a common axis?
+364,5,hold,1,44,Compare total rotational kinetic energy before and after an inelastic clutch engagement.
+365,5,hold,0,45,Compute the kinetic energy of a rigid body rotating about an arbitrary axis through its center.
+365,5,hold,1,45,How does the inertia tensor combine with the spin vector to give mechanical energy of rotation?
+366,5,hold,0,46,A brake brings a wheel to rest. How much heat is produced?
+366,5,hold,1,46,Convert the initial spin energy of a stopped flywheel into dissipated thermal energy.
+367,5,hold,0,47,How fast must a hoop spin to store a prescribed amount of energy?
+367,5,hold,1,47,"Given its mass and radius, determine a ring's angular speed from its rotational kinetic energy."
+376,5,hold,0,56,Write Euler's equations in the principal axes of a freely rotating asymmetric body.
+376,5,hold,1,56,How do the three body-fixed angular velocity components evolve in the absence of torque?
+377,5,hold,0,57,Under what condition does a free rigid body spin steadily without wobble?
+377,5,hold,1,57,Which axes allow a solid to maintain constant body-frame angular velocity without external moments?
+378,5,hold,0,58,A light rope unwinds from a massive pulley. Why do the tensions differ across it?
+378,5,hold,1,58,Relate unequal string forces on either side of a wheel to its rotational acceleration.
+379,5,hold,0,59,A horizontal disk is struck by an off-center impulse. Separate translation from rotation.
+379,5,hold,1,59,How does a brief blow away from the center divide motion into travel of the center and spin?
+380,5,hold,0,60,"For a fixed axis, derive the angular acceleration of a rigid pendulum at a given tilt."
+380,5,hold,1,60,Compute the instantaneous turning acceleration of a pivoted bar using its weight and mass distribution.
+381,5,hold,0,61,A rigid plate rotates around a fixed point. Find the acceleration of a marked corner.
+381,5,hold,1,61,Combine inward and tangential accelerations for a corner of a turning flat object.
+382,5,hold,0,62,How does a motor's torque determine a rotor's time to reach a target angular speed?
+382,5,hold,1,62,"Given the shaft inertia and a constant drive moment, estimate spin-up time."
+383,5,hold,0,63,A door is pushed at its center rather than the handle. Compare its initial angular acceleration.
+383,5,hold,1,63,"If the same transverse push acts halfway to the hinges, how does the door begin to turn?"
+392,6,hold,0,8,Find the potential at the midpoint of two equal and opposite point charges.
+392,6,hold,1,8,Do the scalar potential contributions from opposite charges cancel halfway between them?
+393,6,hold,0,9,What work is required to bring a positive charge from infinity toward another fixed positive charge?
+393,6,hold,1,9,Determine the increase in electric potential energy as two like charges are assembled from far apart.
+394,6,hold,0,10,Can the electric potential be zero at a point where the field is nonzero?
+394,6,hold,1,10,Give a stationary charge arrangement with zero voltage at a location that still exerts an electrical force.
+395,6,hold,0,11,How are equipotential surfaces oriented relative to static field lines?
+395,6,hold,1,11,"In a region with fixed charges, what angle does an electric field line make with a constant voltage surface?"
+396,6,hold,0,12,Compute the voltage a distance r from an isolated point charge.
+396,6,hold,1,12,"With the zero chosen at infinity, how does the electric potential of a stationary charge vary with radius?"
+397,6,hold,0,13,How much work is done moving a charge along an equipotential surface?
+397,6,hold,1,13,What energy change occurs if a test charge travels between two points at the same electric potential?
+398,6,hold,0,14,What is the static potential inside a uniformly charged thin spherical shell?
+398,6,hold,1,14,Describe how the voltage varies from the center to the inner surface of a charged shell.
+399,6,hold,0,15,A proton moves through a known potential drop. How much kinetic energy does it gain?
+399,6,hold,1,15,Relate a positive elementary charge's gain in motion to the voltage difference in a static field.
+408,6,hold,0,24,How does doubling plate separation affect the capacitance of parallel metal plates?
+408,6,hold,1,24,What happens to charge stored per volt if the gap in a flat capacitor is doubled?
+409,6,hold,0,25,A dielectric fills an isolated charged capacitor. What happens to its voltage?
+409,6,hold,1,25,"With the leads disconnected, how does inserting an insulator between charged plates alter their potential difference?"
+410,6,hold,0,26,Find the energy stored in a capacitor charged to voltage V.
+410,6,hold,1,26,How much work is needed to build the final charge on two plates of known capacitance?
+411,6,hold,0,27,What is the equivalent capacitance of two capacitors in series?
+411,6,hold,1,27,How much charge per applied volt is stored by two capacitors joined end to end?
+412,6,hold,0,28,Two charged capacitors are joined in parallel. What is the final common voltage?
+412,6,hold,1,28,"After connecting like plates of two isolated capacitors, how is their shared potential determined by conserved charge?"
+413,6,hold,0,29,How does increasing plate area change the capacitance at fixed spacing?
+413,6,hold,1,29,Predict the change in charge capacity of a parallel plate device when its facing surfaces are enlarged.
+414,6,hold,0,30,What is the electric energy density between the plates of a vacuum capacitor?
+414,6,hold,1,30,Relate the energy per unit volume in a charged plate gap to the square of its static field.
+415,6,hold,0,31,What attractive pressure acts between oppositely charged capacitor plates?
+415,6,hold,1,31,Find the electrical force per unit area pulling two parallel charged conductors together.
+424,6,hold,0,40,Where does excess charge reside on an isolated metal sphere at equilibrium?
+424,6,hold,1,40,"After static equilibrium is reached, can extra charge remain in the bulk of a solid conductor?"
+425,6,hold,0,41,Why must the electric field just outside a charged conductor be normal to its surface?
+425,6,hold,1,41,What would a tangential electrical force do to free charges on a metal surface at rest?
+426,6,hold,0,42,A point charge sits inside a hollow conductor. What total charge appears on the inner wall?
+426,6,hold,1,42,Determine the net charge on a cavity surface required to keep the electric field inside the metal zero.
+427,6,hold,0,43,Why is the surface charge density often greater near a sharp conducting tip?
+427,6,hold,1,43,Relate strong local electric fields near a pointed metal object to its equilibrium charge distribution.
+428,6,hold,0,44,Two connected metal spheres have different radii. Which surface has greater electric field in equilibrium?
+428,6,hold,1,44,"For distant conducting balls sharing a potential, compare the fields just outside the smaller and larger ball."
+429,6,hold,0,45,What is the force on a point charge near a grounded infinite metal plane?
+429,6,hold,1,45,Use a mirror charge to find the attraction between a stationary charge and an earthed flat conductor.
+430,6,hold,0,46,How does a nearby charged rod polarize an uncharged conductor without contact?
+430,6,hold,1,46,Describe the separation of mobile charges in a neutral metal object placed in a static external field.
+431,6,hold,0,47,Can different points of one connected conductor have different voltages at equilibrium?
+431,6,hold,1,47,Why must a metal body with no motion of free charges have one potential throughout?
+440,6,hold,0,56,"With fixed voltages on two large plates, how does potential vary across the empty gap?"
+440,6,hold,1,56,Find the static voltage profile between two parallel conducting surfaces at different prescribed potentials.
+441,6,hold,0,57,When does the electric potential obey Laplace's equation?
+441,6,hold,1,57,Which equation governs the voltage in a region containing no charge at equilibrium?
+442,6,hold,0,58,How is the static field vector obtained from a potential function?
+442,6,hold,1,58,Which spatial derivative of electric potential gives the force per unit positive charge at rest?
+443,6,hold,0,59,What boundary conditions determine the potential uniquely in an empty conducting cavity?
+443,6,hold,1,59,"If every wall voltage is prescribed, can two different static potential distributions solve the same interior problem?"
+444,6,hold,0,60,A dielectric slab is polarized uniformly. Where are its bound charges?
+444,6,hold,1,60,Identify the surfaces carrying polarization charge in a slab exposed to a constant electric field.
+445,6,hold,0,61,What is the jump of the normal electric displacement at a dielectric boundary with free surface charge?
+445,6,hold,1,61,Relate the free charge sheet at an insulating interface to the normal component of the displacement field.
+446,6,hold,0,62,Can a test charge gain energy on a closed path through a static electric field?
+446,6,hold,1,62,Evaluate the total electrical work around a closed route when all source charges are stationary.
+447,6,hold,0,63,How is electric potential related to charge density in Poisson's equation?
+447,6,hold,1,63,Which local curvature of the voltage function reveals a stationary volume charge distribution?
+456,7,hold,0,8,A north pole approaches a conducting ring. Which way does the current flow as seen from the magnet?
+456,7,hold,1,8,Find the current direction in a metal loop as a magnet's north end comes closer to it.
+457,7,hold,0,9,What happens to the induced current when a magnet is pulled away instead of pushed toward a coil?
+457,7,hold,1,9,How does reversing the relative motion of a magnet and winding affect the sign of the generated current?
+458,7,hold,0,10,A field directed into a page increases through a wire circle. Determine the induced current direction.
+458,7,hold,1,10,Does an increasing inward magnetic flux drive clockwise or counterclockwise current in the surrounding loop?
+459,7,hold,0,11,Why does a conducting ring repel a magnet approaching it?
+459,7,hold,1,11,Use the response of a closed loop to increasing magnetic flux to explain the force on an incoming magnet.
+460,7,hold,0,12,What magnetic field is produced by a loop when the external field through it weakens?
+460,7,hold,1,12,"As applied flux decreases, does the resulting current reinforce or oppose the original field?"
+461,7,hold,0,13,Why is the minus sign necessary in Faraday's law?
+461,7,hold,1,13,Explain how conservation of energy constrains the direction of a current driven by changing flux.
+462,7,hold,0,14,A conducting loop enters then exits a region of uniform magnetism. Compare current directions.
+462,7,hold,1,14,"When a moving wire frame crosses opposite edges of a magnetic region, how does its induced current reverse?"
+463,7,hold,0,15,What happens to the force on a departing magnet when a conducting ring is cut open?
+463,7,hold,1,15,Does breaking the current path affect the magnetic drag on a magnet leaving a loop?
+472,7,hold,0,24,An ideal transformer has twice as many secondary turns as primary turns. Find the voltage ratio.
+472,7,hold,1,24,How does a twofold winding ratio change the alternating voltage transferred by a shared magnetic core?
+473,7,hold,0,25,Why is no sustained secondary voltage generated when the primary of a transformer carries steady direct current?
+473,7,hold,1,25,What happens to the flux change in the second winding once a constant primary current has settled?
+474,7,hold,0,26,How does a step-up transformer change current when power losses are negligible?
+474,7,hold,1,26,"If the secondary winding develops a larger alternating voltage, what happens to its output current at fixed power?"
+475,7,hold,0,27,What property of a common iron core improves coupling between two coils?
+475,7,hold,1,27,How does a magnetic core help changing flux from one winding link the other?
+476,7,hold,0,28,How can a transformer change an alternating voltage without a direct metal connection between windings?
+476,7,hold,1,28,Describe the role of time-varying magnetic flux in transferring energy between electrically isolated coils.
+477,7,hold,0,29,What determines the sign of the voltage generated in a reversed secondary winding?
+477,7,hold,1,29,"If one coil is wound in the opposite sense on a common core, how does the induced polarity change?"
+478,7,hold,0,30,A sinusoidal magnetic flux links a transformer winding. How does frequency affect the rms emf?
+478,7,hold,1,30,"With the peak flux fixed, what happens to the alternating coil voltage as the core cycles faster?"
+479,7,hold,0,31,Why can leakage flux reduce the output voltage of a transformer?
+479,7,hold,1,31,Explain how magnetic lines from one coil that miss the other diminish voltage transfer.
+488,7,hold,0,40,Why does a magnet fall slowly through a copper pipe?
+488,7,hold,1,40,Explain how currents set up in a metal tube oppose the motion of a falling magnet.
+489,7,hold,0,41,A metal plate swings through a magnetic gap. Why does it slow down?
+489,7,hold,1,41,Which circulating currents in a moving conductor produce a braking force between magnet poles?
+490,7,hold,0,42,Why are transformer cores often made of insulated thin sheets?
+490,7,hold,1,42,How does lamination reduce losses from currents driven inside iron by changing magnetic flux?
+491,7,hold,0,43,How do slots in a conducting disk affect magnetic braking?
+491,7,hold,1,43,Predict the drag change when cuts interrupt circulating currents in a disk passing through a magnetic field.
+492,7,hold,0,44,Why can an alternating magnetic field heat a metal pan?
+492,7,hold,1,44,Describe how currents driven in a conducting vessel by varying flux produce thermal energy.
+493,7,hold,0,45,What provides the energy dissipated as heat in an eddy current brake?
+493,7,hold,1,45,Trace the source of resistive heating in a conductor being slowed by a stationary magnet.
+494,7,hold,0,46,Does a stationary conducting plate in a steady magnetic field support persistent eddy currents after transients decay?
+494,7,hold,1,46,Is any circulating current generated in an ordinary metal sheet when both the field and its geometry are fixed?
+495,7,hold,0,47,How does lowering the resistance of a closed ring affect magnetic drag at low speed?
+495,7,hold,1,47,"For the same slowly changing linked flux, relate loop resistance to the force opposing magnet motion."
+504,7,hold,0,56,Two coils share flux. How does the rate of current change in the first set the emf in the second?
+504,7,hold,1,56,Express the voltage induced in a neighboring winding using mutual inductance and the source current slope.
+505,7,hold,0,57,What does the mutual inductance of two stationary coils measure?
+505,7,hold,1,57,How is secondary magnetic flux linkage per unit primary current defined for a pair of windings?
+506,7,hold,0,58,A changing magnetic field is confined to a circular region. Find the circulating electric field outside it.
+506,7,hold,1,58,Use a circular path surrounding a region of varying magnetic flux to determine the nonconservative electric field.
+507,7,hold,0,59,Can an induced electric field exist without a conducting loop?
+507,7,hold,1,59,"If no wire surrounds a changing magnetic flux, is the electric circulation around it still nonzero?"
+508,7,hold,0,60,What is the line integral of electric field around a circuit enclosing time varying magnetic flux?
+508,7,hold,1,60,Connect the electric circulation along a closed path to the rate of change of the magnetic field through it.
+509,7,hold,0,61,A current pulse flows through one of two nearby loops. When does the other loop register a voltage?
+509,7,hold,1,61,"Which parts of a rise, a flat top, and a fall of primary current produce an emf nearby?"
+510,7,hold,0,62,How does turning one of two coils through a right angle affect their mutual flux linkage?
+510,7,hold,1,62,Why can a perpendicular secondary loop receive little voltage from a changing current in the primary?
+511,7,hold,0,63,How is induced emf related to the total charge passing through a resistive loop during a fixed flux change?
+511,7,hold,1,63,Find the net charge driven round a resistive ring when the magnetic flux switches between two specified values.

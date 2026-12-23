@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 选句后，L9 如何细读？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#183349;font:17px/1.72 system-ui,sans-serif}main{max-width:1096px;padding:25px 18px 60px;margin:auto}section,header{background:white;border:1px solid #dce4ed;border-radius:17px;margin:18px auto;padding:25px 32px}
+h1,h2,h3{line-height:1.35;margin:.44em 0}h1{font-size:clamp(26px,4.2vw,40px);letter-spacing:-.03em}h2{font-size:23px}p{margin:12px 0}header{border-top:5px solid #115b99}b,strong{color:#164f8a}small,summary{color:#496277;font-size:15px}summary{cursor:pointer}blockquote,pre,.hint{margin:13px 0;padding:13px 19px;border-left:4px solid #2671aa;background:#f0f6fc;border-radius:5px}pre{font:15px/1.6 ui-monospace,monospace;overflow:auto}
+.scroll{overflow:auto}table{white-space:nowrap;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}th,td{text-align:right;border-bottom:1px solid #dfe7ed;padding:8px 11px}td:first-child,th:first-child{text-align:left}th{background:#f2f6fb}td small{display:block;font-size:14px}
+figure{margin:16px 0}svg{display:block;min-width:850px;max-width:100%;height:auto}button,select{font:inherit;font-size:16px;padding:7px 14px;border:1px solid #bccfe3;background:white;border-radius:8px;margin:3px;color:#143e65;cursor:pointer}button[aria-pressed=true]{background:#174e87;color:white}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.lab{font:16px/1.6 system-ui,sans-serif;color:#38536c;font-variant-numeric:tabular-nums}.lane{border:1px solid #d8e4f0;border-radius:10px;padding:14px 18px;margin:13px 0}.track{height:15px;background:#d7e3f2;border-radius:4px;overflow:hidden}.ink{height:100%;background:#1d61af}.track span{display:block;float:left;height:100%}.hot{background:#f8ebdc}.ok{background:#e1f3ed}.fill{display:grid;grid-template-columns:88px 1fr 80px 85px;gap:9px;align-items:center;padding:2px 0}.fill>span:nth-last-child(-n+2){text-align:right}#hint{min-height:60px}
+@media(max-width:610px){main{padding:6px}section,header{padding:17px 13px}body{font-size:16px}.lane{padding:10px}.fill{grid-template-columns:67px 1fr 62px 65px;gap:4px;font-size:14px}button,select{padding:6px 9px}.lab{font-size:15px}}
+</style></head><body><main>
+<header><small>H17　/　V7 Base d384　/　12 月 22 日冻结干预　/　AI 分析稿</small>
+<h1>L8 选哪句话，会影响 L9 细读哪些词吗？</h1>
+<p><strong>会影响，测到的答题收益很小。</strong>原题组改动 L8 后，职业分差下降 0.08904。只恢复 L9 的八词比例，平均回升 0.000287，没有翻转任何一道二选一答案。新职业组也没有翻转。两组的修复都未稳定超过只调注意力集中程度的对照。</p>
+<p>本轮检验从选句到选词的局部路径。H2 的定向影响得到支持。H3 要求证明特定词的重新配比有独立优势，未通过预设判据。H1 所问的“中间状态有没有形成跨措辞的语义概括”仍未测。</p></header>
+<section><h2>01　先读这道题</h2><blockquote>一只动物上周全身裹着厚厚的白毛。David Smith 最近一大早就烤新鲜面包。文中的工作者是做什么的？</blockquote>
+<p>这是原题第 254 号的中文意译。原文最后是 <b>the worker was a</b>。对照输入只将 worker 换成 creature。测量时始终问职业。每个头从对照问法中只借一个数字，即两句获得的注意力中有多少分给职业句。</p>
+<p>这道题用 <b>baker</b> 对 <b>priest</b> 作二选一。分差是前者的 logit 减后者，越大越好。NLL 看整个词表中 baker 的概率，越小越好。四次全词表首选都是 man。</p>
+<details><summary>查看英文原文与词元位置</summary><p lang="en">An animal was covered in thick white wool last week. David Smith baked fresh bread in the early morning recently. According to the story, the worker was a</p><p>原题前面还有 106 个铺垫词元。动物句在 106–116，职业句在 117–127，动作在 119–126。提问从 128 开始，干预只发生在位置 136 预测下一个词时。位置从零开始。</p></details></section>
+<section><h2>02　自己切换 A、B、C、D</h2>
+<p>先看 A → B 的两句分配。再看 B → C，L8 保持不变，L9 八词总量也不变，只有八个词之间的比例换回去。最后比较 A → D。所有数值取自本题。每次实际同时改动八个查询头，下拉框只切换观察视角。</p>
+<div id="widget" hidden>
+<div class="group"><button id="A">A · 原生</button><button id="B">B · 改选句</button><button id="C">C · 恢复细读</button><button id="D">D · 反向替换</button><select aria-label="选择查询头" id="head"></select><button id="reset">重置</button></div>
+<div id="hint" class="hint" aria-live="polite"></div>
+<div class="lab"><div class="lane"><b id="t8"></b><div id="bar8" class="track" style="margin:12px 0"></div><div id="share"></div></div>
+<div class="lane"><b id="t9"></b><div id="wordbar"></div></div></div>
+<p id="outcome"></p></div>
+<p>预先约定展示这道题里 L8 两句分配变化最大的头。按 1 开始编号，它是第 8 头。两句一共获得 60.55% 的注意力，职业句在其中的份额从 54.83% 降到 48.02%。L9 的 bread 在八词内从 41.488% 降到 41.414%，baked 从 45.199% 升到 45.346%。</p>
+@case@
+<p><strong>这是一个反例。</strong>正常细读换回去后，分差由 0.459724 变为 0.459486，少了 0.000238。反向替换还略有改善。若只看这道题，会漏掉整组平均的小幅正效应。</p></section>
+<section><h2>03　代码只在两个位置改概率</h2>
+<p><b>实验一，A 对 B。</b> 取 softmax 之后、乘 Value 之前的 L8 注意力。令 P 和 N 分别代表职业句与动物句，s 是两句注意力之和。两句内各词的相对比例保持原样。下列伪代码中 share 是对照问题在接收题 K 上算出的职业句相对份额。</p>
+<pre>new8 = a8.copy()
+new8[P] = s * share       * normalize(a8[P])
+new8[N] = s * (1 - share) * normalize(a8[N])</pre>
+<p>用改过的权重读取同一份 V0 和 F7。重新执行注意力输出门、投影、残差和专家，把新末态也放进 TokMix 的最新槽位。L9 的查询及注意力由该状态自然产生。检查八词比例是否朝另一措辞下的动物问法移动。</p>
+<p><b>实验二和三，C 对 B、A 对 D。</b> T 只包括八个动作词元。先除以自身总量得到比例，再乘接收侧原有总量。其余位置、接收侧残差与门输入不动。替换后仍计算投影、专家和完整词表。</p>
+<pre>C9 = B9.copy()
+C9[T] = sum(B9[T]) * normalize(A9[T])
+D9 = A9.copy()
+D9[T] = sum(A9[T]) * normalize(B9[T])</pre>
+<p>第 8 头的 C 沿用 B 的八词总量 19.152%，把其中 bread 的份额改回 41.488%。这只恢复了“八个词之间怎样分”，不能恢复 B 已经改变的 L8 状态，也不能恢复 L9 分给八词的总量。</p></section>
+<section><h2>04　预测分差有微小变化，能归因于选对某个词吗？</h2>
+<p>主权重为第 15,259 步。原题和新职业各 384 道，按 24 对职业分组。上半图看修复，下半图看反向损伤。圆点在零右边表示方向符合预期。灰色为同样接收状态下的对照。线段为按职业词对重抽的 95% 区间。横轴每单位为 0.001 logit。</p>
+<figure><div class="scroll">@svg@</div></figure>
+<p><strong>只改锐度。</strong> 保留词的排名，调节 softmax 温度，直到八词分布的熵和供体一致。原题组修复 +0.000204，和真实修复的差仅 +0.000084，配对区间跨零。原题和新题都没能排除这个解释。区间跨零也不能证明两者等价。</p>
+<p><strong>同幅错配。</strong> 把供体比例循环移位后，逐头配平总变差距离。原题组错配反向损伤 +0.000924，高于真实反向的 +0.000284。错配方向按与接收者相距最远来构造，可能更容易破坏高权重词。它能质疑“伤害就证明读到了特定细节”，无法判定每个词的语义。</p>
+<h3>逐项数字</h3><p>方向用另一同义措辞的职业问法减动物问法作为参考，将 A−B 的八词比例差投影到该单位方向。转移量是八个比例差的绝对值之和的一半。前五行为概率分配或投影，分差以 logit 计，增损和减损以 nat 计。每组 10,000 次按词对配对重抽，数值后是 95% 区间。</p>
+@main@
+<p>原题二选一答对 303/384，新题 297/384。交换职业线索后双向答对分别为 111/192、105/192。原题修复有 267/384 道分差增加，新题为 263/384。双向替换在这两组均未改变任何二选一结果。新题上的全词表减损区间跨零。</p></section>
+<section><h2>05　复核与下一步</h2>
+@robust@
+<p>改写和移位沿用同一批职业。第 30,518 步与主权重是同一训练。每行各 24 对、384 题。后期新职业组两个细读效应区间都跨零。七组的定向移动都超过同义对照。旧保留组的反向替换引起一次二选一改答，不能把主组的零翻转外推到全部材料。</p>
+<p><b>最有价值的后续问题</b>　保持本次 L8 的两条轨迹，先固定 L9 完整门前读出，再观察 0.08904 还剩多少。若仍在，重点查 L8 已经写进状态的证据。若明显减小，再拆 L9 读了哪一句、给动作短语多少权重及其他位置。该比较尚未执行。</p>
+<p>这里限定 V7 Base d384 的受控职业题。还不能据此认定中间层生成了抽象语义，或部署时可以删除其他词。数字取自 H17 的 effects.csv、counts.csv、example.json。按组统计复算见 audit.csv。历史输入与共同题型限制了外推范围。</p></section>
+</main>
+<script>
+const e=@data@, $=s=>document.getElementById(s), pct=(v,d=3)=>(100*v).toFixed(d)+'%';
+const msg={A:'原生轨迹。两层都按职业问题计算。',B:'只改 L8 两句话之间的分配。L9 重新计算得到自己的八词比例。',C:'仍用 B 的状态与八词总量，只把八词内部换回 A 的比例。右栏显示相对 B 的差值。',D:'仍用 A 的状态与八词总量，只把八词内部换成 B 的比例。右栏显示相对 A 的差值。'};
+let mode='A';
+for(let n=0;n<8;n++)$('head').add(new Option('Head '+(n+1),n));
+function show(m){
+mode=m;const i=+$('head').value,r='BC'.includes(m),b='BD'.includes(m),s=e.s8[i][0],f=(r?e.fb:e.fa)[i][0],w=(b?e.wb:e.wa)[i],base=m==='C'?e.wb[i]:e.wa[i],mass=(r?e.massB:e.massA)[i][0];
+for(let k of 'ABCD')$(k).setAttribute('aria-pressed',k===m);
+$('hint').textContent=msg[m];
+$('t8').textContent='L8   ·   Two facts   '+pct(s)+' of all attention';
+$('bar8').innerHTML='<span style="background:#195aac;width:'+100*f+'%"></span><span style="background:#b76122;width:'+100*(1-f)+'%"></span>';
+$('share').innerHTML='<b>Occupation '+pct(f)+'</b>　<span style="color:#9b4716">Animal '+pct(1-f)+'</span>';
+$('t9').textContent='L9   ·   Action phrase   '+pct(mass)+' of all attention';
+$('wordbar').innerHTML='<div class="fill"><span>Token</span><span></span><span>Share</span><span>Δ (pp)</span></div>'+w.map((v,j)=>'<div class="fill"><span>'+e.tokens[j].trim()+'</span><div class="track"><div class="ink" style="width:'+100*v+'%"></div></div><span>'+pct(v)+'</span><span>'+((v-base[j])*100).toFixed(3)+'</span></div>').join('');
+const z=e.cells[m];$('outcome').innerHTML='<strong>'+m+' 整个模型</strong>　职业分差 '+z.m.toFixed(6)+'　正确词 NLL '+z.nll.toFixed(6)+'　baker 概率 '+pct(z.p,5);
+}
+$('head').onchange=()=>show(mode);for(let k of 'ABCD')$(k).onclick=()=>show(k);
+$('reset').onclick=()=>{$('head').value=e.chosen_head;show('A')};$('reset').click();$('widget').hidden=false;
+</script></body></html>

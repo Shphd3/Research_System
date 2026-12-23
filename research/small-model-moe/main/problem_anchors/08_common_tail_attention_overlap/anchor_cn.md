@@ -1,5 +1,7 @@
 # 共享 Attention 中的公共分差与长尾更新重叠
 
+[V5 分组步长与优化器对照](../../explore/1221_v5_opt_side/log.md)
+
 [08.07　只限本行和两词的差别](subanchors/08_07_record_scope_anchor.md) · [E15 独立复核](../../experiments/08_common_tail_attention_overlap/E15_record_scope/protocol.md)
 
 [08.06　问题与记录中的同词角色](subanchors/08_06_joint_roles_anchor.md) · [E14 联合检索](../../experiments/08_common_tail_attention_overlap/E14_joint_roles/protocol.md)

@@ -1,0 +1,72 @@
+# basic primitives
+Find a function whose derivative equals x cubed.|Recover the general primitive of the third power of x.
+What family of functions differentiates to cosine?|Reverse differentiation on cos x and include the arbitrary constant.
+Evaluate the definite integral of x squared from zero to two.|Calculate the area beneath the parabola y=x squared between its vertex and x=2.
+Which primitive of 2x passes through (1,5)?|Reconstruct a function from its slope twice the argument and its prescribed value at one.
+Find the antiderivative of one over x for negative arguments.|What expression differentiates to the reciprocal on the negative half-line?
+Compute the integral of exp(3x) with respect to x.|Which scaled exponential has slope exp(3x) everywhere?
+What is the accumulated signed area under sine over a full period?|Evaluate the definite integral of a sine wave over one complete cycle.
+Integrate a constant over an interval of length seven.|How much does a constant height contribute to the total area on a base of seven units?
+# substitution
+Use a change of variable to integrate 2x cos(x squared).|Recognize the derivative of the inner square in the product with cosine and recover a primitive.
+Evaluate the integral of x divided by one plus x squared.|Find an antiderivative by setting the new variable equal to the quadratic denominator.
+Find a substitution for the square root of one minus x squared in an area calculation.|Which trigonometric change simplifies a semicircle's area integral?
+What happens to the bounds zero and three when substituting u=x squared in a definite integral?|Translate the endpoints of an accumulation over [0,3] into the squared coordinate.
+Integrate the reciprocal of the product x log x for x above one.|Which repeated logarithm differentiates to one over x times the natural logarithm of x in the denominator?
+Compute the integral of exp(x) divided by one plus exp(x).|Recognize the derivative of a logarithm in a ratio involving an exponential and its sum with one.
+How can rescaling x simplify the integral of one over four plus x squared?|Reduce the primitive of a reciprocal quadratic to the inverse tangent formula by a substitution.
+Evaluate the area under 1/sqrt(1−x) between zero and one.|Use a substitution to add up the reciprocal square-root singularity on the unit interval.
+# parts and reduction
+Use the product rule in reverse to find a primitive of x exp x.|Transfer differentiation to the linear factor in the product with an exponential when finding an antiderivative.
+Calculate the integral of log x on the positive half-line up to a constant.|Treat the natural logarithm as a product with one and recover its primitive.
+Evaluate the definite integral of x sin x from zero to pi.|Find the signed area under the sine weighted by its argument on half a cycle.
+Develop a reduction formula for integrals of powers of cosine.|How can the accumulated area for a high cosine power be expressed using a power two lower?
+Find an antiderivative of arctan x by moving a derivative onto the inverse tangent.|Apply the product rule backwards to integrate the angle function arctan x.
+Calculate the integral of exp x times cos x by applying the same rule twice.|Obtain a recurrence for a primitive of the product of cosine and an exponential and solve it.
+How would you integrate x squared times log x?|Choose which factor to differentiate in a parts calculation for a logarithm weighted by a square.
+Explain the boundary term in the formula for integrating a product by parts.|When transferring a derivative between two factors over an interval, what endpoint values enter?
+# fundamental theorem
+Differentiate the area function obtained by accumulating f from zero to x.|As the upper endpoint moves at unit speed, what is the rate of change of the definite integral?
+Recover net change of a function from its derivative on [a,b].|Which difference of endpoint values equals the signed area under a derivative?
+A continuous function is positive throughout an interval. What sign does its definite integral have?|Can the accumulation of a strictly positive density over a nonempty interval vanish?
+How does reversing the lower and upper bounds affect an integral?|Compare signed accumulation from left to right with the same accumulation in reverse.
+What is the derivative of the integral from x to a fixed endpoint of f(t)?|When only the lower boundary increases, how does the accumulated signed area change?
+Find the rate of change of the integral from zero to x squared of sin t.|Apply the chain rule to an area function whose moving endpoint is the square of its argument.
+How does splitting an interval at an interior point affect a definite integral?|Can two adjacent signed areas be added to get the total accumulation?
+Prove that two antiderivatives of the same function differ by a constant on an interval.|If two primitives have identical slopes everywhere, how can their vertical positions differ?
+# improper integrals
+For which p is the area under x to the negative p finite from one to infinity?|Classify convergence of the improper integral of a reciprocal power over an unbounded interval.
+Does the integral of one over x from zero to one converge?|Can the area under a reciprocal curve stay finite near its vertical asymptote?
+Evaluate the total area beneath exp(−x) on the positive half-line.|Add the exponential decay curve from zero all the way to infinity.
+Test the improper integral of 1/(1+x squared) over the whole real line.|What finite or infinite area lies under the reciprocal of one plus a square across all real arguments?
+Compare the integral of 1/sqrt(x) near zero with the area under 1/x.|Which reciprocal singularity gives a finite accumulation at the left endpoint?
+Does absolute convergence of an improper integral guarantee convergence?|If the area of absolute values is finite, can the signed accumulation fail to exist?
+How is an interior singularity handled when evaluating a definite integral?|Describe the two separate improper areas required at a pole inside the interval.
+Decide whether the integral of log x from zero to one exists.|Can the natural logarithm accumulate finite signed area despite diverging at zero?
+# areas, volumes, means
+Find the area enclosed by y=x and y=x squared between their intersections.|Accumulate the vertical gap between the line and parabola on the unit interval.
+Compute the average value of x squared over the interval from zero to three.|What constant height gives a rectangle with the same base and area as the given parabola segment?
+Use the disk method to find the volume generated by revolving y=x about the horizontal axis on [0,1].|Add circular cross sections to measure the solid swept out by the unit line segment above the axis.
+Which integral gives the arc length of the curve y=x squared between zero and one?|Set up the sum of infinitesimal distances along the unit segment of the parabola.
+Find the total area between the graph of x cubed and the axis on [−1,1].|Why must the two lobes be made positive before adding the areas under the cubic?
+How do cylindrical shells give the volume formed by revolving a region around the vertical axis?|Express a solid's volume as accumulated circumference times height times radial thickness.
+Compute the area of a disk using polar coordinates.|Add thin rings from the center to the outer radius to recover the area of a circle.
+What integral would give the first moment of a unit density region about the horizontal axis?|How should each small area be weighted by its vertical coordinate to obtain the region's first moment?
+# sums and quadrature
+Write a right endpoint Riemann sum for x squared on [0,1].|How do equal-width rectangles sampled at their right edges approximate this parabolic area?
+Can a continuous function on a closed bounded interval fail to be Riemann integrable?|Does continuity ensure that upper and lower sums approach the same area on a compact interval?
+How does the trapezoid rule approximate a definite integral?|Replace the graph on each small interval by its secant and derive the resulting area estimate.
+For a convex curve, does a midpoint sum overestimate or underestimate the area?|Compare rectangles based on midpoint heights with the true accumulation of a convex function.
+What is the role of mesh size in the definition of a Riemann integral?|Explain why the longest subinterval controls refinement of an area sum.
+For which degree of polynomial is Simpson's quadrature rule always exact?|Which powers can be integrated without error by the standard three-point parabolic area formula?
+Interpret the sum of f(k/n) divided by n as a definite integral when n grows.|Which accumulated area is approximated by equal weighted samples on the unit interval?
+Does changing the value at just one point change a bounded function's Riemann integral?|If a single sampled height is altered, what happens to the exact area defined by refinement?
+# symmetry and multivariate
+Evaluate the integral of an odd continuous function over a symmetric interval.|How much signed area remains when contributions at opposite arguments cancel?
+How does symmetry simplify the integral of an even function from minus a to a?|Express the total accumulation on a centered interval using its positive half.
+Reverse the order of the two area sums over the triangle zero less than y less than x less than one.|Write new iterated bounds by slicing the unit triangular region in the other direction.
+What factor enters the area element when changing from Cartesian to polar coordinates?|Which Jacobian scales each tiny radial and angular rectangle in a double integral?
+Compute the double integral of xy over a unit square.|Accumulate the product of the two coordinates independently across the square with side one.
+Can a double integral of a separated product over a rectangle be factored?|When does adding f(x)g(y) over a rectangular domain reduce to two one-dimensional areas multiplied together?
+Set up the volume integral for a sphere in spherical coordinates.|Which radial and angular bounds and volume element sum up a full ball?
+How does the substitution x=a+b−t transform an integral from a to b?|Use reflection of the area variable about the midpoint to express the same area with reversed arguments.

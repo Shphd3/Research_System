@@ -1,0 +1,9 @@
+# 12 月 20 日　粒度与位置共享
+[H13](../../problem_anchors/10_loop_mechanisms/H13_kv_grain/anchor_cn.md) · [E13](../../experiments/10_loop_mechanisms/E13_kv_grain/protocol.md) · [核验](../../../../../.research/runtime/1220_grain/access.log)
+
+design_frozen_at 2026-12-20T10:42:04Z 。星宇直接授权第一版，新增范围限冻结实验，未触碰长训。判据、预测与执行条件见 E13。协议 SHA256 838e34f990b574f9ce8eac49ab8103069afef99565279540c334209bc8db405c。
+
+- 实现由 [Sol 交接](../../../../../.research/runtime/collaborative-coding/CC-27E18A30E2/handoff.md) 返回缓存干预和单测，主会话编排、审查、运行和复算。[单测](../../../../../.research/runtime/1220_grain/test.log) 与 [独立检查](../../../../../.research/runtime/1220_grain/sanity.py)。两次工程检查的逐值相等性失败，先启用确定性，再固定相同前缀的原生 MoE 输出，消除后缀路由改变矩阵大小时的数值差异。[初次](../../../../../.research/runtime/1220_grain/sanity.log) · [二次](../../../../../.research/runtime/1220_grain/sanity2.log) · [两臂通过](../../../../../.research/runtime/1220_grain/sanity3.log)。未变更样本或判据。
+- [真实运行](../../../../../.research/runtime/1220_grain/real.log) · [代码指纹](../../../../../.research/runtime/1220_grain/code.real) · [输入指纹](../../../../../.research/runtime/1220_grain/input.sha256)。执行盘 /data/250010109/MoE_Router/experiments/1220_kv/grain，工作区 H100 MIG 3g.40gb。
+- [语义任务](../../../../../.research/runtime/1220_grain/meaning.log) · [实现指纹](../../../../../.research/runtime/1220_grain/code.meaning) · [统计指纹](../../../../../.research/runtime/1220_grain/code.audit) · [数组指纹](../../../../../.research/runtime/1220_grain/array.sha256)。协议导航勘误前的[冻结文本](../../../../../.research/runtime/1220_grain/frozen_protocol_v1.md)与跑前哈希一致。后续修正两处导航，不改方案。
+- [结果](../../experiments/10_loop_mechanisms/E13_kv_grain/summary.md) · [数值与分母](../../experiments/10_loop_mechanisms/E13_kv_grain/detailed.md) · [逐文交互复算](../../../../../.research/runtime/1220_grain/pair_check.log)。完成两臂 56 个真实文章条件及全部供体替换。独立审查复核了两臂差中差、供体和主题提示重复。预设 H1 共同正向未定，K6 比 V6 更耐受的预测反向。颜色题不满足关系解释条件。到第一版停止，未启动新的研究分支。

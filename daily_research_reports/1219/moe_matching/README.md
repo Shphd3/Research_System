@@ -74,3 +74,17 @@
 [文章内首见和训练文档曝光](dynamics/document_exposure.png) · [SVG](dynamics/document_exposure.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e96-out)。把同一预测放在二词元和三词元窗口中比较。
 
 [先共享和从头拆的训练曲线](dynamics/stage_fork.png) · [SVG](dynamics/stage_fork.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e99-out)。相同 512 篇上的四项绝对损失，晚拆从第 1,536 步开始。
+
+[分组是否改变冲突发生的时机](dynamics/matched_windows.png) · [SVG](dynamics/matched_windows.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e100m-out)。两个起点，每窗取不同的已训练文章。横轴是已更新步数。
+
+[两条真实训练轨迹的差值与分头决策](dynamics/stage_delta.png) · [SVG](dynamics/stage_delta.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e101a-out)。每一个点取相同开发集，负值有利于动态分化。
+
+[同一条绑定换问法的学习与保持](dynamics/binding.png) · [SVG](dynamics/binding.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e102-out)。E102 每个项目 8 次跨文档曝光。右图放大改写，纵轴为正确词的相对优势。
+
+[互换模型参数后，哪部分仍支持低曝光事实预测](dynamics/where_signal.png) · [SVG](dynamics/where_signal.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e106-out)。横轴单位为 0.001 nat，两图刻度不同。
+
+[短时补偿掩盖了旧写入的损失](dynamics/retention.png) · [SVG](dynamics/retention.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e109-out)。对照同问句的四种参数移植，右侧按替换顺序取平均。
+
+[相似的遗忘曲线与不同的恢复手段](dynamics/retention_training.png) · [SVG](dynamics/retention_training.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e108z-out)。左右对照普通、高频、等量随机与关闭语言损失。
+
+[一次写入先放大再减弱](dynamics/one_write.png) · [SVG](dynamics/one_write.svg) · [对应记录](../../../research/small-model-moe/main/explore/1217_unet_moe/functional_dynamics.md#e110mixed)。从首次写入到 2,048 步，分开比较原句绑定和答对带来的实际收益。

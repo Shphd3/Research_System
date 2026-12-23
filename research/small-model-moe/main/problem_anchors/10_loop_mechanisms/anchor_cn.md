@@ -20,3 +20,11 @@
 | H10 | 分组局部监督能否替代来自后轮的梯度 | [Anchor](H10_gradient_through/anchor_cn.md) | [Protocol](../../experiments/10_loop_mechanisms/E10_gradient_through/protocol.md) |
 | H11 | 池化后归一化和语义门能否各自解决 V3 的读出问题 | [Anchor](H11_norm_gate/anchor_cn.md) | [Protocol](../../experiments/10_loop_mechanisms/E11_norm_gate/protocol.md) |
 | H12 | 后轮对独立 Query 与输出投影的依赖 | [Anchor](H12_read_qo/anchor_cn.md) | [Protocol](../../experiments/10_loop_mechanisms/E12_read_qo/protocol.md) |
+| H13 | 浅层位置对应与深层 KV 共享 | [Anchor](H13_kv_grain/anchor_cn.md) | [Protocol](../../experiments/10_loop_mechanisms/E13_kv_grain/protocol.md) |
+| H14 | 固定 KV 后的关系组合与循环依赖 | [Anchor](H14_relation_loop/anchor_cn.md) | [Protocol](../../experiments/10_loop_mechanisms/E14_relation_loop/protocol.md) |
+| H15 | L8 的查询是否需要直接取用早层状态 | [Anchor](H15_tokmix/anchor_cn.md) | [冻结干预记录](../../explore/1221_tokmix/log.md) |
+| H16 | 共享一份深层 KV 后，下一轮还能多用到什么证据 | [Anchor](H16_loop_evidence/anchor_cn.md) | [冻结干预记录](../../explore/1222_loop_evidence/log.md) |
+| H17 | 选事实是否指导后轮选词 | [Anchor](H17_b8w9/anchor_cn.md) | [四格干预](../../explore/1222_b8w9/log.md) |
+| H18 | 写入次数不变，末次 KV 从 L7 提前到 L6 值得吗 | [Anchor](H18_write_timing/anchor_cn.md) | [前移与输入适配实测](../../explore/1222_write_timing/log.md) |
+| H19 | 同阶段及跨阶段能否延长复用 | [Anchor](H19_stage_write/anchor_cn.md) | [覆盖写入与功能证据](../../explore/1222_stage_write/log.md) |
+| H20 | K 的跨层重合能否预测两轮共同使用的检索方向 | [Anchor](H20_k_overlap/anchor_cn.md) | [E20 方案](../../experiments/10_loop_mechanisms/E20_k_overlap/protocol.md) |

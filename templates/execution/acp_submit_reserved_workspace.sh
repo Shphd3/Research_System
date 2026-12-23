@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # Select one user-authorized Reserved workspace, then reuse the canonical
 # resolver, gate checks, durable pod logging and submission receipt template.
-# Default: dry run. Required selector: RESERVED_WORKSPACE=share|p12.
+# Default: four-GPU dry run. Explicit SCO_PROFILE selects a single GPU in share.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 case "${RESERVED_WORKSPACE:-}" in
-  share) SELECTED_PROFILE=h100-4-reserved ;;
+  share)
+    case "${SCO_PROFILE:-}" in
+      h100-1-reserved|computing_cluster_01g_02) SELECTED_PROFILE="${SCO_PROFILE}" ;;
+      *) SELECTED_PROFILE=h100-4-reserved ;;
+    esac ;;
   p12) SELECTED_PROFILE=p12-h100-4-reserved ;;
   *) echo "Set RESERVED_WORKSPACE=share or RESERVED_WORKSPACE=p12." >&2; exit 2 ;;
 esac

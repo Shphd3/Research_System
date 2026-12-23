@@ -1,0 +1,72 @@
+# eigenstructure
+For a real symmetric A, which scalars make Ax = lambda x possible with x nonzero?|Find the allowed stretch factors along invariant lines of a self-adjoint linear map.
+Find a basis of eigenvectors of a diagonalizable operator.|Which change of coordinates makes the transformation act by separate scalings?
+What is the spectrum of an upper triangular array with diagonal 3, 2, and 7?|Read the three eigenvalues from a triangular representation with diagonal entries three, two and seven.
+How is the trace related to the eigenvalues counted with multiplicity?|Express the sum down the main diagonal using the spectrum.
+Show that a nilpotent linear transformation has only zero eigenvalues.|An operator becomes zero after several applications. Which invariant-line scalings could survive?
+When does a real two by two rotation have a real eigenvector?|Which planar rotation angles preserve an unoriented line through the origin?
+Find the eigenvalues of an idempotent map P with P squared equal to P.|A projection leaves its image fixed. What scalars can it have on an invariant line?
+Show that similar square arrays have the same characteristic roots.|Why is the spectrum of a linear map unchanged by changing basis?
+# rank and nullity
+A map from five coordinates to three has rank two. Find its nullity.|How many independent inputs map to zero if a five-dimensional domain has a two-dimensional image?
+What is the rank of the outer product of two nonzero vectors?|If every column is a scalar multiple of the same vector, how big is the nonzero column space?
+Find the dimension of the intersection of the kernels of two independent linear forms in four variables.|How much freedom remains in four coordinates subject to two independent homogeneous equations?
+Why does multiplying on the left by an invertible array preserve rank?|Can an invertible row operation change the dimension of the column space?
+Can a three by five array have a left inverse?|Could a linear map from five dimensions to three be one to one?
+For which t do the columns (1,t) and (t,1) span the plane?|When do those two coordinate columns with swapped entries fail to be independent?
+Give an upper bound for the rank of AB in terms of its factors.|How large can the image of a composite linear map be compared with each individual image?
+Compare the row rank with the column rank after Gaussian elimination.|What do the pivot rows tell us about the number of independent columns?
+# norms
+Compute the Frobenius norm from the singular values.|How do the principal stretches determine the square root of the sum of squared entries?
+Which unit vector maximizes the length of Ax?|Find the input direction giving the largest gain for a linear transformation.
+Bound the spectral radius using a subordinate norm.|Why can no eigenvalue magnitude exceed the largest possible operator gain?
+When is the Euclidean condition number of an invertible A equal to one?|What must be true of the largest and smallest singular values for a perfectly conditioned system?
+Find the largest absolute column sum of a rectangular array.|Compute the operator norm induced by the vector one-norm.
+Compare the spectral norm of a product with the norms of the factors.|Can composing two linear maps amplify more than the product of their maximum gains?
+Does orthogonal multiplication change the Frobenius norm?|If the output coordinates are rotated, does the sum of squared entries change?
+Estimate the error of a best rank two approximation in spectral norm.|Which discarded singular value controls the worst residual after keeping two components?
+# orthogonality and projection
+Construct a projection onto the line spanned by (1,2,3).|Write a linear operator taking every point to its nearest point on the given line.
+Check whether a square array with orthonormal columns preserves inner products.|If A transpose times A is the identity, how does A affect dot products?
+Use Gram Schmidt on three independent column vectors.|Find an orthonormal basis by subtracting successive projections from the given columns.
+Compute the reflection across the plane with normal n.|Write the linear transformation that reverses the normal component and fixes all tangent components.
+When is the product of two orthogonal projectors another orthogonal projector?|What condition on the order of projections makes their composite a symmetric idempotent?
+Find an orthonormal basis for the null space of a row vector.|Construct unit columns mutually perpendicular and annihilated by a given linear functional.
+Can two orthogonal columns of different lengths form an orthogonal transformation?|Is perpendicularity alone enough for a two-column map to preserve lengths?
+Why do eigenvectors for distinct eigenvalues of a symmetric operator meet at right angles?|Show orthogonality between different eigenspaces of a real self-adjoint map.
+# determinant and inverse
+How does swapping two rows affect the determinant?|What happens to signed volume when two basis columns exchange places?
+Find the inverse of a diagonal array with nonzero entries.|Undo independent nonzero coordinate scalings with a single linear map.
+How does scaling every column by c change the determinant in dimension n?|What factor multiplies the signed volume if the full map is multiplied by c?
+Calculate the determinant of a block triangular array.|Can the volume factor be found from the two diagonal blocks alone?
+Decide whether an orthogonal transformation reverses orientation.|How can the sign of its determinant distinguish a rotation from a reflection?
+Express the inverse of a product of two invertible arrays.|In which order should two linear transformations be undone to recover the input?
+Use a rank one update to compute the change in a determinant.|How does adding an outer product to an invertible array change its volume factor?
+If the determinant of A is minus two, what is the determinant of its inverse transpose?|Find the signed volume factor of the dual map given the original negative volume scaling.
+# factorizations
+When does a real symmetric array admit a Cholesky factorization with positive diagonal?|Which condition allows writing A as L times L transpose with positive pivots?
+How do the columns of Q arise in a thin QR factorization?|Which orthonormal directions span the successive input columns during triangular reduction?
+Find the polar decomposition of an invertible real transformation.|Separate a nonsingular linear map into a positive stretch followed by an orthogonal map.
+Recover the right singular vectors of A from A transpose A.|Which symmetric eigenproblem determines the orthogonal input axes in a singular value decomposition?
+Under what condition can elimination proceed without row exchanges?|What must hold for the leading principal minors to allow a standard LU decomposition?
+How does a column permutation affect a singular value decomposition?|When coordinates are reordered on input, which singular factors need to change?
+Find a unitary transformation bringing a complex square array to triangular form.|Can an orthonormal complex basis always give an upper triangular representation?
+Show that a positive semidefinite array is a Gram array.|Construct vectors whose pairwise inner products equal the entries of a positive semidefinite form.
+# systems and iteration
+Derive the normal equations for an inconsistent linear system.|How should the residual of a least squares fit sit relative to the column space?
+Give the minimum norm solution of an underdetermined system using the pseudoinverse.|Which solution to Ax=b lies perpendicular to the null space?
+When does Jacobi iteration converge for every initial vector?|Use the spectrum of the iteration operator to test whether repeated linear updates settle.
+What condition makes the system Ax=b have exactly one solution for every b?|When does a square coefficient array define a bijection?
+Use the Schur complement to eliminate the first block of unknowns.|Reduce a partitioned linear system to equations for its second group of coordinates.
+Which component dominates after repeated power iteration on a generic starting vector?|Describe the limiting direction of normalized repeated applications of a map with a unique dominant eigenvalue.
+How does perturbing b affect the solution of a well conditioned system?|Relate a small change on the right hand side to the change in inverse images.
+Find the general solution of a consistent homogeneous system in row echelon form.|Express all vectors sent to zero using the nonpivot coordinates.
+# invariant spaces
+When can two diagonalizable operators be diagonalized in the same basis?|What commutation rule ensures a common set of eigenvectors for two diagonalizable maps?
+Describe a Jordan block for a repeated eigenvalue with only one independent eigenvector.|How does a chain of generalized eigenvectors appear in canonical coordinates?
+How does transposition affect the characteristic determinant?|Compare the eigenvalues of a square array and its transpose.
+Characterize a normal operator using its adjoint.|Which equality between the two products with its adjoint defines normality?
+Prove that the trace of a commutator vanishes.|Compare the diagonal sums of AB and BA for square arrays of the same size.
+Find the eigenvalues of a Kronecker product from those of its factors.|How do the spectra combine when two linear maps act on independent tensor factors?
+Which subspaces are invariant under a diagonal map with distinct entries?|Describe the spans left unchanged when all coordinate directions are scaled by distinct factors.
+Check whether a quadratic form is positive definite using principal minors.|Which signs of successive leading determinants ensure that every nonzero input has positive quadratic value?

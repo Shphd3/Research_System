@@ -1,0 +1,48 @@
+--- simulation.cpp	2026-12-21 15:36:27.040384730 +0000
++++ global_cap.cpp	2026-12-21 15:34:50.971030774 +0000
+@@ -48,8 +48,10 @@
+         auto &Q=s.w[0],&R=s.w[1],&K=s.w[2],&F=s.w[3],&V=s.w[4];
+         double loss=0;
+         worst=0;
++        Table moves[9][2];
++        double caps[9],global=1;
+         for(int e=0;e<9;e++){
+-            Table d[2];double vg[10],total=0,limit=1;
++            auto& d=moves[e];double vg[10],total=0,limit=1;
+             for(int r=0;r<10;r++){
+                 int i=e*10+r;
+                 double a=1./(1+exp(A-(Q[i]*K[i]+R[i]*F[i])*.01)),x=2*a-1;
+@@ -71,16 +73,30 @@
+                     if(move>cap)limit=min(limit,cap/move);
+                 }
+             }
+-            clips+=limit<1;
++            caps[e]=limit;
++            global=min(global,limit);
+             double bg=sqrt(.1)*shared[e].step(sqrt(.1)*total,z.opt!=0,corr);
+             for(int r=0;r<10;r++){
+                 int i=e*10+r;
++                double u=lv*(sqrt(.9)*mom[4][i].step(sqrt(.9)*vg[r],z.opt!=0,corr)+bg);
++                V[i]-=u;if(t==1)dv+=u*u;
++            }
++        }
++        for(int e=0;e<9;e++){
++            auto& d=moves[e];
++            double lq=root*z.lq*post[e];
++#ifdef GLOBAL_CAP
++            double limit=global;
++#else
++            double limit=caps[e];
++#endif
++            clips+=limit<1;
++            for(int r=0;r<10;r++){
++                int i=e*10+r;
+                 for(int j=0;j<4;j++){
+                     double u=lq*limit*d[j/2][r][j%2];
+                     s.w[j][i]-=u;if(t==1)dq+=u*u;
+                 }
+-                double u=lv*(sqrt(.9)*mom[4][i].step(sqrt(.9)*vg[r],z.opt!=0,corr)+bg);
+-                V[i]-=u;if(t==1)dv+=u*u;
+                 double y=V[i]*(2/(1+exp(A-(Q[i]*K[i]+R[i]*F[i])*.01))-1);
+                 double risk=.5*(log1p(exp(V[i]))+log1p(exp(y))-q[i]*(V[i]+y))-entropy[i];
+                 if(!isfinite(risk)){bad=true;return loss;}

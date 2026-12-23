@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "hrj_gpt2_tokenizer_1219",
+      "title_cn": "\u9ec4\u777f\u94a7 kv18 \u8f93\u5165 gpt2-tokenizer.json",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1219_loop/hrj/gpt2-tokenizer.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_full_1000",
+      "title_cn": "wm_full_1000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "full",
+        "step": 1000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/run_full/weights_001000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_src_full",
+      "title_cn": "wm_src_full",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_spec512",
+      "title_cn": "DCLM 269 512 \u7bc7",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1223_write_mechanism/spec.npz",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

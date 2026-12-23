@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "h21_full_6000",
+      "title_cn": "h21_full_6000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "file_sha256": "4297b442d5f14c69de96d2793224d9905d4faf53954b7bc7b8e4b0ae6ae2c238",
+        "bytes": 1165701143,
+        "mtime_ns": 1797973073720665638,
+        "arm": "full",
+        "step": 6000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/run_full/weights_006000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_full_3000",
+      "title_cn": "h21_full_3000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "file_sha256": "0a9434e6907a75789395c4ced735cc271b4b2336c5b4a1ae00a46396ce437894",
+        "bytes": 1165701143,
+        "mtime_ns": 1797965340158529194,
+        "arm": "full",
+        "step": 3000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/run_full/weights_003000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_src_full",
+      "title_cn": "h21_src_full",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+        "bytes": 9082,
+        "mtime_ns": 1797953877815595466
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_questions",
+      "title_cn": "h21_questions",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "5081f91bd60135bd5a4b036d420707f249e504509702a381b36d376169817635",
+        "bytes": 153034,
+        "mtime_ns": 1797967809173361673
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1223_semantic_write/questions.jsonl",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h22_pages",
+      "title_cn": "pages",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "9bf890d581332dd1a983a930a8a875f700eb41fc5db018ce40ec161f25548cb8"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1223_common_update/pages.npy",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h22_items",
+      "title_cn": "items",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "b7af0e14deba872ca1df3731ee65b1affada87043b071a52a07ee480efa514a0"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/Research_System/research/small-model-moe/main/explore/1223_common_update/items.jsonl",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h22_freq",
+      "title_cn": "freq",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "903024d29a8bfbbede0dd60520e86bcbd6dc5c0cf3e79cbde85a9ebfb9b45122"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/input/tok_bucket.npy",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "hrj_gpt2_tokenizer_1219",
+      "title_cn": "hrj_gpt2_tokenizer_1219",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+        "bytes": 1355256,
+        "mtime_ns": 1797615685091661190
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1219_loop/hrj/gpt2-tokenizer.json",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

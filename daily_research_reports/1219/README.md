@@ -59,3 +59,23 @@
 - [文章内首见和训练文档曝光](moe_matching/dynamics/document_exposure.png) · [SVG](moe_matching/dynamics/document_exposure.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
 
 - [先共享和从头拆的训练曲线](moe_matching/dynamics/stage_fork.png) · [SVG](moe_matching/dynamics/stage_fork.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [分组是否改变冲突发生的时机](moe_matching/dynamics/matched_windows.png) · [SVG](moe_matching/dynamics/matched_windows.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [两条真实训练轨迹的差值与分头决策](moe_matching/dynamics/stage_delta.png) · [SVG](moe_matching/dynamics/stage_delta.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [同一条绑定换问法的学习与保持](moe_matching/dynamics/binding.png) · [SVG](moe_matching/dynamics/binding.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [循环 Transformer 的写入、读取与专家分工](loop_atlas/index.html) · [英文引言与相关工作](loop_atlas/manuscript.md) · [90 项文献对照](loop_atlas/literature.csv) · [V6 两道门](loop_atlas/figures/fusion.svg) · [复核与图源](loop_atlas/README.md) · [离线包](loop_atlas/loop_atlas.zip)　12 月 11–19 日组会想法、实现边界、已有反例与 14 项控制变量。
+
+- [DHA 与恒杰 V6 的 KV 写入和读取](dha_v6/index.html) · [主图](dha_v6/readout.png) / [SVG](dha_v6/readout.svg) · [三次写入的手算示意](dha_v6/mixtures.png) / [SVG](dha_v6/mixtures.svg)　可调上一轮的混合比例，区分保留原始值和保留已混值。
+
+- [互换模型参数后，哪部分仍支持低曝光事实预测](moe_matching/dynamics/where_signal.png) · [SVG](moe_matching/dynamics/where_signal.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [短时补偿掩盖了旧写入的损失](moe_matching/dynamics/retention.png) · [SVG](moe_matching/dynamics/retention.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [相似的遗忘曲线与不同的恢复手段](moe_matching/dynamics/retention_training.png) · [SVG](moe_matching/dynamics/retention_training.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [一次写入先放大再减弱](moe_matching/dynamics/one_write.png) · [SVG](moe_matching/dynamics/one_write.svg) · [分层动力学](moe_matching/README.md#分层学习动力学)
+
+- [长尾知识学会以后，什么值得分开保护？](long_tail_review/index.html) · [完整离线包](long_tail_review/long_tail_review.zip) · [55 篇文献索引](long_tail_review/literature.csv) · [数据与复核说明](long_tail_review/README.md)　以合成查表、自然语言路由和配对事实写入检验注意力拆分的边界。含 15 张矢量图。

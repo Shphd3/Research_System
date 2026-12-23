@@ -2,13 +2,15 @@
 
 [English](sco_reserved_training_guide.md)
 
+**单卡 Reserved 训练**可以在 `share-space` 下选择 `share-cluster` 或 `computing-cluster-01g-02`。如果任务只指定了单卡 Reserved，提交前同时核对两个池的卡型、配额、存储和排队情况，选择符合任务要求的一处，记入运行方案。若已指定池，按指定池提交。
+
 你可以通过同一个账号，在 `share-space` 或 P12 工作空间提交单机四卡 H100 Reserved 任务。P12 的真实测试 `pt-mqi6ojfn` 已于北京时间 2026 年 11 月 9 日成功结束：四卡计算、四进程 NCCL 通信和原 AFS 存储双向读写全部通过。它证明这条运行路径已接通；具体模型仍使用自己的训练启动脚本和训练 Smoke。
 
 后续 Agent 使用本文第 3 节的统一入口。不同的已授权实验可以分别放在两边；同一个正式主任务只提交到选定的一边。已有任务排队时，继续检查原任务 ID，不向另一边复制完整主任务。
 
 ## 1. 工作空间和资源池的区别
 
-工作空间决定任务归属、访问权限和配额记账；资源池提供实际节点。你说的“两边”在这里是两个工作空间，它们会调用相同的底层 H100 池。
+工作空间决定任务归属、访问权限和配额记账。资源池提供实际节点。下表列出两个工作空间的默认四卡配置。
 
 | 项目 | share | P12 |
 |---|---|---|
@@ -72,7 +74,7 @@ P12 测试读取了当前容器写出的 256 KiB 随机文件，核对随机文�
 SUBMIT=/data/250010109/Research_System/templates/execution/acp_submit_reserved_workspace.sh
 ```
 
-选择器只接受 `RESERVED_WORKSPACE=share` 或 `RESERVED_WORKSPACE=p12`。它分别解析上述两个资源配置键，不自动换到 Spot，不自动换规格，也不同时向两边提交。
+用 `RESERVED_WORKSPACE` 选工作空间。省略 `SCO_PROFILE` 时沿用该工作空间的四卡配置。选择器不会自动切池、改用 Spot 或向多处提交。
 
 ### 3.1 准备任务目录和启动脚本
 
@@ -91,13 +93,35 @@ torchrun --standalone --nnodes=1 --nproc_per_node=4 train.py --config configs/ap
 
 这只是启动形式，不能替代实际任务的参数。已经自行调用 `torchrun` 的启动脚本，不要再套一层 `torchrun`。不要把来自两个工作空间的独立任务当作一个八卡分布式任务。
 
-### 3.2 在 share 预览一次提交
+### 3.2 在 share 预览单卡或四卡提交
+
+单卡任务使用单进程启动脚本。在以下两行配置中选一个，将选择保留到正式提交。集群显示名也是配置键，平台提交时的池名使用连字符。
+
+| `SCO_PROFILE` | 平台资源池 | 单卡规格 |
+|---|---|---|
+| `h100-1-reserved` | `share-cluster` | `n6ls.iu.i40.1` |
+| `computing_cluster_01g_02` | `computing-cluster-01g-02` | `N6lS.Iu.I10.1` |
+
+例如，预览第二个池的单卡任务。
 
 ```bash
 export RESERVED_WORKSPACE=share
+export SCO_PROFILE=computing_cluster_01g_02
+export JOB_NAME=YOUR_UNIQUE_SINGLE_GPU_JOB_NAME
+export RUN_ROOT="$REMOTE_DIR/acp_receipts/$JOB_NAME"
+DRY_RUN=1 bash "$SUBMIT"
+```
+
+核对输出中的 `aec2`、大小写敏感的 `worker_spec`、单节点单进程和 Reserved 配额。若 `sco aec2 clusters list` 漏列资源池，先用 `sco ws instances describe --name share-space -o json` 核对绑定，再查目标池的 `resourceSpecs`。空闲配额未返回时记作未知。[V7-nomix 提交记录](/data/250010109/MoE_Router/experiments/1220_nomix/d384/receipts/certificate.md)可复查平台接单和调度证据。训练开始前核对实际 GPU 型号，首步从持久日志确认。
+
+若任务要求 share 默认四卡，使用下面的预览。
+
+```bash
+unset SCO_PROFILE
+export RESERVED_WORKSPACE=share
 export JOB_NAME=YOUR_UNIQUE_SHARE_JOB_NAME
 export RUN_ROOT="$REMOTE_DIR/acp_receipts/$JOB_NAME"
-bash "$SUBMIT"
+DRY_RUN=1 bash "$SUBMIT"
 ```
 
 默认只打印解析结果和远端命令，不创建任务。检查输出中的工作空间必须为 `share-space`，资源配置为 `h100-4-reserved`，配额类型为 `reserved`，节点为 1，规格为 `n6ls.iu.i40.4`。
@@ -105,10 +129,11 @@ bash "$SUBMIT"
 ### 3.3 在 P12 预览一次提交
 
 ```bash
+unset SCO_PROFILE
 export RESERVED_WORKSPACE=p12
 export JOB_NAME=YOUR_UNIQUE_P12_JOB_NAME
 export RUN_ROOT="$REMOTE_DIR/acp_receipts/$JOB_NAME"
-bash "$SUBMIT"
+DRY_RUN=1 bash "$SUBMIT"
 ```
 
 检查工作空间必须为 `p12-large-model-training-platform-on-domestic-computing`，资源配置为 `p12-h100-4-reserved`。其余硬件、镜像和原存储与 share 的四卡配置一致。
@@ -125,7 +150,7 @@ SMOKE_GATE_PASSED=1 \
 bash "$SUBMIT"
 ```
 
-执行后记录返回的 `pt-...` 任务 ID。提交模板把准确参数和平台原文写入 `RUN_ROOT/submit-*.json` 与对应 `.txt`；远端完整输出写入 `REMOTE_DIR/acp_receipts/pod/`。选择器会拒绝在同一回执目录重复提交同一个任务名。
+执行后记录完整的任务 ID，保留 `om-` 或 `pt-` 前缀。提交模板把准确参数和平台原文写入 `RUN_ROOT/submit-*.json` 与对应 `.txt`；远端完整输出写入 `REMOTE_DIR/acp_receipts/pod/`。选择器会拒绝在同一回执目录重复提交同一个任务名。
 
 若创建调用超时或返回不明确，先按工作空间、提交者和唯一任务名检查是否已创建，再决定如何处理。不要把客户端超时当成“没有提交成功”而直接再提交一次。
 
@@ -191,7 +216,7 @@ P12 还关联 `computing-cluster-01g-02`。其常规四卡规格为区分大小�
 
 ## 7. 给后续 Agent 的执行规则
 
-1. 先读本文和当前执行环境注册表，选择 `share` 或 `p12`。同一个正式主任务只选一边；不同的已授权实验可以分配到两边。
+1. 先读本文和执行环境注册表。单卡 Reserved 按第 3.2 节选池。同一训练轨迹只保留一个活跃任务。获准迁移时先确认旧 worker 已退出，保留断点并检查是否还有待触发的提交。
 2. P12 已完成四卡与存储工程验证，不要重复提交 `pt-mqi6ojfn` 对应的小测试。新的具体训练仍检查自己的 Smoke 和恢复条件。
 3. 用第 3 节入口先预览，核对完整元组，再执行已有授权的任务。保持 `reserved`，不自动改 Spot、资源池或规格。
 4. 保存回执和任务 ID。检查已有任务，不因排队或查询错误重复提交。首次启动观察后按用户要求结束轮询；持续监控另按已授权范围执行。
@@ -200,7 +225,7 @@ P12 还关联 `computing-cluster-01g-02`。其常规四卡规格为区分大小�
 ## 8. 相关文件
 
 - [执行环境注册表](execution_envelope.md)：资源配置、镜像、存储和原始提交入口的当前来源。
-- [工作空间选择器](../templates/execution/acp_submit_reserved_workspace.sh)：预览及正式提交 share/P12 四卡 Reserved 任务。
+- [工作空间选择器](../templates/execution/acp_submit_reserved_workspace.sh)支持 share 单卡及 share/P12 四卡 Reserved 任务。
 - [原始提交模板](../templates/execution/acp_submit_template.sh)：持久日志、授权标记和提交回执。
 - [训练代码复用索引](training_reuse_index.md)：需要实现或改动训练程序时读取。
 - [P12 完成证据](/data/250010109/MoE_Router/experiments/20261108_p12_four_gpu_storage_smoke/20261108T155519Z/execution_certificate_completed.json)。

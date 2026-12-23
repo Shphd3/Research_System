@@ -1,0 +1,692 @@
+{
+  "commit": "de7c3ec9e063f94dc291a19c09a5a7b8c0cf5be6",
+  "files": {
+    "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/config.json": "770b8966519699320badaed114c0654eaff0a88efe7bf07b9a2da49f27f8338a",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/results_v9/R3_8k_W512_bs32.json": "89c0676bbfb8fe0b81b90311dec2822cfbb0cf58708882fa3ced3a76108d69c4",
+    "/data/250010109/MoE_Router/experiments/1222_v7full/run_full/config.json": "f011ca90c159354816315f6a236c265033c94956f9abb9358a39fb55f73de6eb",
+    "/data/250010109/MoE_Router/experiments/1219_v6_long/reserved384c/run_full/config.json": "3a3499be4866470c2159ed6c82f0fb5e2485c850358b32bed9314d531494d70b",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/results_v8/W4_8k_W512_bs32_lr18.json": "995a609fb6f7f75471e843ba03cda7678734e2dc88df56db75bbab8ba6399927",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/results_v9/R3_8k_W1024_bs16.json": "d99be3dfae4ae319a6c00837cc3ec35abefbecd14eb6d43af0770e778acee1d1",
+    "Projects/small_model/users/HengjieCao/docs/12-22-Loop_V8_1_1024_生产架构与8K多卡训练手册.md": "e3b6ad75c1f42c6c3271d3dbf4b27debd836f4721a85621113023398301a020d",
+    "Projects/small_model/users/HengjieCao/docs/12-23-Loop_V9_1280_8B对标生产架构与8K多卡训练手册.md": "edd2186324c9299acd72ae18081528ae08651b8570a52366d39683a33fd981f1",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/model_v9.py": "336085ee273edb5fc12c9cd9f6b3f15bfc36a64815ce8bda89e22388d99afcd3",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/model_v8.py": "911dfcfb02bce78245d1c4250f0393932bcce7c3687a4eca950c5f8036b6b4a6",
+    "Projects/small_model/users/HengjieCao/code/loop/v7_arch.py": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+    "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/v7_arch.py": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+    "/data/250010109/MoE_Router/experiments/1222_v7full/src/v7_arch.py": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+    "/data/250010109/MoE_Router/experiments/1219_v6_long/reserved384c/src/train_d3_v6_ceiling.py": "fe2d80e8b207fa36b38e30eda757f5b5d3d5df97ad36975acdc354250c5cf67a"
+  },
+  "layers": {
+    "V7-Base": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "window": "global",
+        "write": false
+      }
+    ],
+    "V9-1280": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": "global",
+        "write": false
+      }
+    ],
+    "V7-Full": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 3,
+        "slots": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 5,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 8,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 9,
+        "slots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "window": "global",
+        "write": true
+      }
+    ],
+    "V6-Mix": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 256,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": "global",
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 256,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": "global",
+        "write": false
+      }
+    ],
+    "V8.1-1024": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 512,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": "global",
+        "write": false
+      }
+    ],
+    "V9-W1024": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "window": 1024,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "window": 1024,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 1024,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "window": 1024,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": "global",
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "window": 1024,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 1024,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 1024,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": 1024,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "window": "global",
+        "write": false
+      }
+    ]
+  }
+}

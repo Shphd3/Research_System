@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "read8_v7_base_015259",
+      "title_cn": "V7 d384 base 第15259步",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "job": "om-6s6pdxbf",
+        "arm": "base",
+        "step": 15259
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_015259.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "read8_v7_base_030518",
+      "title_cn": "V7 d384 base 第30518步",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "job": "om-6s6pdxbf",
+        "arm": "base",
+        "step": 30518
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_030518.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "read8_v7_nomix_030518",
+      "title_cn": "V7 d384 nomix 第30518步",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "job": "om-0commqeq",
+        "arm": "nomix",
+        "step": 30518
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_nomix/d384/run_nomix/weights_030518.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "hrj_test_00000_of_00001_1219",
+      "title_cn": "黄睿钧 kv18 输入 test-00000-of-00001.parquet",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "224e9dbc6fed987759c1954603b43cb280b8d475d78893779130aa707d967ed7"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1219_loop/hrj/test-00000-of-00001.parquet",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "hrj_gpt2_tokenizer_1219",
+      "title_cn": "黄睿钧 kv18 输入 gpt2-tokenizer.json",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1219_loop/hrj/gpt2-tokenizer.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "loop21_v7_src",
+      "title_cn": "本地核对",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "loop21_nomix_src",
+      "title_cn": "本地核对",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_nomix/d384/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_264",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000264_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_265",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000265_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_266",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000266_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_267",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000267_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_268",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000268_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_269",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000269_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_278",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000278_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

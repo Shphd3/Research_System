@@ -30,11 +30,14 @@ still requires its protocol execution scope to be authorized.
 This block is the only copy of these values.
 
 ```yaml
-updated: "2026-11-09"
+updated: "2026-12-20"
 default_profile: h100-4-reserved
 default_image: shphd-lite-0911
 
 researcher_decisions:
+  - date: "2026-12-20"
+    scope: share_space_reserved_pool_selection
+    decision: "The researcher added computing_cluster_01g_02 as a reusable pool choice for future authorized training. For one-GPU Reserved jobs in share-space without a pinned pool, consider both registered pools before submission. Keep one active submission per trajectory and preserve the requested GPU count and quota."
   - date: "2026-11-26"
     scope: small_model_a0_ablations_four_gpu_topology
     decision: "For the four-GPU small-model experiments, the researcher selected two nodes with two H100s per node for both Spot and Reserved. For the existing SD-MoE B trajectory the researcher requested one direct Spot continuation to 3B and handoff on submission."
@@ -214,7 +217,8 @@ profiles:
     gpu_used: true
   h100-2-reserved-hier-teacher:
     status: requires_explicit_selection
-    allowed_scope: "1127 Hier-Oracle and Hier-Learn, single node, two H100 Reserved per job"
+    scope_extended_on: "2026-12-20"
+    allowed_scope: "1127 Hier-Oracle and Hier-Learn, single node, two H100 Reserved per job. Also one researcher-selected 1220 Loop V7 A unet2 d384 training job with the same single-worker two-H100 Reserved topology."
     surface: acp
     workspace: share-space
     aec2: share-cluster
@@ -336,6 +340,22 @@ profiles:
     priority: normal
     storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
     gpu_used: true
+  computing_cluster_01g_02:
+    status: requires_explicit_selection
+    selected_on: "2026-12-20"
+    allowed_scope: "Authorized single-GPU Reserved training in share-space. Verify the requested GPU model in the worker before training."
+    verified_by: "2026-12-20 ACP accepted om-0commqeq and its worker identified an NVIDIA H100 80GB HBM3. See experiments/1220_nomix/d384/receipts/{binding.json,worker_specs.json,certificate.md}. Check each run's device and first update separately."
+    surface: acp
+    workspace: share-space
+    aec2: computing-cluster-01g-02
+    worker_spec: N6lS.Iu.I10.1
+    worker_nodes: 1
+    worker_processes: 1
+    gpus: "1x H100 80GB SXM5"
+    quota_type: reserved
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
   h100-1-reserved:
     status: requires_explicit_selection
     surface: acp
@@ -367,11 +387,43 @@ profiles:
     priority: normal
     storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
     gpu_used: true
+  "5090-1-reserved":
+    status: requires_explicit_selection
+    selected_on: "2026-12-19"
+    allowed_scope: "1217_unet_moe Stage-Evolving Router. The researcher selected two independent jobs at most, one worker and one RTX 5090 per job."
+    verified_by: "2026-12-19 share-space live binding and resourceSpecs, experiments/1217_unet_moe/checks/5090_resource_specs_raw_e101.json and workspace_live_for5090_e101.json"
+    surface: acp
+    workspace: share-space
+    aec2: computing-cluster-5090-01g
+    worker_spec: n12lp.nn.i10a.1
+    worker_nodes: 1
+    worker_processes: 1
+    gpus: "1x RTX 5090 32GB"
+    quota_type: reserved
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
+  "5090-1-spot":
+    status: requires_explicit_selection
+    selected_on: "2026-12-19"
+    allowed_scope: "1217_unet_moe Stage-Evolving Router. The researcher directed independent remaining comparisons to Spot."
+    verified_by: "2026-12-19 share-space live binding and resourceSpecs, experiments/1217_unet_moe/checks/5090_resource_specs_raw_e101.json and workspace_live_for5090_e101.json"
+    surface: acp
+    workspace: share-space
+    aec2: computing-cluster-5090-01g
+    worker_spec: n12lp.nn.i10a.1
+    worker_nodes: 1
+    worker_processes: 1
+    gpus: "1x RTX 5090 32GB"
+    quota_type: spot
+    priority: normal
+    storage_mount: "01995892-d478-76d8-aec7-13fd8284477e:/data"
+    gpu_used: true
   "5090-2-spot":
     status: requires_explicit_selection
     selected_on: "2026-09-13"
-    scope_extended_on: "2026-09-15"
-    allowed_scope: "fixed-heldout SAE checkpoint audits; analysis1 checkpoint-only semantic evaluation; 0915 four-layer online SAE sidecar exploration under separately adopted execution scope; retired 0916 paired sidecar Smoke; sequential 0916 raw Attention-output plugin Smokes for blocks 3+7 and all eight blocks after the final-layer 4H100 full run submission; 2026-12-05 LiShang Experiment 1, same two-rank trajectory resumed after H100 Spot preemption with single-node two-RTX 5090 Spot explicitly selected by the researcher"
+    scope_extended_on: "2026-12-20"
+    allowed_scope: "fixed-heldout SAE checkpoint audits; analysis1 checkpoint-only semantic evaluation; 0915 four-layer online SAE sidecar exploration under separately adopted execution scope; retired 0916 paired sidecar Smoke; sequential 0916 raw Attention-output plugin Smokes for blocks 3+7 and all eight blocks after the final-layer 4H100 full run submission; 2026-12-05 LiShang Experiment 1, same two-rank trajectory resumed after H100 Spot preemption with single-node two-RTX 5090 Spot explicitly selected by the researcher; 2026-12-20 Loop V7 A base d384, researcher-selected dual-5090 Spot memory and restart smoke followed by one training job only after qualification"
     surface: acp
     workspace: share-space
     aec2: computing-cluster-5090-01g
@@ -523,7 +575,7 @@ a legacy key is a drift case, not an exception.
 
 ## 3. Routing
 
-For explicit share-space or P12 four-H100 Reserved training, follow the
+For single-GPU Reserved training in share-space and four-H100 Reserved training in share-space or P12, follow the
 [workspace guide](sco_reserved_training_guide.md) / [中文操作指南](sco_reserved_training_guide_cn.md). For RDMA and AOSS operations, see the
 [training network and AOSS guide](acp_aoss_rdma_guide_cn.md).
 `templates/execution/acp_submit_reserved_workspace.sh` selects one registered
@@ -534,9 +586,16 @@ the same main task to both workspaces.
 | Work | Profile | Note |
 | --- | --- | --- |
 | GPU training, condition matrices, formal full runs | `h100-4-reserved` | The default, and the researcher's stated first choice. No separate confirmation is needed once the protocol's execution scope is authorized. |
+| Single-GPU Reserved training in share-space | `h100-1-reserved` or `computing_cluster_01g_02` | Honor a specified pool. Otherwise check both pools for the required device, available quota, storage and scheduling constraints, then record one choice before submitting. |
 | Single-GPU evaluation or reproduction | `h100-1-reserved` | Only when the protocol or the current instruction names it. |
 | Long CPU chain over 60 minutes: analysis, bootstrap, clustering, rendering | `h100-4-reserved` | The reserved node is used for its core count and because it is not recycled every four hours. The receipt must record `gpu_used: false`. |
 | Local or container work | `cpu-only-local` | Smoke, environment checks, and read-only analysis of at most 60 minutes. A collaboration container is recycled after about four hours, so no long computation belongs inside it. |
+
+The two single-GPU profiles select different pools within the same workspace.
+If the cluster list is incomplete, check the workspace binding and the pool's
+case-sensitive worker specifications. A missing idle count is unknown.
+Inspect existing jobs by ID before moving a run. Confirm the previous worker
+has stopped and preserve its recovery state before an authorized replacement.
 
 The 2026-09-10 record that the SFT matrix analysis chain never used its four
 H100, and that the reserved node was worth re-submitting only for a new training

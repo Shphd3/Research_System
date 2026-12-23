@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "hrj_gpt2_tokenizer_1219",
+      "title_cn": "黄睿钧 kv18 输入 gpt2-tokenizer.json",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1219_loop/hrj/gpt2-tokenizer.json",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_268",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000268_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_269",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000269_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h16_dclm_278",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000278_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "read8_v7_base_061036",
+      "title_cn": "V7 d384 base 第61036步",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "job": "om-6s6pdxbf",
+        "arm": "base",
+        "step": 61036
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_061036.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_base_500",
+      "title_cn": "wm_base_500",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "base",
+        "step": 500
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_000500.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_base_1000",
+      "title_cn": "wm_base_1000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "base",
+        "step": 1000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_001000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_base_3000",
+      "title_cn": "wm_base_3000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "base",
+        "step": 3000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_003000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_base_6000",
+      "title_cn": "wm_base_6000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "base",
+        "step": 6000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/weights_006000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_src_base",
+      "title_cn": "wm_src_base",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l5_500",
+      "title_cn": "wm_l5_500",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l5",
+        "step": 500
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l5/weights_000500.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l5_1000",
+      "title_cn": "wm_l5_1000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l5",
+        "step": 1000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l5/weights_001000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l5_3000",
+      "title_cn": "wm_l5_3000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l5",
+        "step": 3000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l5/weights_003000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l5_6000",
+      "title_cn": "wm_l5_6000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l5",
+        "step": 6000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l5/weights_006000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_src_l5",
+      "title_cn": "wm_src_l5",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l8_500",
+      "title_cn": "wm_l8_500",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l8",
+        "step": 500
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l8/weights_000500.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l8_1000",
+      "title_cn": "wm_l8_1000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l8",
+        "step": 1000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l8/weights_001000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l8_3000",
+      "title_cn": "wm_l8_3000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l8",
+        "step": 3000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l8/weights_003000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_l8_6000",
+      "title_cn": "wm_l8_6000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "l8",
+        "step": 6000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/run_l8/weights_006000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_src_l8",
+      "title_cn": "wm_src_l8",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_write_train/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_full_500",
+      "title_cn": "wm_full_500",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "full",
+        "step": 500
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/run_full/weights_000500.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_full_1000",
+      "title_cn": "wm_full_1000",
+      "category": "model_checkpoint",
+      "payload_status": "MODEL_STATE_PRESENT",
+      "identity": {
+        "arm": "full",
+        "step": 1000
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/run_full/weights_001000.pt",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "wm_src_full",
+      "title_cn": "wm_src_full",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_v7full/src/v7_arch.py",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h19_pilot",
+      "title_cn": "h19_pilot",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_stage_write/pilot.npz",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h19_main",
+      "title_cn": "h19_main",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {},
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1222_stage_write/main.npz",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

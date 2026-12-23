@@ -1,0 +1,509 @@
+{
+  "commit": "de7c3ec9e063f94dc291a19c09a5a7b8c0cf5be6",
+  "files": {
+    "/data/250010109/MoE_Router/experiments/1220_pair/d384/run_base/config.json": "770b8966519699320badaed114c0654eaff0a88efe7bf07b9a2da49f27f8338a",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/results_v8/W1_lr15_base.json": "62f5f3ecc0693487b0167ee4643b122aa51209639460dfe576905132a0747d4a",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/results_v8/W4_8k_W512_bs32_lr18.json": "995a609fb6f7f75471e843ba03cda7678734e2dc88df56db75bbab8ba6399927",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/results_v8/W4_8k_W1024_bs16_lr15.json": "816eeaa875a668f1248aad03bb381db052981058a12d58136615c4c7aeb4221d",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/loop_v8_1_1024_arch.png": "870b5b200254f3023932a222a10126c85eaac9afa5b31685cd6caa8e74d1efc0",
+    "research/small-model-moe/main/explore/1223_native_value/overview.csv": "40766ed95829a4dc9a365d1b10ea98be95d1a5506563d2db02d0dd4439c10d05",
+    "/data/250010109/MoE_Router/experiments/1219_loop/hrj/gpt2-tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "Projects/small_model/users/HengjieCao/code/loop/v7_arch.py": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+    "Projects/small_model/users/HengjieCao/code/loop/v8_v9/model_v8.py": "911dfcfb02bce78245d1c4250f0393932bcce7c3687a4eca950c5f8036b6b4a6",
+    "Projects/small_model/users/HengjieCao/docs/12-22-Loop_V8_1_1024_生产架构与8K多卡训练手册.md": "e3b6ad75c1f42c6c3271d3dbf4b27debd836f4721a85621113023398301a020d",
+    "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/v7_arch.py": "04f81358daab651e17316a22efffcd4d1305f9770ce8966752adcd24584505d7",
+    "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/train_d3_v6_ceiling.py": "fe2d80e8b207fa36b38e30eda757f5b5d3d5df97ad36975acdc354250c5cf67a",
+    "/data/250010109/MoE_Router/experiments/1220_pair/d384/src/train_qwen3_vs_loop.py": "b201a36fe54fe51ac05f5ba1b90b4377e9311b28fdad5037d66531a2e82b7c92"
+  },
+  "traces": {
+    "V7-Base": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 0,
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "win": 0,
+        "write": true
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 7,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          7
+        ],
+        "win": 0,
+        "write": false
+      }
+    ],
+    "V8 W1": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 0,
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 256,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 0,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 256,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 0,
+        "write": false
+      }
+    ],
+    "V8.1 W512": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "win": 512,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "win": 512,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 512,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 512,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 0,
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 512,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 512,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 0,
+        "write": false
+      }
+    ],
+    "V8.1 W1024": [
+      {
+        "src": 0,
+        "slots": [
+          0
+        ],
+        "win": 1024,
+        "write": true
+      },
+      {
+        "src": 1,
+        "slots": [
+          0,
+          1
+        ],
+        "win": 1024,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 1024,
+        "write": true
+      },
+      {
+        "src": 2,
+        "slots": [
+          0,
+          1,
+          2
+        ],
+        "win": 1024,
+        "write": false
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 0,
+        "write": true
+      },
+      {
+        "src": 4,
+        "slots": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "win": 1024,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 1024,
+        "write": true
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 1024,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 1024,
+        "write": false
+      },
+      {
+        "src": 6,
+        "slots": [
+          0,
+          1,
+          2,
+          4,
+          6
+        ],
+        "win": 0,
+        "write": false
+      }
+    ]
+  },
+  "example": {
+    "matrix": {
+      "ids": [
+        1169,
+        17593,
+        4279
+      ],
+      "hash_rows": [
+        3701,
+        68794
+      ]
+    },
+    "military": {
+      "ids": [
+        1169,
+        2422,
+        4279
+      ],
+      "hash_rows": [
+        36141,
+        108544
+      ]
+    }
+  },
+  "prior": [
+    {
+      "step": "6000",
+      "scale": "raw",
+      "fusion": "5",
+      "reader": "5",
+      "mode": "native",
+      "replace_new": "0.03918585652943854",
+      "restore_history": "0.009008416904571437",
+      "D": "-0.030177439624867103",
+      "lo95": "-0.03607448195296625",
+      "hi95": "-0.024393482175588305",
+      "lo9833": "-0.037692031829713236",
+      "hi9833": "-0.023204203898104892"
+    },
+    {
+      "step": "6000",
+      "scale": "raw",
+      "fusion": "5",
+      "reader": "6",
+      "mode": "later",
+      "replace_new": "0.023259215461059857",
+      "restore_history": "0.04169232660925781",
+      "D": "0.018433111148197956",
+      "lo95": "0.012389695197806352",
+      "hi95": "0.02451673262023894",
+      "lo9833": "0.011010925446093913",
+      "hi9833": "0.025778612426469553"
+    }
+  ]
+}

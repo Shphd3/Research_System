@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "projects": [],
+  "assets": [
+    {
+      "id": "h16_dclm_269",
+      "title_cn": "独立 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "locations": [
+        {
+          "path": "/data/share/dclm_baseline_1.0_10prct/dclm_baseline_1.0_10prct/global-shard_01_of_10/local-shard_9_of_10/shard_00000269_processed.jsonl.zst",
+          "expected": "file"
+        }
+      ]
+    },
+    {
+      "id": "h21_fresh_269",
+      "title_cn": "H19 旧确认样本 256 篇 DCLM",
+      "category": "dataset",
+      "payload_status": "SOURCE_FILES_PRESENT",
+      "identity": {
+        "file_sha256": "731e07f7a4cf62c938376b27b323b8eeda802c53b218024d87f5fd81d94cb3fc"
+      },
+      "locations": [
+        {
+          "path": "/data/250010109/MoE_Router/experiments/1223_write_mechanism/fresh.npz",
+          "expected": "file"
+        }
+      ]
+    }
+  ]
+}

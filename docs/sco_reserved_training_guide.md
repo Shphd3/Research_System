@@ -2,6 +2,11 @@
 
 [中文完整操作指南](sco_reserved_training_guide_cn.md)
 
+For authorized single-GPU Reserved training in `share-space`, consider both
+`share-cluster` and `computing-cluster-01g-02` unless the task specifies a pool.
+Check device requirements, quota, storage and scheduling before choosing one.
+Record the selection before submission.
+
 The account can submit single-node, four-H100 Reserved jobs through either
 `share-space` or the P12 workspace. P12 job `pt-mqi6ojfn` finished successfully
 on 2026-11-09 Beijing time. Four distinct H100 80GB devices, per-device matrix
@@ -82,22 +87,44 @@ The launcher activates its qualified runtime, loads its frozen configuration
 and launches training. If it already invokes `torchrun`, do not wrap it in a
 second `torchrun`. Two independent workspace jobs are not one eight-GPU job.
 
-Preview share:
+For one GPU in share, choose `SCO_PROFILE=h100-1-reserved` for `share-cluster`
+or use the following preview for the second pool. Use a single-process launcher.
 
 ```bash
 export RESERVED_WORKSPACE=share
-export JOB_NAME=YOUR_UNIQUE_SHARE_JOB_NAME
+export SCO_PROFILE=computing_cluster_01g_02
+export JOB_NAME=YOUR_UNIQUE_SINGLE_GPU_JOB_NAME
 export RUN_ROOT="$REMOTE_DIR/acp_receipts/$JOB_NAME"
-bash "$SUBMIT"
+DRY_RUN=1 bash "$SUBMIT"
 ```
 
-Preview P12:
+Check for `computing-cluster-01g-02`, case-sensitive `N6lS.Iu.I10.1`, one
+worker, one process and Reserved quota. If the cluster list omits the pool,
+check `sco ws instances describe --name share-space -o json` and the target
+pool's `resourceSpecs`. Missing idle quota is unknown. See the
+[V7-nomix receipt](/data/250010109/MoE_Router/experiments/1220_nomix/d384/receipts/certificate.md).
+Verify the actual GPU before training and the first update in the durable log.
+Keep the selected profile for submission. For an authorized move, check that
+the old worker has exited, retain its checkpoint and retire any pending submitter.
+
+Preview the default four-GPU share profile.
 
 ```bash
+unset SCO_PROFILE
+export RESERVED_WORKSPACE=share
+export JOB_NAME=YOUR_UNIQUE_SHARE_JOB_NAME
+export RUN_ROOT="$REMOTE_DIR/acp_receipts/$JOB_NAME"
+DRY_RUN=1 bash "$SUBMIT"
+```
+
+Preview the four-GPU P12 profile.
+
+```bash
+unset SCO_PROFILE
 export RESERVED_WORKSPACE=p12
 export JOB_NAME=YOUR_UNIQUE_P12_JOB_NAME
 export RUN_ROOT="$REMOTE_DIR/acp_receipts/$JOB_NAME"
-bash "$SUBMIT"
+DRY_RUN=1 bash "$SUBMIT"
 ```
 
 Inspect the printed workspace, profile, node count, specification, Reserved
@@ -113,7 +140,7 @@ bash "$SUBMIT"
 ```
 
 These values assert actual authorization and passed task-specific gates; copying
-the example does not create them. Save the returned `pt-...` ID. Receipts and raw
+the example does not create them. Save the returned job ID, including its `om-` or `pt-` prefix. Receipts and raw
 platform output are written under `RUN_ROOT`; durable remote output is written
 under `REMOTE_DIR/acp_receipts/pod/`. The selector rejects an existing receipt for
 the same job name in that receipt directory. If creation times out or returns an
